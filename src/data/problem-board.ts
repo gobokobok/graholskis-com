@@ -1,13 +1,6 @@
-// AI Problem Board product page, copy v2 (20 Nov 2026, "AI Problem Board: product page").
-// Copy is verbatim. The build notes in that file are not shown on the site.
-// Things that do not exist yet show safely: empty checkout links show "Coming soon",
-// the free board form sends the request by email until the files exist.
-
-/** TODO: checkout links (merchant of record: Lemon Squeezy, Paddle or Gumroad). Empty = "Coming soon". */
-export const checkout = {
-  kit: "",
-  kitReview: "",
-};
+// AI Problem Board, copy v2 (20 Nov 2026) with the rebuild edits from docs/rebuild/site-copy.md §4 (2026-12-01):
+// one free path, the paid kit and the kit + review call are removed, and the page ends with the Sprint.
+// The free board form sends the request by email until the files exist.
 
 export const meta = {
   title: "AI Problem Board",
@@ -16,13 +9,12 @@ export const meta = {
 };
 
 export const hero = {
-  eyebrow: "Do it yourself",
+  eyebrow: "Free",
   title: "AI Problem Board",
   lead: "Your team brings you AI ideas faster than anyone can check them. Each one arrives with a vendor demo and a budget request. Very few arrive with a measured problem.",
   sub: "The AI Problem Board is a two-week check your own team runs before you approve anything. You end with a short ranked list: what to fix now without AI, what deserves an AI pilot, and what to drop.",
   free: "Download the free board",
-  kit: "Get the full kit",
-  session: "Book a facilitated session",
+  bookLink: "Or book a call to talk about your idea",
 };
 
 export const cost = {
@@ -61,7 +53,7 @@ export const cost = {
 export const what = {
   heading: "What it is",
   lead: "A one-page board that takes one business problem from “AI could help here” to a measured, ranked list of fixes, in two weeks, run by your own people.",
-  body: "It is the method I use in my workshops, packaged so your team can run it without me.",
+  body: "It is the method I use with clients to choose what to build, packaged so your team can run it without me.",
   resultsLabel: "At the end you have",
   results: [
     { name: "The problem in numbers", text: "How big it is, where it happens and when." },
@@ -150,98 +142,30 @@ export const asks = {
   ],
   risk: {
     lead: "What you risk. Very little.",
-    rest: "The worst outcome is two weeks spent and a documented “stop”. That is still cheaper than a pilot that goes nowhere. There are no refunds, so start with the free board and see the method before you pay anything.",
+    rest: "The worst outcome is two weeks spent and a documented “stop”. That is still cheaper than a pilot that goes nowhere.",
   },
 };
 
-export type PathAction = "free" | "kit" | "kitReview";
-
-export interface PathOption {
-  name: string;
-  price: string;
-  priceNote?: string;
-  gets: string;
-  pick: string;
-  button: string;
-  action: PathAction;
-  featured?: boolean;
-}
-
-export const paths = {
-  heading: "Choose your path",
-  options: [
-    {
-      name: "Free",
-      price: "0 EUR",
-      priceNote: "email required",
-      gets: "Blank board, one-page overview, technique selector.",
-      pick: "You want to see the method and show it to a colleague before you commit anyone’s time.",
-      button: "Download the free board",
-      action: "free",
-    },
-    {
-      name: "Kit",
-      price: "149 EUR",
-      priceNote: "+ VAT",
-      gets: "All 12 assets, one company licence, updates to version 1.x.",
-      pick: "You have a problem in mind and someone on your team who can run a workshop.",
-      button: "Get the kit",
-      action: "kit",
-      featured: true,
-    },
-    {
-      name: "Kit + review call",
-      price: "390 EUR",
-      priceNote: "+ VAT",
-      gets: "The kit, plus a 60-minute call where I review your first filled board.",
-      pick: "You want a second opinion before you take the result to management.",
-      button: "Get the kit and call",
-      action: "kitReview",
-    },
-  ] as PathOption[],
-  elseHeading: "Use something else when",
-  /** TODO: link the Use-Case Funnel and the Vendor Proof Protocol once they have their own pages. */
-  else: [
-    { when: "The problem is already measured and you have a list of use cases to rank.", then: "Use the Use-Case Funnel." },
-    { when: "You are about to choose a vendor.", then: "Use the Vendor Proof Protocol first." },
-    { when: "Nobody owns the process or can give the team two weeks.", then: "Find the owner before you start." },
-    {
-      when: "The problem is high-stakes or political, or nobody has time to learn the method.",
-      then: "I run the board with your team on your problem.",
-      link: "Book a facilitated workshop",
-      book: true,
-    },
-  ] as { when: string; then: string; link?: string; book?: boolean }[],
+export const getBoard = {
+  label: "Get the board",
+  name: "Free",
+  note: "email required",
+  gets: "The blank board, a one-page overview and the technique selector.",
+  button: "Download the free board",
+  formButton: "Send me the free board",
 };
 
-export const kit = {
-  heading: "What is in the kit",
-  assets: [
-    { name: "Blank board", text: "The board itself, ready to fill", access: "Free" },
-    { name: "One-page overview", text: "The method on one page, to share with your manager", access: "Free" },
-    { name: "Technique selector", text: "Which type of AI fits which type of problem", access: "Free" },
-    {
-      name: "Facilitator guide and question bank",
-      text: "How to run the session: timings and 40+ questions, with what each answer tells you",
-      access: "Kit",
-    },
-    { name: "Worked example", text: "A fully filled board, with notes on each decision", access: "Kit" },
-    { name: "Two-week discovery plan", text: "A day-by-day plan, the data to ask for, go or stop criteria", access: "Kit" },
-    {
-      name: "Quick-fix sorter",
-      text: "A test for each idea: would a simple rule fix it, and where does the rule stop working?",
-      access: "Kit",
-    },
-    { name: "Value calculator", text: "Low and high value estimate, after running costs", access: "Kit" },
-    { name: "Data readiness check", text: "Five checks per data source, scored by the weakest one", access: "Kit" },
-    {
-      name: "Safeguards checklist",
-      text: "Personal data, worker monitoring, EU AI Act red flags, who has the final say",
-      access: "Kit",
-    },
-    { name: "Close and ask script", text: "How to summarise the board and get data access, an owner and a review date", access: "Kit" },
-  ],
-  formats: "Miro template, PDF and spreadsheet. The board also works in Mural, in FigJam or on a wall.",
+export const survives = {
+  label: "When an idea survives",
+  title: "Your top idea, working in two weeks",
+  text: "If the board ends with an AI use case worth testing, the next step is to see it working. In the 2-Week AI Prototype Sprint, I build it on your Microsoft 365, in a sandbox with synthetic data, and your team tests it in a 4-hour workshop. €7,900 fixed, and you do not pay the second half if it does not work end to end.",
+  link: { label: "See the Sprint", href: "/ai-prototype-sprint" },
+};
+
+/** Not shown on the site: the email that delivers the free board (site-copy §4). */
+export const deliveryEmail = {
+  subject: "Your AI Problem Board",
+  body: "Here is the board, the one-page overview and the technique selector. Start with column 1: which number hurts most, and what must not get worse while you fix it. If an AI use case survives the two weeks and you want to see it working, reply to this email or book a call: [Calendly link]. Aleksandrs",
 };
 
 export const faq = {
@@ -258,26 +182,7 @@ export const faq = {
     },
     {
       q: "Does our data leave the company?",
-      a: "No. The kit is templates and documents, so your numbers stay in your own tools. In a facilitated session I work with synthetic data, unless you agree to share real data. In that case it is anonymised first.",
+      a: "No. The board is templates and documents, so your numbers stay in your own tools.",
     },
-    {
-      q: "What does the licence cover?",
-      a: "One company, unlimited internal use, all 1.x updates by email. Consultants need a separate licence.",
-    },
-    { q: "Do I get an invoice with our VAT number?", a: "Yes, at checkout." },
   ],
-};
-
-export const decide = {
-  heading: "Decide",
-  lead: "If AI ideas keep reaching your desk without a measured problem behind them, check one before you approve the next.",
-  options: [
-    { q: "Not sure yet?", a: "Download the free board and read it in ten minutes." },
-    { q: "Have a problem and a person to run it?", a: "Get the kit." },
-    { q: "Want it done with you, on your problem?", a: "Book a facilitated session." },
-  ],
-  formTitle: "Get the free board",
-  formText: "The blank board, the one-page overview and the technique selector, by email.",
-  formButton: "Send me the free board",
-  kitButton: "Get the full kit: 149 EUR + VAT",
 };

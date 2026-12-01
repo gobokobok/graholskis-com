@@ -357,14 +357,12 @@
   line-height: 1.55;
 }
 
-/* workshop facts: light grey card with a solid black line; in the dark theme the line is the green callout colour */
+/* facts card: light grey with a solid black line */
 .pg-facts.pg-card-outlined {
   border-color: var(--ink);
   background: var(--surface-card);
 }
-:root.kit[data-theme="dark"] .pg-facts.pg-card-outlined {
-  border: 2px solid var(--callout-border);
-}
+
 
 /* workshop phases: one dark card each, title, description, then the result under a plain heading */
 .pg-phase .pg-h3 {

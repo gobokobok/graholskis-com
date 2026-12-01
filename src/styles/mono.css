@@ -1,0 +1,94 @@
+/* ------------------------------------------------------------------
+   MONOCHROME REVIEW MODE (2026-12-01)
+   Black and white only, no accent colours, while the copy and structure are reviewed.
+   Loaded last in BaseLayout, so it overrides the Pill & Glow tokens on every page.
+   To bring the colours back: remove the import of this file in src/layouts/BaseLayout.astro.
+   ------------------------------------------------------------------ */
+
+:root,
+html.kit {
+  --surface-page: #ffffff;
+  --surface-card: #f3f3f3;
+  --surface-raised: #ffffff;
+  --border-card: #d9d9d9;
+  --ink: #111111;
+  --ink-muted: #555555;
+  --accent: #111111;
+  --on-accent: #ffffff;
+  --on-accent-muted: #d4d4d4;
+  --accent-text: #111111;
+  --accent-soft: #e8e8e8;
+  --surface-inverse: #111111;
+  --ink-on-inverse: #ffffff;
+  --ink-on-inverse-muted: #b0b0b0;
+  --accent-on-inverse: #ffffff;
+  --inverse-raised: #2a2a2a;
+  --callout-fill: #111111;
+  --callout-border: #111111;
+  --callout-ink: #ffffff;
+  --callout-ink-muted: #b0b0b0;
+  --success-bg: #e8e8e8;
+  --success-ink: #111111;
+  --phone-frame: #111111;
+  --phone-screen: #ffffff;
+  --glow-accent: transparent;
+  --glow-signal: transparent;
+  --error-ink: #111111;
+  --red: #111111;
+
+  /* older schematics and charts */
+  --c1: #111111;
+  --c2: #444444;
+  --c3: #666666;
+  --c4: #888888;
+  --c5: #333333;
+  --c6: #777777;
+  --accent-h: #000000;
+  --accent-ring: rgba(0, 0, 0, 0.25);
+}
+
+.pg-dark {
+  --surface-page: #0b0b0b;
+  --surface-card: #1a1a1a;
+  --surface-raised: #2a2a2a;
+  --border-card: #2e2e2e;
+  --ink: #f5f5f5;
+  --ink-muted: #a6a6a6;
+  --accent: #ffffff;
+  --on-accent: #0b0b0b;
+  --on-accent-muted: #3a3a3a;
+  --accent-text: #ffffff;
+  --accent-soft: #2a2a2a;
+  --surface-inverse: #1a1a1a;
+  --ink-on-inverse: #f5f5f5;
+  --ink-on-inverse-muted: #a6a6a6;
+  --accent-on-inverse: #ffffff;
+  --inverse-raised: #2a2a2a;
+  --callout-fill: #0b0b0b;
+  --callout-border: #ffffff;
+  --callout-ink: #ffffff;
+  --callout-ink-muted: #a6a6a6;
+  --success-bg: #2a2a2a;
+  --success-ink: #ffffff;
+  --phone-frame: #2a2a2a;
+  --phone-screen: #141414;
+  --glow-accent: transparent;
+  --glow-signal: transparent;
+  --error-ink: #ffffff;
+  --c1: #ffffff;
+  --c2: #d0d0d0;
+  --c3: #b0b0b0;
+  --c4: #909090;
+  --c5: #e0e0e0;
+  --c6: #a0a0a0;
+  --accent-ring: rgba(255, 255, 255, 0.3);
+}
+
+/* no colour glows, and photos in black and white */
+.glow::before,
+.glow::after {
+  display: none !important;
+}
+main img {
+  filter: grayscale(1);
+}

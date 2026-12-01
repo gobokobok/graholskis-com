@@ -1,0 +1,352 @@
+---
+// 10-Point AI Readiness Check for Microsoft 365 (copy in src/data/readiness-check.ts).
+// One page: landing, then the check (contact, 10 scored questions, 5 about you), then dynamic results.
+// The answers are sent through Web3Forms when the visitor finishes, the same service as the other forms.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import "../styles/landing.css";
+import "../styles/readiness-check.css";
+import { bookHref, calendarUrl } from "../config";
+import { meta, landing, areas, scored, answerOptions, profile, openQuestion } from "../data/readiness-check";
+
+const bookAttrs = calendarUrl ? { target: "_blank", rel: "noopener" } : {};
+const total = 1 + scored.length + profile.length + 1; // contact, 10 scored, 4 choice, 1 open
+---
+
+<BaseLayout title={meta.title} description={meta.description} kit bare>
+  {/* LANDING: hook, three areas, credibility, call to action */}
+  <div data-view="landing">
+    <section class="pg-section pg-hero pg-dark glow">
+      <div class="pg-container rc-hero">
+        <span class="pg-pill pg-pill-soft">{landing.eyebrow}</span>
+        <h1 class="pg-display">{landing.title}</h1>
+        <p class="pg-lead">{landing.sub}</p>
+        <div class="pg-hero-actions">
+          <button type="button" class="pg-btn pg-btn-primary" data-start>{landing.start}</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="pg-section">
+      <div class="pg-container">
+        <div class="pg-head">
+          <h2 class="pg-h1">{landing.areasHeading}</h2>
+        </div>
+        <ul class="pg-steps rc-areas">
+          {
+            areas.map((a) => (
+              <li class="pg-card">
+                <span class="pg-label">{a.num}</span>
+                <h3 class="pg-h3">{a.name}</h3>
+                <p class="pg-small">{a.text}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <section class="pg-section rc-cred-section">
+      <div class="pg-container pg-split">
+        <div class="rc-stack">
+          <h2 class="pg-h2">{landing.credibilityHeading}</h2>
+          <p class="pg-body">{landing.credibility}</p>
+          <p class="pg-small">
+            {landing.stat} <a class="pg-link" href={landing.statSource.href} target="_blank" rel="noopener">{landing.statSource.label} ↗</a>
+          </p>
+        </div>
+        <div class="pg-card pg-card-accent rc-cta">
+          <h3 class="pg-h3">{landing.start}</h3>
+          <p class="pg-small">{landing.cta}</p>
+          <div class="pg-card-foot">
+            <button type="button" class="pg-btn pg-btn-on-inverse" data-start>{landing.start}</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  {/* THE CHECK: one step at a time */}
+  <section class="pg-section rc-quiz" data-view="quiz" hidden>
+    <div class="pg-container rc-narrow">
+      <div class="rc-progress" aria-hidden="true"><span data-bar></span></div>
+      <p class="pg-label rc-count" data-count></p>
+
+      <form data-quiz novalidate>
+        <input type="checkbox" name="botcheck" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+        {/* Step 0: contact */}
+        <fieldset class="rc-step" data-step="0">
+          <legend class="pg-h2">First, where should I send your results?</legend>
+          <p class="pg-small">You see your results on the next screens straight away. I also keep a copy so we can talk about them if you want to.</p>
+          <div class="rc-fields">
+            <div class="pg-field">
+              <label for="rc-name">Name</label>
+              <input id="rc-name" class="pg-input" name="name" type="text" autocomplete="name" required />
+            </div>
+            <div class="pg-field">
+              <label for="rc-email">Work email</label>
+              <input id="rc-email" class="pg-input" name="email" type="email" autocomplete="email" required />
+            </div>
+            <div class="pg-field">
+              <label for="rc-company">Company</label>
+              <input id="rc-company" class="pg-input" name="company" type="text" autocomplete="organization" />
+            </div>
+            <div class="pg-field">
+              <label for="rc-phone">Phone (optional)</label>
+              <input id="rc-phone" class="pg-input" name="phone" type="tel" autocomplete="tel" />
+            </div>
+          </div>
+          <p class="pg-small rc-privacy">By starting, you agree that I store your answers to reply to you. See the <a class="pg-link" href="/privacy">privacy policy</a>.</p>
+        </fieldset>
+
+        {/* Steps 1 to 10: scored questions */}
+        {
+          scored.map((q, i) => (
+            <fieldset class="rc-step" data-step={i + 1} hidden>
+              <legend class="pg-h2"><span class="pg-label rc-area">{areas.find((a) => a.key === q.area)?.name}</span>{q.text}</legend>
+              <div class="rc-options">
+                {answerOptions.map((o) => (
+                  <label class="rc-option">
+                    <input type="radio" name={q.id} value={o} required data-auto />
+                    <span>{o}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          ))
+        }
+
+        {/* Steps 11 to 14: about you */}
+        {
+          profile.map((q, i) => (
+            <fieldset class="rc-step" data-step={scored.length + 1 + i} hidden>
+              <legend class="pg-h2"><span class="pg-label rc-area">About you</span>{q.text}</legend>
+              <div class="rc-options rc-options-stack">
+                {q.options.map((o) => (
+                  <label class="rc-option">
+                    <input type="radio" name={q.id} value={o} required data-auto />
+                    <span>{o}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          ))
+        }
+
+        {/* Step 15: open question */}
+        <fieldset class="rc-step" data-step={total - 1} hidden>
+          <legend class="pg-h2"><span class="pg-label rc-area">About you</span>{openQuestion.text}</legend>
+          <textarea class="pg-input" name={openQuestion.id} placeholder={openQuestion.placeholder} rows="4"></textarea>
+        </fieldset>
+
+        <p class="pg-status rc-error" data-error role="alert" aria-live="assertive"></p>
+
+        <div class="rc-nav">
+          <button type="button" class="pg-btn pg-btn-secondary" data-back>Back</button>
+          <button type="button" class="pg-btn pg-btn-primary" data-next>Next</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  {/* RESULTS: score, three insights, next step */}
+  <section class="pg-section rc-results" data-view="results" hidden>
+    <div class="pg-container rc-narrow">
+      <p class="pg-label">Your result</p>
+      <div class="rc-score">
+        <p class="rc-score-num"><span data-score>0</span><span class="rc-score-of">/10</span></p>
+        <div>
+          <h1 class="pg-h1" data-band-name></h1>
+          <p class="pg-lead" data-band-text></p>
+        </div>
+      </div>
+      <div class="rc-gauge" aria-hidden="true"><span data-gauge></span></div>
+
+      <h2 class="pg-h2 rc-insights-head">Three things to know</h2>
+      <ul class="rc-insights">
+        {
+          areas.map((a) => (
+            <li class="pg-card" data-insight={a.key}>
+              <div class="rc-insight-top">
+                <span class="pg-label">{a.num} · {a.name}</span>
+                <span class="rc-area-score" data-area-score={a.key}></span>
+              </div>
+              <p class="pg-body" data-insight-text={a.key}></p>
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="pg-card pg-card-accent rc-next">
+        <span class="pg-label rc-next-label" data-next-label></span>
+        <h2 class="pg-h2" data-next-title></h2>
+        <p class="pg-small" data-next-text></p>
+        <div class="pg-card-foot">
+          <a class="pg-btn pg-btn-on-inverse" data-next-button href={bookHref} {...bookAttrs}></a>
+          <a class="rc-next-link" data-next-link href="/ai-prototype-sprint" hidden></a>
+        </div>
+        <p class="pg-small rc-under" data-next-under></p>
+      </div>
+
+      <p class="pg-small rc-sent" data-sent role="status" aria-live="polite"></p>
+      <p class="pg-small rc-foot">Questions? Write to me on <a class="pg-link" href="https://www.linkedin.com/in/aleksandrs-graholskis/" target="_blank" rel="noopener">LinkedIn ↗</a> or go to the <a class="pg-link" href="/">home page</a>.</p>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { web3formsKey, contactEmail, bookHref } from "../config";
+  import { scored, areas, bands, insights, nextSteps } from "../data/readiness-check";
+
+  const views = Object.fromEntries(
+    [...document.querySelectorAll<HTMLElement>("[data-view]")].map((v) => [v.dataset.view!, v]),
+  );
+  const form = document.querySelector<HTMLFormElement>("[data-quiz]")!;
+  const steps = [...form.querySelectorAll<HTMLFieldSetElement>("[data-step]")];
+  const bar = document.querySelector<HTMLElement>("[data-bar]")!;
+  const count = document.querySelector<HTMLElement>("[data-count]")!;
+  const err = form.querySelector<HTMLElement>("[data-error]")!;
+  const back = form.querySelector<HTMLButtonElement>("[data-back]")!;
+  const next = form.querySelector<HTMLButtonElement>("[data-next]")!;
+  let current = 0;
+
+  function show(name: string) {
+    for (const [k, v] of Object.entries(views)) v.hidden = k !== name;
+    window.scrollTo({ top: 0 });
+  }
+
+  function render() {
+    steps.forEach((s, i) => (s.hidden = i !== current));
+    bar.style.width = `${(current / steps.length) * 100}%`;
+    count.textContent = current === 0 ? "Your details" : `Question ${current} of ${steps.length - 1}`;
+    back.hidden = current === 0;
+    next.textContent = current === steps.length - 1 ? "See my results" : current === 0 ? "Start" : "Next";
+    err.textContent = "";
+    const focusable = steps[current].querySelector<HTMLElement>("input:not([type=hidden]), textarea");
+    focusable?.focus({ preventScroll: true });
+  }
+
+  function valid(): boolean {
+    const step = steps[current];
+    const fields = [...step.querySelectorAll<HTMLInputElement>("input[required]")];
+    if (current === 0) {
+      const bad = fields.find((f) => !f.checkValidity());
+      if (bad) {
+        err.textContent = bad.type === "email" ? "Please enter a valid work email." : "Please enter your name and work email.";
+        bad.focus();
+        return false;
+      }
+      return true;
+    }
+    if (fields.length && !fields.some((f) => f.checked)) {
+      err.textContent = "Please choose one answer.";
+      return false;
+    }
+    return true;
+  }
+
+  function go(delta: number) {
+    if (delta > 0 && !valid()) return;
+    if (delta > 0 && current === steps.length - 1) return finish();
+    current = Math.max(0, Math.min(steps.length - 1, current + delta));
+    render();
+  }
+
+  document.querySelectorAll("[data-start]").forEach((b) =>
+    b.addEventListener("click", () => {
+      show("quiz");
+      render();
+    }),
+  );
+  back.addEventListener("click", () => go(-1));
+  next.addEventListener("click", () => go(1));
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    go(1);
+  });
+  // Enter in a text field moves on instead of submitting
+  form.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && (e.target as HTMLElement).tagName === "INPUT") {
+      e.preventDefault();
+      go(1);
+    }
+  });
+  // A choice moves on by itself after a short pause
+  form.querySelectorAll<HTMLInputElement>("[data-auto]").forEach((r) =>
+    r.addEventListener("change", () => setTimeout(() => go(1), 250)),
+  );
+
+  function finish() {
+    const data = new FormData(form);
+    if (data.get("botcheck")) return;
+
+    const yes = (id: string) => data.get(id) === "Yes";
+    const score = scored.filter((q) => yes(q.id)).length;
+    const band = [...bands].reverse().find((b) => score >= b.min)!;
+
+    document.querySelector("[data-score]")!.textContent = String(score);
+    document.querySelector("[data-band-name]")!.textContent = band.name;
+    document.querySelector("[data-band-text]")!.textContent = band.text;
+    document.querySelector<HTMLElement>("[data-gauge]")!.style.width = `${score * 10}%`;
+
+    const areaLines: string[] = [];
+    for (const a of areas) {
+      const qs = scored.filter((q) => q.area === a.key);
+      const got = qs.filter((q) => yes(q.id)).length;
+      const ok = got === qs.length;
+      document.querySelector(`[data-area-score="${a.key}"]`)!.textContent = `${got} of ${qs.length}`;
+      document.querySelector(`[data-insight-text="${a.key}"]`)!.textContent = ok ? insights[a.key].ok : insights[a.key].gap;
+      areaLines.push(`${a.name}: ${got}/${qs.length}`);
+    }
+
+    // Next step from the outcome (Q12) and the kind of help (Q14)
+    const outcome = String(data.get("outcome") ?? "");
+    const help = String(data.get("help") ?? "");
+    let key: "sprint" | "briefing" | "board" = "briefing";
+    if (help.startsWith("Free materials")) key = "board";
+    if (/prototype|pilot/i.test(outcome) || /build|lead/i.test(help)) key = "sprint";
+    if (help.startsWith("Free materials") && !/prototype|pilot/i.test(outcome)) key = "board";
+    const step = nextSteps[key];
+    document.querySelector("[data-next-label]")!.textContent = step.label;
+    document.querySelector("[data-next-title]")!.textContent = step.title;
+    document.querySelector("[data-next-text]")!.textContent = step.text;
+    const btn = document.querySelector<HTMLAnchorElement>("[data-next-button]")!;
+    btn.textContent = step.button;
+    if ("href" in step && step.href) {
+      btn.href = step.href;
+      btn.removeAttribute("target");
+    } else btn.href = bookHref;
+    const link = document.querySelector<HTMLAnchorElement>("[data-next-link]")!;
+    if ("link" in step && step.link) {
+      link.textContent = step.link.label;
+      link.href = step.link.href;
+      link.hidden = false;
+    } else link.hidden = true;
+    document.querySelector("[data-next-under]")!.textContent = key === "board" ? "" : nextSteps.underButton;
+
+    show("results");
+    send(data, score, band.name, areaLines, key);
+  }
+
+  async function send(data: FormData, score: number, band: string, areaLines: string[], key: string) {
+    const sent = document.querySelector<HTMLElement>("[data-sent]")!;
+    if (!web3formsKey) return;
+    const body = new FormData();
+    body.append("access_key", web3formsKey);
+    body.append("subject", `Readiness check: ${score}/10 (${band}), ${data.get("company") || data.get("name")}`);
+    body.append("from_name", "graholskis.com readiness check");
+    for (const k of ["name", "email", "company", "phone"]) body.append(k, String(data.get(k) ?? ""));
+    body.append("score", `${score}/10 (${band})`);
+    body.append("areas", areaLines.join(" · "));
+    body.append("recommended", key);
+    scored.forEach((q, i) => body.append(`Q${i + 1} ${q.text}`, String(data.get(q.id) ?? "")));
+    for (const k of ["situation", "outcome", "obstacle", "help", "notes"]) body.append(k, String(data.get(k) ?? ""));
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", { method: "POST", body });
+      const json = await res.json();
+      if (!json.success) throw new Error(json.message);
+    } catch {
+      sent.textContent = `Your results are shown above, but my copy did not arrive. If you want to talk about them, write to ${contactEmail}.`;
+    }
+  }
+</script>

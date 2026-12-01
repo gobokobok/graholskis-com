@@ -8,6 +8,9 @@ import TopBar from "../components/TopBar.astro";
 import Footer from "../components/Footer.astro";
 import Tooltip from "../components/Tooltip.astro";
 import ContactDialog from "../components/ContactDialog.astro";
+import { site } from "../config";
+// Monochrome review mode: black and white only. Remove this line to bring the colours back.
+import "../styles/mono.css";
 
 interface Props {
   /** SEO title, appended with site name unless `bareTitle` is true */
@@ -20,20 +23,23 @@ interface Props {
   canonical?: string;
   /** Keep the page out of search results (unlisted pages reached by link only) */
   noindex?: boolean;
-  /** Page is rebuilt on the Pill & Glow kit: enables its body type and the dark theme */
+  /** Page is rebuilt on the Pill & Glow kit: enables its body type */
   kit?: boolean;
   /** The bottom-right contact panel; off on pages with their own contact section */
   contactDialog?: boolean;
+  /** Top bar shows the wordmark only (offer pages with a single action) */
+  bare?: boolean;
 }
 
 const {
   title,
-  description = "I help organisations move from AI experiments to governed, scaled adoption.",
+  description = "I build working AI prototypes on Microsoft 365 for data, analytics and operations teams in regulated organisations, in two weeks.",
   bareTitle = false,
   canonical,
   noindex = false,
   kit = false,
-  contactDialog = true,
+  contactDialog = false,
+  bare = false,
 } = Astro.props;
 
 const siteName = "Aleksandrs Graholskis";
@@ -74,28 +80,24 @@ const canonicalURL = canonical
         "@context": "https://schema.org",
         "@type": "Person",
         name: "Aleksandrs Graholskis",
-        jobTitle: "AI Enablement Lead",
+        jobTitle: site.role,
         url: "https://graholskis.com",
         sameAs: [
           "https://www.linkedin.com/in/aleksandrs-graholskis/",
           "https://github.com/gobokobok",
         ],
         knowsAbout: [
-          "Enterprise AI Architecture",
+          "Microsoft 365",
+          "Copilot Studio",
+          "Power Platform",
+          "AI Prototyping",
           "AI Governance",
-          "Retrieval-Augmented Generation",
-          "Agentic Workflows",
-          "EU AI Act Compliance",
-          "Shadow AI Remediation",
+          "Enterprise Architecture",
         ],
       })}
     />
-    {/* Before first paint: a saved theme choice, and the class that lets reveal-on-scroll hide content */}
+    {/* Before first paint: the class that lets reveal-on-scroll hide content */}
     <script is:inline>
-      try {
-        var t = localStorage.getItem("theme");
-        if (t === "dark" || t === "light") document.documentElement.dataset.theme = t;
-      } catch (e) {}
       document.documentElement.classList.add("js");
     </script>
   </head>
@@ -108,7 +110,7 @@ const canonicalURL = canonical
       Skip to content
     </a>
 
-    <TopBar />
+    <TopBar bare={bare} />
 
     <main id="main">
       <slot />

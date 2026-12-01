@@ -1,290 +1,121 @@
 ---
-// Landing page, copy v3 (src/data/landing.ts) on the Pill & Glow kit (kit.css; layout in landing.css).
+// Home page (rebuild 2026-12-01). Copy in src/data/landing.ts, from docs/rebuild/site-copy.md §1.
+// Job: say who I am and the one thing I do, then send people to the Sprint page.
 import BaseLayout from "../layouts/BaseLayout.astro";
-import Pipeline from "../components/viz/Pipeline.astro";
-import ContactForm from "../components/ContactForm.astro";
 import "../styles/landing.css";
-import { bookHref, calendarUrl, heroPhoto, links } from "../config";
-import { meta, hero, problem, workshop, howItWorks, work, diy, faq, about, contact } from "../data/landing";
+import "../styles/site.css";
+import { bookHref, bookLabel, bookNote, calendarUrl, heroPhoto, links } from "../config";
+import { meta, hero, work, principles, about, tools, final } from "../data/landing";
 
 const bookAttrs = calendarUrl ? { target: "_blank", rel: "noopener" } : {};
-const workCards = work.cards.filter((c) => c.show);
-const profiles = [
-  { label: "LinkedIn", href: links.linkedin },
-  { label: "YouTube channel", href: links.youtube },
-  { label: "GitHub", href: links.github },
-].filter((p) => p.href);
+const ext = { target: "_blank", rel: "noopener" };
 ---
 
-<BaseLayout title={meta.title} description={meta.description} kit contactDialog={false}>
-  {/* 1. HERO: text only, a dark block with the kit glow */}
-  <section class="pg-section pg-hero pg-dark glow">
-    <div class="pg-container pg-hero-grid">
-      <div class="pg-hero-title">
-        <span class="pg-pill pg-pill-soft">{hero.eyebrow}</span>
-        <h1 class="pg-display">
-          {hero.headlineLead} <span class="pg-accent-text">{hero.headlineAccent}</span>
-        </h1>
-      </div>
-      <div class="pg-hero-text">
-        <p class="pg-lead">{hero.sub}</p>
-        <div class="pg-hero-actions">
-          <a href={bookHref} class="pg-btn pg-btn-primary" {...bookAttrs}>{hero.primary}</a>
-          <a href="#diy" class="pg-btn pg-btn-secondary">{hero.secondary}</a>
-        </div>
+<BaseLayout title={meta.title} description={meta.description} kit>
+  {/* HERO */}
+  <section class="pg-section pg-hero pg-dark">
+    <div class="pg-container sp-hero">
+      <span class="pg-pill pg-pill-soft">{hero.label}</span>
+      <h1 class="pg-display home-title">{hero.title}</h1>
+      <p class="pg-lead">{hero.sub}</p>
+      <p class="pg-body sp-cred">{hero.text}</p>
+      <p class="pg-small sp-cred">{hero.credibility}</p>
+      <div class="sp-book">
+        <a href={hero.button.href} class="pg-btn pg-btn-primary">{hero.button.label} →</a>
+        <p class="pg-small">{hero.link.lead} <a class="pg-link" href={hero.link.href}>{hero.link.label} →</a></p>
       </div>
     </div>
   </section>
 
-  {/* 2. PROBLEM: the title, then the body; together they introduce the phases below */}
-  <section class="pg-section pg-problem" aria-labelledby="workshop">
-    <div class="pg-container">
-      <div class="pg-head-stack">
-        <h2 id="workshop" class="pg-h1 pg-problem-title">{problem.closing}</h2>
-        <p class="pg-lead">{problem.body}</p>
-      </div>
-    </div>
-  </section>
-
-  {/* 3. THE WORKSHOP: one dark card per phase, then the key facts on a grey card with a black line */}
-  <section class="pg-section pg-workshop" aria-label="The workshop">
-    <div class="pg-container">
-      <ol class="pg-steps">
+  {/* RECENT WORK */}
+  <section id="work" class="pg-section">
+    <div class="pg-container sp-stack">
+      <p class="pg-label sp-label">{work.label}</p>
+      <h2 class="pg-h1 sp-work-title">{work.title}</h2>
+      <p class="pg-lead sp-narrow">{work.text}</p>
+      <ul class="sp-grid-3 sp-stats">
         {
-          workshop.phases.map((p, i) => (
-            <li class="pg-card pg-card-inverse pg-phase pg-reveal" style={`--i:${i}`}>
-              <h3 class="pg-h3">Phase {i + 1}: {p.name}</h3>
+          work.stats.map((s) => (
+            <li class="pg-card">
+              <span class="sp-stat">{s.value}</span>
+              <span class="pg-small">{s.label}</span>
+            </li>
+          ))
+        }
+      </ul>
+      <p><a class="pg-link" href={work.link.href}>{work.link.label} →</a></p>
+    </div>
+  </section>
+
+  {/* HOW I WORK */}
+  <section class="pg-section sp-tight">
+    <div class="pg-container">
+      <p class="pg-label sp-label">{principles.label}</p>
+      <ul class="sp-grid-3">
+        {
+          principles.items.map((p) => (
+            <li class="pg-card pg-card-outlined">
+              <h3 class="pg-h3">{p.title}</h3>
               <p class="pg-small">{p.text}</p>
-              <div class="pg-phase-result">
-                <h4 class="pg-label">Result</h4>
-                <p class="pg-small">{p.result}</p>
-              </div>
             </li>
           ))
         }
-      </ol>
-      <div class="pg-card pg-card-outlined pg-facts pg-reveal">
-        <dl class="pg-rows">
-          {
-            workshop.facts.map((f) => (
-              <div>
-                <dt>{f.label}</dt>
-                <dd>{f.value}</dd>
-              </div>
-            ))
-          }
-        </dl>
-        <div class="pg-card-foot">
-          <a href={bookHref} class="pg-btn pg-btn-primary" {...bookAttrs}>{workshop.button}</a>
-        </div>
-      </div>
+      </ul>
     </div>
   </section>
 
-  {/* 4. HOW IT WORKS: tracker, four steps on one line across the width (vertical on phones) */}
-  <section id="how" class="pg-section">
-    <div class="pg-container">
-      <div class="pg-head">
-        <h2 class="pg-h1">{howItWorks.heading}</h2>
-      </div>
-      <ol class="pg-track">
-        {
-          howItWorks.steps.map((s, i) => (
-            <li class="pg-reveal" style={`--i:${i}`}>
-              <span class:list={["pg-bubble", i === howItWorks.steps.length - 1 && "pg-bubble-fill"]}>{i + 1}</span>
-              <div class="pg-track-text">
-                <h3 class="pg-h3">{s.name}</h3>
-                <p class="pg-small">{s.text}</p>
-              </div>
-            </li>
-          ))
-        }
-      </ol>
-    </div>
-  </section>
-
-  {/* 5. WORK: a dark band inside the light page */}
-  <div class="pg-dark pg-dark-band glow">
-    <section id="work" class="pg-section">
-      <div class="pg-container">
-        <div class="pg-head pg-head-stack">
-          <h2 class="pg-h1">{work.heading}</h2>
-          <p class="pg-lead">{work.intro}</p>
-        </div>
-        <div class="pg-grid-2">
-          {
-            workCards.map((c, i) => (
-              <article class="pg-card pg-reveal pg-work" style={`--i:${i}`}>
-                {c.flow && (
-                  <div class="pg-inner pg-visual">
-                    <Pipeline steps={c.flow} small />
-                  </div>
-                )}
-                <h3 class="pg-h3">{c.title}</h3>
-                <p class="pg-small">{c.text}</p>
-                <div class="pg-card-foot">
-                  {c.href ? (
-                    <a href={c.href} class="pg-link">{c.linkLabel} →</a>
-                  ) : (
-                    <span class="pg-pill pg-pill-dashed">Coming soon</span>
-                  )}
-                </div>
-              </article>
-            ))
-          }
-        </div>
-      </div>
-    </section>
-  </div>
-
-  {/* 6. DO IT YOURSELF: the catalogue scrolls sideways; the free self-check is the one accent card */}
-  <section id="diy" class="pg-section">
-    <div class="pg-container">
-      <div class="pg-head pg-head-stack">
-        <h2 class="pg-h1">{diy.heading}</h2>
-        <p class="pg-lead">{diy.intro}</p>
-      </div>
-      <div class="pg-scroll-nav">
-        <button type="button" class="pg-btn pg-btn-sm pg-btn-secondary pg-scroll-btn" data-scroll="-1" aria-label="Previous items" aria-controls="diy-list">←</button>
-        <button type="button" class="pg-btn pg-btn-sm pg-btn-secondary pg-scroll-btn" data-scroll="1" aria-label="Next items" aria-controls="diy-list">→</button>
-      </div>
-      <div class="pg-scroller" id="diy-list" role="region" aria-label="Do it yourself materials" tabindex="0">
-        {
-          diy.cards.map((c, i) => (
-            <div class:list={["pg-card pg-reveal pg-diy", c.action === "featured" && "pg-card-accent"]} style={`--i:${i}`}>
-              <div class="pg-diy-top">
-                <span class="pg-pill pg-pill-soft">{c.label}</span>
-                <span class="pg-diy-price">{c.price || "Price TBC"}</span>
-              </div>
-              <p class="pg-small">{c.text}</p>
-              {c.action === "featured" ? (
-                <div class="pg-card-foot">
-                  <a href={c.href} class="pg-btn pg-btn-on-inverse">{c.button} →</a>
-                </div>
-              ) : (
-                <div class="pg-card-foot">
-                  {c.action === "contact" ? (
-                    <a href="#contact" class="pg-btn pg-btn-secondary">{c.button}</a>
-                  ) : c.action === "page" && c.href ? (
-                    <a href={c.href} class="pg-btn pg-btn-secondary">{c.button} →</a>
-                  ) : c.href ? (
-                    <a href={c.href} class="pg-btn pg-btn-secondary" rel="noopener" target="_blank">{c.button}</a>
-                  ) : (
-                    <span class="pg-pill pg-pill-dashed">Coming soon</span>
-                  )}
-                </div>
-              )}
-            </div>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  {/* 7. FAQ: title on the left (stays in view), open list of questions on the right */}
-  <section id="faq" class="pg-section">
-    <div class="pg-container pg-faq-split">
-      <div class="pg-faq-intro">
-        <h2 class="pg-h1">{faq.heading}</h2>
-      </div>
-      <div class="pg-faq pg-reveal">
-        {
-          faq.items.map((f) => (
-            <details>
-              <summary>{f.q}</summary>
-              <p>{f.a}</p>
-            </details>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  {/* 8. ABOUT: portrait card next to the text card */}
+  {/* ABOUT */}
   <section id="about" class="pg-section">
     <div class="pg-container">
-      <div class="pg-head">
-        <h2 class="pg-h1">{about.heading}</h2>
-      </div>
+      <p class="pg-label sp-label">{about.label}</p>
       <div class="pg-about">
         <div class="pg-portrait">
           {heroPhoto.src && <img src={heroPhoto.src} alt={heroPhoto.alt} width="720" height="960" loading="lazy" />}
         </div>
-        <div class="pg-card pg-reveal pg-about-text">
+        <div class="pg-card pg-about-text">
           {about.paragraphs.map((p) => <p class="pg-body">{p}</p>)}
-          <ul class="pg-trust" aria-label="Facts and profiles">
-            {about.facts.map((f) => <li class="pg-pill">{f}</li>)}
-            {
-              profiles.map((p) => (
-                <li>
-                  <a href={p.href} class="pg-pill pg-pill-soft pg-pill-link" rel="noopener" target="_blank">{p.label} ↗</a>
-                </li>
-              ))
-            }
-          </ul>
+          <p class="pg-body">
+            {about.products.before}<a class="pg-link" href={about.products.linkHref}>{about.products.linkLabel}</a>{about.products.after}
+          </p>
+          <p class="pg-small">
+            <a class="pg-link" href={links.linkedin} {...ext}>LinkedIn ↗</a> · <a class="pg-link" href={links.github} {...ext}>GitHub ↗</a> ·
+            <a class="pg-link" href={about.earlier.href}>{about.earlier.label} →</a>
+          </p>
         </div>
       </div>
     </div>
   </section>
 
-  {/* 9. CONTACT: a dark block */}
-  <section id="contact" class="pg-section pg-dark">
+  {/* FREE TOOLS */}
+  <section class="pg-section sp-tight">
     <div class="pg-container">
-      <div class="pg-head">
-        <h2 class="pg-h1">{contact.heading}</h2>
+      <p class="pg-label sp-label">{tools.label}</p>
+      <div class="pg-grid-2">
+        {
+          tools.items.map((t) => (
+            <a href={t.href} class="pg-card home-tool">
+              <span class="pg-label">{t.meta}</span>
+              <h3 class="pg-h3">{t.title}</h3>
+              <p class="pg-small">{t.text}</p>
+              <span class="sp-card-link">{t.link} →</span>
+            </a>
+          ))
+        }
       </div>
-      <div class="pg-split">
-      <div class="pg-contact-intro">
-        <p class="pg-lead">{contact.body}</p>
-        <div class="pg-hero-actions">
-          <a href={bookHref} class="pg-btn pg-btn-contrast" {...bookAttrs}>{hero.primary}</a>
+    </div>
+  </section>
+
+  {/* FINAL BLOCK */}
+  <section class="pg-section sp-tight">
+    <div class="pg-container">
+      <div class="pg-card pg-card-accent sp-final">
+        <h2 class="pg-h1">{final.title}</h2>
+        <p class="pg-body">{final.text}</p>
+        <div class="pg-card-foot">
+          <a href={bookHref} class="pg-btn pg-btn-on-inverse" {...bookAttrs}>{bookLabel}</a>
         </div>
-      </div>
-      <div class="pg-card pg-reveal">
-        <ContactForm button={contact.button} />
-      </div>
+        <p class="pg-small">{bookNote}</p>
       </div>
     </div>
   </section>
 </BaseLayout>
-
-<script>
-  // Catalogue scroller: the arrow buttons move one card at a time and switch off at either end.
-  const scroller = document.getElementById("diy-list");
-  if (scroller) {
-    const buttons = document.querySelectorAll<HTMLButtonElement>("[data-scroll]");
-    const step = () => {
-      const card = scroller.querySelector<HTMLElement>(".pg-diy");
-      const gap = parseFloat(getComputedStyle(scroller).columnGap) || 0;
-      return card ? card.offsetWidth + gap : scroller.clientWidth * 0.8;
-    };
-    const update = () => {
-      const max = scroller.scrollWidth - scroller.clientWidth - 1;
-      buttons.forEach((b) => (b.disabled = b.dataset.scroll === "-1" ? scroller.scrollLeft <= 0 : scroller.scrollLeft >= max));
-    };
-    buttons.forEach((b) =>
-      b.addEventListener("click", () => scroller.scrollBy({ left: Number(b.dataset.scroll) * step(), behavior: "smooth" })),
-    );
-    scroller.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
-    update();
-  }
-
-  // Reveal cards once as they scroll into view (kit §8). Without JS or with reduced motion, content shows at once.
-  const items = document.querySelectorAll<HTMLElement>(".pg-reveal");
-  if ("IntersectionObserver" in window) {
-    const io = new IntersectionObserver(
-      (entries) =>
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            e.target.classList.add("is-in");
-            io.unobserve(e.target);
-          }
-        }),
-      { rootMargin: "0px 0px -8% 0px" },
-    );
-    items.forEach((el) => io.observe(el));
-  } else {
-    items.forEach((el) => el.classList.add("is-in"));
-  }
-</script>

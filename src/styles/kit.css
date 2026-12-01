@@ -3,9 +3,7 @@
    This file wins over global.css. Loaded after it in BaseLayout.
 
    - Tokens below are the kit's, unchanged. Light is the default.
-   - Light is the default for everyone (chosen on review). Dark applies only when
-     the visitor picks it (data-theme="dark" on <html>), and only on pages rebuilt
-     on the kit (<html class="kit">), so pages not yet rebuilt never render half-dark.
+   - One theme only: light (the visitor theme toggle was removed on 2026-12-01).
    - .pg-dark turns one block dark inside a light page (mixed light and dark).
    - Older tokens (--bg, --text, --font ...) are aliased to the kit's, so pages
      not yet rebuilt pick up the kit palette and fonts.
@@ -87,11 +85,6 @@
   --font-head: var(--font-display);
 }
 
-/* Dark theme: kit pages only, when chosen with the toggle */
-:root.kit[data-theme="dark"] {
-  color-scheme: dark;
-}
-:root.kit[data-theme="dark"],
 .pg-dark {
   --surface-page: #0a0b10; --surface-card: #171923; --surface-raised: #262938;
   --border-card: #262938; --ink: #f4f5f9; --ink-muted: #9da3b4;
@@ -405,12 +398,10 @@ html.kit {
   background: var(--surface-raised);
   overflow: hidden;
 }
-:root.kit[data-theme="dark"] .pg-card,
 .pg-dark .pg-card {
   border: 1px solid var(--border-card);
   border-radius: var(--radius-lg);
 }
-:root.kit[data-theme="dark"] .pg-card-inverse,
 .pg-dark .pg-card-inverse {
   border: 2px solid var(--accent-text);
 }
@@ -485,12 +476,6 @@ html.kit {
   flex-shrink: 0;
   align-items: center;
   gap: var(--space-1);
-}
-.pg-theme {
-  display: none;
-}
-html.kit .pg-theme {
-  display: inline-flex;
 }
 .pg-menu-btn {
   display: none;
@@ -610,11 +595,6 @@ html.pg-locked {
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-4);
-}
-.pg-foot-theme {
-  height: 32px;
-  padding: 0 14px;
-  font-size: 13px;
 }
 
 /* ---- Forms (§6) ---------------------------------------------------- */
@@ -757,12 +737,6 @@ html.js .pg-reveal.is-in {
     radial-gradient(50% 50% at 0% 100%, color-mix(in srgb, var(--glow-signal) 20%, transparent), transparent 70%);
 }
 
-/* theme switch is instant: no colour fades while the tokens change */
-html.pg-theme-switching *,
-html.pg-theme-switching *::before,
-html.pg-theme-switching *::after {
-  transition: none !important;
-}
 
 
 /* ---- Dark block inside a light page (.pg-dark) ----------------------
@@ -1063,26 +1037,6 @@ a.pg-pill-link:hover {
   color: var(--on-accent);
 }
 
-/* ---- Dark theme: one continuous background ---------------------------
-   The whole page is dark, so dark blocks drop their own fill and glow (they would show as patches).
-   One soft glow sits behind the page, fixed to the window, so it carries on across every block.
-   Kept below full strength, as the kit asks for glows behind text. */
-:root.kit[data-theme="dark"] body {
-  background: transparent; /* the html background paints the page; the glow sits above it */
-}
-:root.kit[data-theme="dark"] .pg-dark {
-  background: transparent;
-}
-:root.kit[data-theme="dark"] .glow::before {
-  display: none;
-}
-:root.kit[data-theme="dark"] body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(60% 55% at 92% 0%, color-mix(in srgb, var(--glow-accent) 38%, transparent), transparent 70%),
-    radial-gradient(55% 50% at 0% 100%, color-mix(in srgb, var(--glow-signal) 16%, transparent), transparent 70%);
-}
+
+
+

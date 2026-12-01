@@ -1,24 +1,21 @@
 ---
-// AI Problem Board: product page (copy v2, src/data/problem-board.ts). Linked from the Do it yourself section on the landing page.
+// AI Problem Board: free tool page (src/data/problem-board.ts). Linked from Free tools on the home page. One free path, ends with the Sprint.
 // Built on the Pill & Glow kit; shared landing layouts come from landing.css, page layout from problem-board.css.
 import BaseLayout from "../layouts/BaseLayout.astro";
 import "../styles/landing.css";
 import "../styles/problem-board.css";
-import { bookHref, calendarUrl } from "../config";
-import { checkout, meta, hero, cost, what, how, example, asks, paths, kit, faq, decide } from "../data/problem-board";
+import { bookHref, bookLabel, bookNote, calendarUrl } from "../config";
+import { meta, hero, cost, what, how, example, asks, getBoard, survives, faq } from "../data/problem-board";
 
 const bookAttrs = calendarUrl ? { target: "_blank", rel: "noopener" } : {};
-const hrefFor = { free: "#free", kit: checkout.kit, kitReview: checkout.kitReview } as const;
-const freeAssets = kit.assets.filter((a) => a.access === "Free");
-const kitAssets = kit.assets.filter((a) => a.access !== "Free");
 ---
 
-<BaseLayout title={meta.title} description={meta.description} kit contactDialog={false}>
+<BaseLayout title={meta.title} description={meta.description} kit>
   {/* HERO: dark block with the glow; the problem, the promise, three ways in */}
-  <section class="pg-section pg-hero pg-dark glow">
+  <section class="pg-section pg-hero pg-dark">
     <div class="pg-container pg-hero-grid">
       <div class="pg-hero-title">
-        <a href="/#diy" class="pg-pill pg-pill-soft pg-pill-link">← {hero.eyebrow}</a>
+        <span class="pg-pill pg-pill-soft">{hero.eyebrow}</span>
         <h1 class="pg-display">{hero.title}</h1>
       </div>
       <div class="pg-hero-text">
@@ -26,9 +23,8 @@ const kitAssets = kit.assets.filter((a) => a.access !== "Free");
         <p class="pg-lead">{hero.sub}</p>
         <div class="pg-hero-actions">
           <a href="#free" class="pg-btn pg-btn-primary">{hero.free}</a>
-          <a href="#paths" class="pg-btn pg-btn-secondary">{hero.kit}</a>
-          <a href={bookHref} class="pg-btn pg-btn-secondary" {...bookAttrs}>{hero.session}</a>
         </div>
+        <p class="pg-small"><a class="pg-link" href={bookHref} {...bookAttrs}>{hero.bookLink} →</a></p>
       </div>
     </div>
   </section>
@@ -116,7 +112,7 @@ const kitAssets = kit.assets.filter((a) => a.access !== "Free");
   </section>
 
   {/* EXAMPLE: a dark band with the filled board and the value */}
-  <div class="pg-dark pg-dark-band glow">
+  <div class="pg-dark pg-dark-band">
     <section id="example" class="pg-section">
       <div class="pg-container">
         <div class="pg-head pg-head-stack">
@@ -171,116 +167,6 @@ const kitAssets = kit.assets.filter((a) => a.access !== "Free");
     </div>
   </section>
 
-  {/* CHOOSE YOUR PATH: three options, the kit is the one accent card; the workshop sits under "Use something else" */}
-  <section id="paths" class="pg-section">
-    <div class="pg-container">
-      <div class="pg-head">
-        <h2 class="pg-h1">{paths.heading}</h2>
-      </div>
-      <ul class="pg-grid-3 pb-paths">
-        {
-          paths.options.map((o, i) => {
-            const href = hrefFor[o.action];
-            return (
-              <li class:list={["pg-card pb-path pg-reveal", o.featured && "pg-card-accent"]} style={`--i:${i}`}>
-                <span class:list={["pg-pill", o.featured ? "pg-pill-dark" : "pg-pill-soft"]}>{o.name}</span>
-                <p class="pb-price">
-                  {o.price}
-                  {o.priceNote && <span class="pb-price-note">{o.priceNote}</span>}
-                </p>
-                <div class="pb-path-block">
-                  <h3 class="pg-label">What you get</h3>
-                  <p class="pg-small">{o.gets}</p>
-                </div>
-                <div class="pb-path-block">
-                  <h3 class="pg-label">Pick this if</h3>
-                  <p class="pg-small">{o.pick}</p>
-                </div>
-                <div class="pg-card-foot">
-                  {href ? (
-                    <a
-                      href={href}
-                      class:list={["pg-btn", o.featured ? "pg-btn-on-inverse" : o.action === "free" ? "pg-btn-primary" : "pg-btn-secondary"]}
-                    >
-                      {o.button}
-                    </a>
-                  ) : (
-                    <span class="pg-pill pg-pill-dashed">Coming soon</span>
-                  )}
-                </div>
-              </li>
-            );
-          })
-        }
-      </ul>
-      <div class="pg-card pg-card-outlined pb-else pg-reveal">
-        <h3 class="pg-h3">{paths.elseHeading}</h3>
-        <dl class="pg-rows pb-rows-wide">
-          {
-            paths.else.map((e) => (
-              <div>
-                <dt>{e.when}</dt>
-                <dd>
-                  {e.then}
-                  {e.link && (
-                    <>
-                      {" "}
-                      <a href={e.book ? bookHref : "#"} class="pg-link" {...(e.book ? bookAttrs : {})}>{e.link} →</a>
-                    </>
-                  )}
-                </dd>
-              </div>
-            ))
-          }
-        </dl>
-      </div>
-    </div>
-  </section>
-
-  {/* WHAT IS IN THE KIT: free assets first, then the kit, each row with what it does */}
-  <section id="kit" class="pg-section">
-    <div class="pg-container">
-      <div class="pg-head pg-head-stack">
-        <h2 class="pg-h1">{kit.heading}</h2>
-        <p class="pg-lead">Formats: {kit.formats}</p>
-      </div>
-      <div class="pb-kit">
-        <div class="pg-card pg-reveal">
-          <div class="pb-kit-head">
-            <h3 class="pg-h3">Free</h3>
-            <span class="pg-pill pg-pill-success">{freeAssets.length} assets</span>
-          </div>
-          <dl class="pg-rows pb-rows-wide">
-            {
-              freeAssets.map((a) => (
-                <div>
-                  <dt>{a.name}</dt>
-                  <dd>{a.text}</dd>
-                </div>
-              ))
-            }
-          </dl>
-        </div>
-        <div class="pg-card pg-reveal">
-          <div class="pb-kit-head">
-            <h3 class="pg-h3">Kit</h3>
-            <span class="pg-pill pg-pill-soft">the free assets plus {kitAssets.length} more</span>
-          </div>
-          <dl class="pg-rows pb-rows-wide">
-            {
-              kitAssets.map((a) => (
-                <div>
-                  <dt>{a.name}</dt>
-                  <dd>{a.text}</dd>
-                </div>
-              ))
-            }
-          </dl>
-        </div>
-      </div>
-    </div>
-  </section>
-
   {/* QUESTIONS: same split layout as the landing page */}
   <section id="faq" class="pg-section">
     <div class="pg-container pg-faq-split">
@@ -300,39 +186,17 @@ const kitAssets = kit.assets.filter((a) => a.access !== "Free");
     </div>
   </section>
 
-  {/* DECIDE: dark block; the three paths on the left, the free board form on the right */}
-  <section id="free" class="pg-section pg-dark glow">
+  {/* GET THE BOARD: the one free path, with the form */}
+  <section id="free" class="pg-section">
     <div class="pg-container">
-      <div class="pg-head pg-head-stack">
-        <h2 class="pg-h1">{decide.heading}</h2>
-        <p class="pg-lead">{decide.lead}</p>
-      </div>
+      <p class="pg-label pb-section-label">{getBoard.label}</p>
       <div class="pg-split">
         <div class="pb-stack">
-          <dl class="pg-rows pb-decide">
-            {
-              decide.options.map((o) => (
-                <div>
-                  <dt>{o.q}</dt>
-                  <dd>{o.a}</dd>
-                </div>
-              ))
-            }
-          </dl>
-          <div class="pg-hero-actions">
-            {
-              checkout.kit ? (
-                <a href={checkout.kit} class="pg-btn pg-btn-contrast">{decide.kitButton}</a>
-              ) : (
-                <span class="pg-pill pg-pill-dashed">Kit: coming soon</span>
-              )
-            }
-            <a href={bookHref} class="pg-btn pg-btn-secondary" {...bookAttrs}>{hero.session}</a>
-          </div>
+          <span class="pg-pill pg-pill-soft pb-free-pill">{getBoard.name} · {getBoard.note}</span>
+          <p class="pg-lead">{getBoard.gets}</p>
         </div>
-        <div class="pg-card pg-reveal">
-          <h3 class="pg-h3">{decide.formTitle}</h3>
-          <p class="pg-small">{decide.formText}</p>
+        <div class="pg-card pg-card-outlined">
+          <h3 class="pg-h3">{getBoard.button}</h3>
           <form
             class="pg-form"
             data-form
@@ -354,11 +218,28 @@ const kitAssets = kit.assets.filter((a) => a.access !== "Free");
             <input type="hidden" name="request" value="AI Problem Board: free board" />
             <input type="checkbox" name="botcheck" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true" />
             <div class="pg-card-foot">
-              <button type="submit" class="pg-btn pg-btn-primary">{decide.formButton}</button>
+              <button type="submit" class="pg-btn pg-btn-secondary">{getBoard.formButton}</button>
               <p class="pg-status" data-status role="status" aria-live="polite"></p>
             </div>
+            <p class="pg-small">By sending, you agree that I store your details to send you the board. See the <a class="pg-link" href="/privacy">privacy policy</a>.</p>
           </form>
         </div>
+      </div>
+    </div>
+  </section>
+
+  {/* WHEN AN IDEA SURVIVES: the Sprint, the one booking button */}
+  <section class="pg-section">
+    <div class="pg-container">
+      <div class="pg-card pg-card-accent pb-survives">
+        <span class="pg-label pb-survives-label">{survives.label}</span>
+        <h2 class="pg-h1">{survives.title}</h2>
+        <p class="pg-body">{survives.text}</p>
+        <div class="pg-card-foot">
+          <a href={bookHref} class="pg-btn pg-btn-on-inverse" {...bookAttrs}>{bookLabel}</a>
+          <a class="pb-survives-link" href={survives.link.href}>{survives.link.label} →</a>
+        </div>
+        <p class="pg-small">{bookNote}</p>
       </div>
     </div>
   </section>

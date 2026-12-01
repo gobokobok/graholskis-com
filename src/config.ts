@@ -30,7 +30,7 @@ export const heroPhoto = { src: "/images/aleksandrs.webp", alt: "Aleksandrs Grah
 export const legal = {
   owner: "Aleksandrs Graholskis",
   country: "Latvia",
-  updated: "26 October 2026",
+  updated: "1 December 2026",
 };
 
 /** TODO: base domain for live tools on subdomains. */
@@ -40,21 +40,23 @@ export const domain = "graholskis.com";
 
 export const site = {
   name: "Aleksandrs Graholskis",
-  role: "AI Enablement Lead",
-  tagline: "I help organisations move from AI experiments to governed, scaled adoption.",
+  role: "AI Architect",
+  tagline: "I build working AI prototypes on Microsoft 365 for teams in regulated organisations, in two weeks.",
 };
 
 /** Primary call to action. Goes to the calendar when set, otherwise to the contact form. */
 export const bookHref = calendarUrl || "/#contact";
-export const bookLabel = "Book a call";
+export const bookLabel = "Book a 30-minute call";
+
+/** Under every booking button. */
+export const bookNote = "Pick a time, answer 3 short questions, and I will tell you honestly whether a Sprint fits.";
 
 // ---- Navigation -------------------------------------------------------------
 
-/** Landing page copy v3: Workshop · How it works · Work · Do it yourself · FAQ · About, then the call button. */
+/** Rebuild 2026-12-01: Sprint · Work · About, then the call button. */
 export const nav = [
-  { href: "/#workshop", label: "Workshop" },
-  { href: "/#work", label: "Portfolio" },
-  { href: "/#diy", label: "Do it yourself" },
+  { href: "/ai-prototype-sprint", label: "Sprint" },
+  { href: "/#work", label: "Work" },
   { href: "/#about", label: "About" },
 ];
 
@@ -64,184 +66,12 @@ export const footerNav = [
   { href: "/terms", label: "Terms of use" },
 ];
 
-// ---- What I do --------------------------------------------------------------
-
-export const services = [
-  {
-    title: "Build",
-    body: "Working AI agents, workflows and web apps, built with Claude Code and taken to production. Not slides, running systems.",
-  },
-  {
-    title: "Architect",
-    body: "The central AI platform that every team goes through: cost control, agent access, data masking and an AI asset catalogue. One entry point instead of fifty unmanaged API keys.",
-  },
-  {
-    title: "Enable",
-    body: "Workshops and training on Claude, Claude Code and governed AI use. From the first agent to company-wide rules.",
-  },
-];
-
-// ---- What I have built ------------------------------------------------------
-// Add a card by adding an object. `caseHref` and `liveHref` are optional.
-// `visual` picks the schematic on the card: "pipeline" (uses `flow`), "platform" or "person".
-
-export interface WorkItem {
-  title: string;
-  summary: string;
-  badge?: string;
-  caseHref?: string;
-  liveHref?: string;
-  visual: "pipeline" | "platform" | "person";
-  flow?: { label: string; c?: number }[];
-}
-
-export const workHeading = "What I have built";
-
-export const work: WorkItem[] = [
-  {
-    title: "Content Factory",
-    summary:
-      "A multi-agent video production platform with 27 specialised workers, live in production. It cut a 4-minute video from up to a working day to 20 to 30 minutes.",
-    caseHref: "/cases/content-factory",
-    liveHref: `https://cf.${domain}`,
-    visual: "pipeline",
-    flow: [
-      { label: "Idea", c: 1 },
-      { label: "Script", c: 2 },
-      { label: "Storyboard", c: 3 },
-      { label: "Assets", c: 4 },
-      { label: "Render", c: 5 },
-    ],
-  },
-  {
-    title: "Reference AI Platform",
-    summary: "Gateway with cost tracking, agent access control and PII masking.",
-    badge: "In progress",
-    visual: "platform",
-  },
-  {
-    title: "Enterprise IAM, employee identity onboarding",
-    summary:
-      "Identity lifecycle and governance model for a 25,000-person organisation. The same principle now applies to AI agents: nothing runs without an accountable owner.",
-    caseHref: "/cases/enterprise-iam",
-    visual: "person",
-  },
-];
-
-// ---- Labs -------------------------------------------------------------------
-// One tile per live tool on a subdomain. Add a tile by adding a line.
-// `video`: a YouTube video id for the 60-second walkthrough. Empty shows a placeholder slot.
-// Leave `video` out to hide the slot.
-
-export interface LabItem {
-  name: string;
-  line: string;
-  /** Link target. Empty shows a "Coming soon" chip instead of a link. */
-  href: string;
-  /** Link text. Default: "Open the tool". */
-  cta?: string;
-  video?: string;
-}
-
-export const labs: LabItem[] = [
-  {
-    name: "Content Factory",
-    line: "Live video production platform with a human approving each step.",
-    href: `https://cf.${domain}`,
-    video: "", // TODO: YouTube video id of the 60-second walkthrough
-  },
-  {
-    name: "ADLM via Claude Code",
-    line: "A walkthrough of my approach to delivering solutions with Claude Code.",
-    href: "https://www.youtube.com/watch?v=NL1U9x3Tgw0",
-    cta: "Watch the video",
-    video: "NL1U9x3Tgw0",
-  },
-];
-
-// ---- Workshops --------------------------------------------------------------
-// Each topic has its own page at /workshops/<slug>. Put longer content in `details`
-// (title + body pairs); they appear on the detail page once filled.
-
-export interface WorkshopTopic {
-  slug: string;
-  title: string;
-  summary: string;
-  details: { title: string; body: string }[];
-}
-
-export const workshops = {
-  topics: [
-    {
-      slug: "building-with-claude-code",
-      title: "Building with Claude Code",
-      summary:
-        "A hands-on session where your team builds a working agent or app from a real use case, and learns the workflow to keep going on their own.",
-      details: [], // TODO: audience, agenda, prerequisites, outcomes
-    },
-    {
-      slug: "claude-for-teams",
-      title: "Claude for teams: Cowork, Code and agents",
-      summary:
-        "A practical tour of how teams use Claude in daily work, from Cowork and Claude Code to agents, and where each one fits.",
-      details: [],
-    },
-    {
-      slug: "governing-ai-use",
-      title: "Governing AI use across the organisation",
-      summary:
-        "How to set rules people can follow: which data may go where, who owns which agent, and how costs and access are controlled.",
-      details: [],
-    },
-  ] as WorkshopTopic[],
-  formats: "Half-day or full-day, on-site or remote.",
-  /** Hidden until filled: { quote: "...", by: "Name, Role, Company" } */
-  testimonial: null as { quote: string; by: string } | null,
-};
-
-// ---- Resources --------------------------------------------------------------
-// `kind: "free"` shows the email capture. Paid items use `checkoutUrl` (Lemon Squeezy overlay link).
-// Empty `checkoutUrl` shows a disabled "Coming soon" button. Empty `price` shows "Price TBC".
-
-export interface ResourceItem {
-  title: string;
-  line: string;
-  kind: "free" | "paid";
-  price: string;
-  checkoutUrl: string;
-}
-
-export const resources: ResourceItem[] = [
-  {
-    title: "AI Adoption Readiness Checklist",
-    line: "A short checklist to see how ready your organisation is for governed AI use.",
-    kind: "free",
-    price: "Free",
-    checkoutUrl: "",
-  },
-  {
-    title: "AI Platform Blueprint",
-    line: "The reference design for a central AI platform: gateway, cost control, access and data masking.",
-    kind: "paid",
-    price: "", // TODO
-    checkoutUrl: "", // TODO: Lemon Squeezy checkout link
-  },
-  {
-    title: "Build your first agent with Claude Code",
-    line: "Online training: from an empty folder to a working agent, built with Claude Code.",
-    kind: "paid",
-    price: "", // TODO
-    checkoutUrl: "", // TODO: Lemon Squeezy checkout link
-  },
-];
-
 // ---- Background -------------------------------------------------------------
 
 export const background =
   "Before AI, I spent four years as Enterprise Architect at Siemens Gamesa, chaired the Architecture Review Board and led programmes including a €2.5M customer platform. I also ran my own consultancy across logistics, healthcare and e-commerce. TOGAF certified, MSc Economics.";
 
 // ---- Earlier work -----------------------------------------------------------
-// Entries without `href` show "Case to be added".
 
 export interface EarlierItem {
   title: string;
@@ -255,7 +85,9 @@ export const earlierWork: EarlierItem[] = [
     summary: "From a 20-line requirements list to an RFID business case with over €500K in identified annual savings.",
     href: "/cases/industrial-iot",
   },
-  { title: "DXP", summary: "" }, // TODO: one-line summary and case page,
-  { title: "MyChildApp", summary: "" }, // TODO: one-line summary and case page,
-  { title: "E-commerce", summary: "" }, // TODO: one-line summary and case page,
+  {
+    title: "Enterprise IAM, aligned onboarding and offboarding",
+    summary: "A governed identity lifecycle for employees and external users across a 25,000-person organisation.",
+    href: "/cases/enterprise-iam",
+  },
 ];

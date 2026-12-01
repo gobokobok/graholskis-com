@@ -4,7 +4,7 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import CaseVisual from "../../components/CaseVisual.astro";
 import { cases, type Case } from "../../data/cases";
-import { links as siteLinks } from "../../config";
+import { links as siteLinks, bookHref, bookLabel, bookNote, calendarUrl } from "../../config";
 import "../../styles/case.css";
 
 export function getStaticPaths() {
@@ -24,19 +24,30 @@ const linkMeta = {
 } as const;
 const links = c.links
   ? (Object.keys(linkMeta) as (keyof typeof linkMeta)[])
-      .filter((k) => c.links![k])
+      .filter((k) => c.links![k]?.href) // links not published yet are left out
       .map((k) => ({ ...linkMeta[k], ...c.links![k]! }))
   : [];
 const primary = links.find((l) => l.href);
 // "Python, FastAPI, ..., Railway." shown as pills
 const stack = c.solution.stack.replace(/\.$/, "").split(/,\s*/);
+const h = {
+  request: "Business request",
+  challenges: "Challenges",
+  solution: "Delivered solution",
+  outcome: "Outcome",
+  lessons: "Lessons learned",
+  ...c.headings,
+};
+const back = c.back ?? { href: "/", label: "Home" };
+const bookAttrs = calendarUrl ? { target: "_blank", rel: "noopener" } : {};
 ---
 
 <BaseLayout title={c.title} description={c.summary} kit>
   {/* 1. HEADER: a dark block with the product screenshots */}
-  <section class="pg-section pg-dark glow cs-hero">
+  <section class="pg-section pg-dark cs-hero">
     <div class="pg-container">
-      <a href="/#work" class="pg-link cs-back">← All cases</a>
+      <a href={back.href} class="pg-link cs-back">← {back.label}</a>
+      {c.eyebrow && <span class="pg-pill pg-pill-soft cs-eyebrow">{c.eyebrow}</span>}
       <h1 class="pg-h1 cs-title">{c.title}</h1>
       <p class="pg-lead">{c.summary}</p>
       {
@@ -80,7 +91,7 @@ const stack = c.solution.stack.replace(/\.$/, "").split(/,\s*/);
   <section class="pg-section">
     <div class="pg-container">
       <div class="pg-head">
-        <h2 class="pg-h1">Business request</h2>
+        <h2 class="pg-h1">{h.request}</h2>
       </div>
       <div class="cs-text">
         {c.request.map((p) => <p class="pg-lead">{p}</p>)}
@@ -88,11 +99,12 @@ const stack = c.solution.stack.replace(/\.$/, "").split(/,\s*/);
     </div>
   </section>
 
-  {/* 3. CHALLENGES */}
+  {/* 3. CHALLENGES (left out when a case has none) */}
+  {c.challenges.length > 0 && (
   <section class="pg-section">
     <div class="pg-container">
       <div class="pg-head">
-        <h2 class="pg-h1">Challenges</h2>
+        <h2 class="pg-h1">{h.challenges}</h2>
       </div>
       <ul class="cs-cards">
         {
@@ -112,12 +124,13 @@ const stack = c.solution.stack.replace(/\.$/, "").split(/,\s*/);
       </ul>
     </div>
   </section>
+  )}
 
   {/* 4. DELIVERED SOLUTION */}
   <section class="pg-section">
     <div class="pg-container">
       <div class="pg-head">
-        <h2 class="pg-h1">Delivered solution</h2>
+        <h2 class="pg-h1">{h.solution}</h2>
       </div>
       <div class="cs-text">
         {c.solution.intro.map((p) => <p class="pg-lead">{p}</p>)}
@@ -160,6 +173,22 @@ const stack = c.solution.stack.replace(/\.$/, "").split(/,\s*/);
         )
       }
 
+      {
+        c.decisions && (
+          <div class="cs-block">
+            <h3 class="pg-h2 cs-subhead">{c.decisions.heading}</h3>
+            <ul class="cs-cards">
+              {c.decisions.items.map((d, i) => (
+                <li class="pg-card pg-card-outlined pg-reveal" style={`--i:${i}`}>
+                  <h4 class="pg-h3">{d.title}</h4>
+                  <p class="pg-small">{d.body}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )
+      }
+
       <div class="cs-stack cs-block">
         <h3 class="pg-label">Tech stack</h3>
         <ul class="cs-pills">
@@ -174,7 +203,7 @@ const stack = c.solution.stack.replace(/\.$/, "").split(/,\s*/);
     <section class="pg-section">
       <div class="pg-container">
         <div class="pg-head">
-          <h2 class="pg-h1">Outcome</h2>
+          <h2 class="pg-h1">{h.outcome}</h2>
         </div>
         {
           c.figures && (
@@ -205,7 +234,7 @@ const stack = c.solution.stack.replace(/\.$/, "").split(/,\s*/);
   <section class="pg-section">
     <div class="pg-container">
       <div class="pg-head">
-        <h2 class="pg-h1">Lessons learned</h2>
+        <h2 class="pg-h1">{h.lessons}</h2>
       </div>
       <ul class="cs-cards">
         {
@@ -257,18 +286,26 @@ const stack = c.solution.stack.replace(/\.$/, "").split(/,\s*/);
     <div class="pg-container">
       <div class="pg-card pg-card-inverse cs-cta">
         <div>
-          <h2 class="pg-h1">Have a project like this?</h2>
-          <p class="pg-lead">A 30-minute call to see whether I can help.</p>
+          <h2 class="pg-h1">Have one process you would like to see working with AI?</h2>
+          <p class="pg-lead">Book a 30-minute call. I will tell you honestly whether a Sprint makes sense for it.</p>
         </div>
         <div class="cs-cta-actions">
-          <a href="/#contact" class="pg-btn pg-btn-primary">Get in touch</a>
-          <a href={siteLinks.linkedin} class="pg-btn pg-btn-on-inverse" rel="noopener" target="_blank">LinkedIn ↗</a>
+          <a href={bookHref} class="pg-btn pg-btn-on-inverse" {...bookAttrs}>{bookLabel}</a>
+          <p class="pg-small cs-cta-note">{bookNote}</p>
+          <p class="pg-small cs-cta-note">
+            <a class="pg-link" href="/ai-prototype-sprint">See the Sprint →</a> ·
+            <a class="pg-link" href={siteLinks.linkedin} rel="noopener" target="_blank">LinkedIn ↗</a>
+          </p>
         </div>
       </div>
-      <a href={`/cases/${next.slug}`} class="pg-card cs-next">
-        <span class="pg-label">Next case</span>
-        <span class="pg-h3">{next.title} →</span>
-      </a>
+      {
+        !c.hideNext && (
+          <a href={`/cases/${next.slug}`} class="pg-card cs-next">
+            <span class="pg-label">Next case</span>
+            <span class="pg-h3">{next.title} →</span>
+          </a>
+        )
+      }
     </div>
   </section>
 </BaseLayout>

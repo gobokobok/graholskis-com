@@ -8,6 +8,16 @@ export interface CaseLink {
 
 export interface Case {
   slug: string;
+  /** Small label above the title, for example "Case · Banking · Microsoft 365". */
+  eyebrow?: string;
+  /** Back link at the top of the page. Default: Home. */
+  back?: { href: string; label: string };
+  /** Section titles, when a case uses its own words. */
+  headings?: { request?: string; challenges?: string; solution?: string; outcome?: string; lessons?: string };
+  /** Named decisions, shown as cards after the solution. */
+  decisions?: { heading: string; items: { title: string; body: string }[] };
+  /** Hide the "Next case" link (cases that should end on the booking button). */
+  hideNext?: boolean;
   /** Short name for the landing-page card. */
   cardTitle: string;
   /** Page title (H1). */
@@ -60,7 +70,91 @@ export interface Case {
 
 export const cases: Case[] = [
   {
+    slug: "knowledge-assistant",
+    eyebrow: "Case · Banking · Microsoft 365",
+    back: { href: "/#work", label: "All work" },
+    cardTitle: "Knowledge Assistant for a bank\u2019s analytics teams",
+    title: "A knowledge assistant that only answers from approved work",
+    summary:
+      "An assistant in Teams that captures lessons and code when a task closes and makes them searchable only after the head of department approves them.",
+    meta: [
+      { k: "Client", v: "A bank\u2019s analytics teams (not named)" },
+      { k: "Role", v: "Solution designer and sole builder" },
+      { k: "Platform", v: "Microsoft 365, Copilot Studio, Power Automate, SharePoint, Teams" },
+      { k: "Period", v: "November 2026" },
+    ],
+    chips: ["Microsoft 365", "Copilot Studio", "Power Automate"],
+    headings: {
+      request: "The problem",
+      solution: "What I built",
+      outcome: "Results",
+      lessons: "What this means for your team",
+    },
+    request: [
+      "Analytics teams in a bank repeated work that had been done before: model updates, management reports, categorisation changes. Lessons stayed in people\u2019s heads and code stayed in task folders. When the next similar task started, nobody found either.",
+      "Generic \u201cchat with your documents\u201d tools did not solve this. They answer from whatever is indexed, including unfinished and unreviewed work, and they do not capture anything new. The bank needed to see, in a workshop, that knowledge can be captured at the end of a task, reviewed by a person and reused at the start of the next one, on its existing Microsoft 365 and without new licences.",
+    ],
+    challenges: [],
+    solution: {
+      intro: ["An assistant in Teams, backed by SharePoint and Power Automate, that supports the full life of a task:"],
+      parts: [
+        { title: "Ask", body: "Answers only from approved case cards, code cards and playbooks, with the source cited. Says so when nothing relevant exists." },
+        { title: "Start a task", body: "Registers it, creates its folder from a template, returns the playbook and the closest past case." },
+        { title: "Close a task", body: "Asks the retrospective questions and drafts a case card. The owner confirms, and nothing is invented." },
+        {
+          title: "Code cards",
+          body: "SQL and notebooks become searchable snippets. An AI step describes each one and removes secrets and customer IDs. The code itself stays unchanged.",
+        },
+        { title: "Approve", body: "The head of department approves everything in one Teams approval. Nothing is searchable before that." },
+        { title: "Live changes", body: "Answers about recent changes from source control, with change IDs and links." },
+      ],
+      stack: "Microsoft 365, Copilot Studio, Power Automate, SharePoint, Teams.",
+    },
+    decisions: {
+      heading: "Key decisions",
+      items: [
+        {
+          title: "The AI decides, the workflows act",
+          body: "The assistant understands the question and picks a tool. Every step that changes data is a fixed workflow that ends with a person confirming or approving.",
+        },
+        {
+          title: "Knowledge only after approval",
+          body: "Drafts are excluded from search. I also switched off access to users\u2019 mail and chats, so answers cannot come from unreviewed sources.",
+        },
+        { title: "Identity from the platform, not the chat", body: "Access checks cannot be manipulated from a prompt." },
+        {
+          title: "Portable by design",
+          body: "One solution, settings as variables, SharePoint built by script, so the bank can install it in its own environment.",
+        },
+      ],
+    },
+    figures: [
+      { metric: "8", label: "workflows tested end to end with three user roles" },
+      { metric: "0", label: "new licences to run it" },
+      { metric: "$1.60", label: "measured cost of one full run" },
+    ],
+    outcome: [
+      "11 of the 19 capabilities in the target design built, 7 partly, with a clear path to a pilot.",
+      "A deployment guide and scripts, so the bank can install it without me or any AI coding tool.",
+      "A cleaned reference version published on GitHub.",
+    ],
+    outcomeAsList: true,
+    lessons: [
+      "The same approach works for most knowledge-heavy teams on Microsoft 365: one process, a fixed workflow with AI only where it adds value, human approval, and measured cost. That is what the Sprint delivers in two weeks.",
+    ],
+    links: {
+      code: {
+        href: "https://github.com/gobokobok/knowledge-assistant-m365-reference",
+        note: "The cleaned public reference version.",
+      },
+    },
+    hideNext: true,
+    placeholder: false,
+    visual: { kind: "flow", steps: [{ label: "Ask" }, { label: "Start" }, { label: "Close" }, { label: "Approve" }] },
+  },
+  {
     slug: "content-factory",
+    back: { href: "/", label: "Home" },
     cardTitle: "GenAI for online content creators",
     title: "GenAI for online content creators",
     summary: "A pipeline that turns a creator’s idea into a finished video, with human-in-the-loop approvals.",
@@ -139,6 +233,7 @@ export const cases: Case[] = [
   },
   {
     slug: "industrial-iot",
+    back: { href: "/earlier-work", label: "Earlier work" },
     cardTitle: "Equipment tracking with IoT devices",
     title: "Equipment tracking with IoT devices",
     summary:
@@ -197,6 +292,7 @@ export const cases: Case[] = [
   },
   {
     slug: "enterprise-iam",
+    back: { href: "/earlier-work", label: "Earlier work" },
     cardTitle: "Enterprise IAM, aligned onboarding and offboarding",
     title: "Enterprise IAM, aligned onboarding and offboarding",
     summary:

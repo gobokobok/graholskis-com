@@ -1,0 +1,35 @@
+---
+// After booking a call: set as the Calendly redirect (Event type > Booking page options > Redirect to
+// https://www.graholskis.com/thank-you). Copy from docs/rebuild/site-copy.md §6.
+// /call/thanks redirects here (Caddyfile). Unlisted: reached only after booking, kept out of search results.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import "../styles/legal.css";
+---
+
+<BaseLayout title="Your call is booked" description="Your call is booked. Here is how to make the 30 minutes useful." kit bare noindex>
+  <section class="pg-section pg-dark lg-hero">
+    <div class="pg-container">
+      <span class="pg-pill pg-pill-soft">Call booked</span>
+      <h1 class="pg-h1">Your call is booked</h1>
+      <p class="pg-lead">You will get a calendar invitation with the link in a few minutes.</p>
+    </div>
+  </section>
+
+  <section class="pg-section">
+    <div class="pg-container">
+      <article class="lg-prose">
+        <p>To make the 30 minutes useful, please think about one process you would like to see working with AI:</p>
+        <ul>
+          <li>What does the team do today, and where does time go?</li>
+          <li>Is there a number attached, such as hours a week, errors or turnaround time?</li>
+          <li>Who would need to say yes to a pilot?</li>
+        </ul>
+        <p>
+          If you have not done it yet, the 5-minute readiness check gives us a good starting point.
+          <a class="pg-link" href="/readiness-check">Take the check →</a>
+        </p>
+        <p>Talk soon,<br />Aleksandrs</p>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

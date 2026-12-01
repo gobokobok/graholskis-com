@@ -7,5 +7,11 @@
 	@assets path /_astro/*
 	header @assets Cache-Control "public, max-age=31536000, immutable"
 
+	# Old workshop offers were removed in the December 2026 rebuild.
+	redir /workshops/* /ai-prototype-sprint 301
+
+	# The booking thank-you page also answers at the path in the site plan.
+	redir /call/thanks /thank-you 302
+
 	file_server
 }

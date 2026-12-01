@@ -1,0 +1,248 @@
+---
+// 2-Week AI Prototype Sprint: the one offer page. Copy in src/data/sprint.ts (from docs/rebuild/landing-page.md).
+// No site navigation here: wordmark only, one action throughout ("Book a 30-minute call").
+import BaseLayout from "../layouts/BaseLayout.astro";
+import "../styles/landing.css";
+import "../styles/site.css";
+import { bookHref, calendarUrl, contactEmail, links, heroPhoto } from "../config";
+import {
+  meta, placeholders, underButton, bookLabel, hero, problem, cost, audience, steps, deliverables,
+  price, work, notReady, after, about, faq, final,
+} from "../data/sprint";
+
+const bookAttrs = calendarUrl ? { target: "_blank", rel: "noopener" } : {};
+const ext = { target: "_blank", rel: "noopener" };
+const heroFacts = [
+  ...hero.facts,
+  placeholders.nextStart && `Next start: ${placeholders.nextStart}`,
+  placeholders.foundingLeft && `${placeholders.foundingLeft} founding places left`,
+].filter(Boolean);
+---
+
+<BaseLayout title={meta.title} description={meta.description} kit bare contactDialog={false}>
+  {/* 1. HERO: fits one phone screen */}
+  <section class="pg-section pg-hero pg-dark">
+    <div class="pg-container sp-hero">
+      <span class="pg-pill pg-pill-soft">{hero.label}</span>
+      <h1 class="pg-display">{hero.title}</h1>
+      <p class="pg-lead">{hero.sub}</p>
+      <p class="pg-small sp-cred">{hero.credibility}</p>
+      <div class="sp-book">
+        <a href={bookHref} class="pg-btn pg-btn-primary" {...bookAttrs}>{bookLabel}</a>
+        <p class="pg-small">{underButton}</p>
+        <p class="pg-small sp-facts">{heroFacts.join(" · ")}</p>
+      </div>
+    </div>
+  </section>
+
+  {/* 2. PROBLEM and 3. WHAT WAITING COSTS */}
+  <section class="pg-section">
+    <div class="pg-container sp-split">
+      <div class="sp-stack">
+        <p class="pg-label sp-label">{problem.label}</p>
+        {problem.paragraphs.map((p) => <p class="pg-body">{p}</p>)}
+      </div>
+      <div class="pg-card pg-card-outlined sp-cost">
+        <p class="pg-label sp-label">{cost.label}</p>
+        <p class="sp-figure">{cost.figure}</p>
+        <p class="pg-label">{cost.caption}</p>
+        <p class="pg-body">{cost.text}</p>
+        <p class="pg-small sp-muted">
+          {cost.source} (<a class="pg-link" href={cost.sourceLink.href} {...ext}>{cost.sourceLink.label} ↗</a>). {cost.sourceEnd}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  {/* 4. WHO IT IS FOR */}
+  <section class="pg-section sp-tight">
+    <div class="pg-container sp-narrow sp-stack">
+      <p class="pg-label sp-label">{audience.label}</p>
+      <p class="pg-lead sp-ink">{audience.fit}</p>
+      <p class="pg-body sp-muted">{audience.notFit}</p>
+    </div>
+  </section>
+
+  {/* 5. HOW IT WORKS */}
+  <section class="pg-section">
+    <div class="pg-container">
+      <p class="pg-label sp-label">{steps.label}</p>
+      <ol class="sp-grid-3">
+        {
+          steps.items.map((s) => (
+            <li class="pg-card">
+              <span class="pg-label">{s.num} · {s.when}</span>
+              <h3 class="pg-h3">{s.title}</h3>
+              <p class="pg-small">{s.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  {/* 6. WHAT YOU GET */}
+  <section class="pg-section sp-tight">
+    <div class="pg-container sp-split">
+      <div class="sp-stack">
+        <p class="pg-label sp-label">{deliverables.label}</p>
+        <ul class="sp-list">
+          {deliverables.items.map((d) => <li class="pg-body">{d}</li>)}
+        </ul>
+      </div>
+      <div class="pg-card sp-need">
+        <h3 class="pg-h3">{deliverables.needHeading}</h3>
+        <p class="pg-body">{deliverables.need}</p>
+      </div>
+    </div>
+  </section>
+
+  {/* 7. PRICE AND GUARANTEE */}
+  <section class="pg-section" id="price">
+    <div class="pg-container">
+      <p class="pg-label sp-label">{price.label}</p>
+      <div class="pg-grid-2">
+        <div class="pg-card pg-card-outlined">
+          <p class="sp-figure">{price.amount} <span class="sp-figure-note">{price.amountNote}</span></p>
+          <p class="pg-body">{price.terms}</p>
+          <p class="pg-small"><strong>Founding clients:</strong> {price.founding}</p>
+        </div>
+        <div class="pg-card pg-card-outlined">
+          <h3 class="pg-h3">{price.guaranteeTitle}</h3>
+          {price.guarantee.map((g) => <p class="pg-body">{g}</p>)}
+        </div>
+      </div>
+      <div class="sp-book sp-book-center">
+        <a href={bookHref} class="pg-btn pg-btn-primary" {...bookAttrs}>{bookLabel}</a>
+        <p class="pg-small">{underButton}</p>
+      </div>
+    </div>
+  </section>
+
+  {/* 8. RECENT WORK */}
+  <section class="pg-section pg-dark">
+    <div class="pg-container sp-stack">
+      <p class="pg-label sp-label">{work.label}</p>
+      <h2 class="pg-h1 sp-work-title">{work.title}</h2>
+      <div class="sp-narrow sp-stack">
+        {work.paragraphs.map((p) => <p class="pg-body">{p}</p>)}
+      </div>
+      <ul class="sp-grid-3 sp-stats">
+        {
+          work.stats.map((s) => (
+            <li class="pg-card">
+              <span class="sp-stat">{s.value}</span>
+              <span class="pg-small">{s.label}</span>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="pg-body sp-narrow">{work.note}</p>
+      <p class="pg-small">
+        <a class="pg-link" href={work.caseLink.href}>{work.caseLink.label} →</a> ·
+        <a class="pg-link" href={work.link.href} {...ext}>{work.link.label} ↗</a>
+      </p>
+      {
+        placeholders.quote && (
+          <blockquote class="pg-card sp-quote">
+            <p class="pg-lead">{placeholders.quote.quote}</p>
+            <cite class="pg-small">{placeholders.quote.by}</cite>
+          </blockquote>
+        )
+      }
+    </div>
+  </section>
+
+  {/* 9. NOT READY YET? */}
+  <section class="pg-section">
+    <div class="pg-container">
+      <p class="pg-label sp-label">{notReady.label}</p>
+      <div class="pg-grid-2">
+        {
+          notReady.items.map((n) => {
+            const href = n.link.href || bookHref;
+            const attrs = n.link.href ? {} : bookAttrs;
+            return (
+              <div class="pg-card">
+                <span class="pg-label">{n.meta}</span>
+                <h3 class="pg-h3">{n.title}</h3>
+                <p class="pg-small">{n.text}</p>
+                <p class="sp-card-link"><a class="pg-link" href={href} {...attrs}>{n.link.label} →</a></p>
+              </div>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+
+  {/* 10. AFTER THE SPRINT */}
+  <section class="pg-section sp-tight">
+    <div class="pg-container">
+      <p class="pg-label sp-label">{after.label}</p>
+      <div class="pg-grid-2">
+        {
+          after.items.map((a) => (
+            <div class="pg-card pg-card-outlined">
+              <h3 class="pg-h3">{a.title}</h3>
+              <p class="pg-small">{a.text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  {/* 11. ABOUT */}
+  <section class="pg-section">
+    <div class="pg-container">
+      <p class="pg-label sp-label">{about.label}</p>
+      <div class="pg-about">
+        <div class="pg-portrait sp-portrait">
+          {heroPhoto.src && <img src={heroPhoto.src} alt={heroPhoto.alt} width="720" height="960" loading="lazy" />}
+        </div>
+        <div class="pg-card pg-about-text">
+          {about.paragraphs.map((p) => <p class="pg-body">{p}</p>)}
+          <p><a class="pg-link" href={links.linkedin} {...ext}>LinkedIn ↗</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* 12. QUESTIONS */}
+  <section class="pg-section sp-tight">
+    <div class="pg-container pg-faq-split">
+      <div class="pg-faq-intro">
+        <p class="pg-label sp-label">{faq.label}</p>
+      </div>
+      <div class="pg-faq">
+        {
+          faq.items.map((f) => (
+            <details>
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  {/* 13. FINAL CALL TO ACTION */}
+  <section class="pg-section">
+    <div class="pg-container">
+      <div class="pg-card pg-card-accent sp-final">
+        <h2 class="pg-h1">{final.title}</h2>
+        <p class="pg-body">{final.text}</p>
+        <div class="pg-card-foot">
+          <a href={bookHref} class="pg-btn pg-btn-on-inverse" {...bookAttrs}>{bookLabel}</a>
+        </div>
+        <p class="pg-small">{underButton}</p>
+        <p class="pg-small sp-contact">
+          <a href={`mailto:${contactEmail}`}>{contactEmail}</a> · <a href={links.linkedin} {...ext}>LinkedIn ↗</a>
+        </p>
+      </div>
+      <p class="pg-small sp-vat">{final.vat}</p>
+    </div>
+  </section>
+</BaseLayout>

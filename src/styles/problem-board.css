@@ -53,9 +53,7 @@
   border-color: var(--ink);
   background: var(--surface-card);
 }
-:root.kit[data-theme="dark"] .pb-outlined.pg-card-outlined {
-  border: 2px solid var(--callout-border);
-}
+
 .pb-outlined .pg-rows dt {
   color: var(--ink);
   font-size: 14px;
@@ -229,4 +227,36 @@
   white-space: normal;
   text-align: center;
   line-height: 1.25;
+}
+
+/* rebuild 2026-12-01: one free path, then the Sprint */
+.pb-section-label {
+  margin-bottom: var(--space-4);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.pb-free-pill {
+  justify-self: start;
+}
+.pb-survives {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+  padding: clamp(28px, 5vw, 56px);
+}
+.pb-survives .pg-h1 {
+  color: var(--on-accent);
+  max-width: 20ch;
+}
+.pb-survives .pg-body {
+  max-width: 64ch;
+}
+.pb-survives-label {
+  color: var(--on-accent-muted);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.pb-survives-link {
+  color: var(--on-accent);
+  font-weight: 600;
 }
