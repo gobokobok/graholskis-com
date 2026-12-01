@@ -7,11 +7,9 @@ export const meta = {
 };
 
 export const hero = {
-  label: "Aleksandrs Graholskis",
-  title: "Your AI budget is approved. Let’s get one use case working on your Microsoft 365.",
-  sub: "I build working AI prototypes for teams in regulated organisations, in two weeks.",
-  text: "Most teams have an AI budget, Copilot licences and a list of ideas, but nothing running on their own processes. I take one use case and build it on the platform you already have, so your risk and IT teams can see it working before anyone commits to a pilot.",
-  credibility: "Former chair of the Architecture Review Board at Siemens Gamesa (25,000 people).",
+  title: "Get one AI use case working on your Microsoft 365 in two weeks.",
+  sub: "No new licences, no production data. Your risk and IT teams see it working before anyone commits.",
+  proof: "Last build: a bank’s analytics assistant, 8 workflows, $1.60 per run.",
   button: { label: "See the AI Prototype Sprint", href: "/ai-prototype-sprint" },
   link: { lead: "Not sure where to start?", label: "Take the 5-minute readiness check", href: "/readiness-check" },
 };

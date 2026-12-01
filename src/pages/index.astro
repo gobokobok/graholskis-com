@@ -15,14 +15,11 @@ const ext = { target: "_blank", rel: "noopener" };
   {/* HERO */}
   <section class="pg-section pg-hero pg-dark">
     <div class="pg-container sp-hero">
-      <span class="pg-pill pg-pill-soft">{hero.label}</span>
       <h1 class="pg-display home-title">{hero.title}</h1>
-      <p class="pg-lead">{hero.sub}</p>
-      <p class="pg-body sp-cred">{hero.text}</p>
-      <p class="pg-small sp-cred">{hero.credibility}</p>
+      <p class="pg-lead sp-cred">{hero.sub}</p>
       <div class="sp-book">
         <a href={hero.button.href} class="pg-btn pg-btn-primary">{hero.button.label} →</a>
-        <p class="pg-small">{hero.link.lead} <a class="pg-link" href={hero.link.href}>{hero.link.label} →</a></p>
+        <p class="pg-small">{hero.proof}<br />{hero.link.lead} <a class="pg-link" href={hero.link.href}>{hero.link.label} →</a></p>
       </div>
     </div>
   </section>
