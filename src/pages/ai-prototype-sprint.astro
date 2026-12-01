@@ -23,14 +23,11 @@ const heroFacts = [
   {/* 1. HERO: fits one phone screen */}
   <section class="pg-section pg-hero pg-dark">
     <div class="pg-container sp-hero">
-      <span class="pg-pill pg-pill-soft">{hero.label}</span>
       <h1 class="pg-display">{hero.title}</h1>
-      <p class="pg-lead">{hero.sub}</p>
-      <p class="pg-small sp-cred">{hero.credibility}</p>
+      <p class="pg-lead sp-cred">{hero.sub}</p>
       <div class="sp-book">
         <a href={bookHref} class="pg-btn pg-btn-primary" {...bookAttrs}>{bookLabel}</a>
-        <p class="pg-small">{underButton}</p>
-        <p class="pg-small sp-facts">{heroFacts.join(" · ")}</p>
+        <p class="pg-small"><span class="sp-facts">{heroFacts.join(" · ")}</span><br />{hero.proof}</p>
       </div>
     </div>
   </section>

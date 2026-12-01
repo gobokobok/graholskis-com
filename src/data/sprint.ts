@@ -23,12 +23,10 @@ export const underButton =
 export const bookLabel = "Book a 30-minute call";
 
 export const hero = {
-  label: "AI Prototype Sprint · Microsoft 365",
   title: "A working AI prototype on your Microsoft 365, in two weeks",
-  sub: "Built on the platform you already pay for, with synthetic data, so your risk and IT teams can review it before anything touches production.",
-  credibility:
-    "By Aleksandrs Graholskis, former chair of the Architecture Review Board at Siemens Gamesa (25,000 people).",
+  sub: "No new licences, no production data. Your risk and IT teams see it working before anything goes live.",
   facts: ["€7,900 fixed", "No working prototype, no second payment"],
+  proof: "Last build: a bank’s analytics assistant, 8 workflows, $1.60 per run.",
 };
 
 export const problem = {
