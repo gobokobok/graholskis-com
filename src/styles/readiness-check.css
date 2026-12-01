@@ -1,10 +1,16 @@
 /* 10-Point AI Readiness Check. Kit components live in kit.css, shared layouts in landing.css. */
 
+/* full container width, so the hero lines up with the sections below; only the text lines are capped */
 .rc-hero {
   display: grid;
   gap: var(--space-4);
   justify-items: start;
-  max-width: 860px;
+}
+.rc-hero .pg-display {
+  max-width: 22ch;
+}
+.rc-hero .pg-lead {
+  max-width: 68ch;
 }
 .rc-areas {
   grid-template-columns: repeat(3, 1fr);
