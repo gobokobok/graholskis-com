@@ -1,16 +1,20 @@
 /* Shared layouts for the rebuilt pages (Sprint, home, thank-you, earlier work). Kit components live in kit.css, shared layouts in landing.css. */
 
+/* hero uses the full container width, so its left edge lines up with every other section;
+   only the text lines are capped for reading */
 .sp-hero {
   display: grid;
   gap: var(--space-3);
   justify-items: start;
-  max-width: 900px;
 }
 .sp-hero .pg-display {
-  max-width: 18ch;
+  max-width: 22ch;
+}
+.sp-hero .pg-lead {
+  max-width: 68ch;
 }
 .sp-cred {
-  max-width: 60ch;
+  max-width: 68ch;
 }
 .sp-book {
   display: grid;
@@ -186,7 +190,7 @@
 
 /* home */
 .home-title {
-  max-width: 20ch;
+  max-width: 24ch;
 }
 .home-tool {
   color: var(--ink);
