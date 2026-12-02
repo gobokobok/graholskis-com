@@ -45,7 +45,6 @@ export const problem = {
 export const cost = {
   label: "Where AI goes",
   figure: "20× fewer model calls",
-  caption: "Example of the approach, not a client result",
   text: "A bank categorises 1 million transactions a day. Merchant codes, a keyword list and fuzzy matching handle 95%. The LLM sees only the 5% left, and a person checks what it is unsure about. Every decision traces back to a rule or a logged answer.",
   funnel: [
     { share: "60%", step: "Merchant category codes" },

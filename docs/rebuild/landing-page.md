@@ -65,7 +65,7 @@ something small that works on your own stack, so the people who have to say yes 
 
 <small>Label</small> Where AI goes
 
-**20× fewer model calls** (large) · *Example of the approach, not a client result* (caption)
+**20× fewer model calls** (large)
 
 A bank categorises 1 million transactions a day. Merchant codes, a keyword list and fuzzy matching handle 95%. The
 LLM sees only the 5% left, and a person checks what it is unsure about. Every decision traces back to a rule or a
