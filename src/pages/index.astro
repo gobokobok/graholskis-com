@@ -6,17 +6,14 @@ import "../styles/landing.css";
 import "../styles/site.css";
 import PipelineArtefact from "../components/art/PipelineArtefact.astro";
 import Spot from "../components/art/Spot.astro";
+import PrincipleArt from "../components/art/PrincipleArt.astro";
 import { bookHref, bookLabel, bookNote, calendarUrl, heroPhoto, links } from "../config";
 import { meta, hero, work, principles, about, tools, final } from "../data/landing";
 
 const bookAttrs = calendarUrl ? { target: "_blank", rel: "noopener" } : {};
 const ext = { target: "_blank", rel: "noopener" };
 // one spot illustration per principle, in the order of src/data/landing.ts
-const principleArt = [
-  { variant: "ring", tone: "cobalt" },
-  { variant: "stamp", tone: "marigold" },
-  { variant: "handover", tone: "coral" },
-] as const;
+const principleArt = ["workflow", "approve", "own"] as const;
 const toolArt = [
   { variant: "check", tone: "forest" },
   { variant: "board", tone: "lilac" },
@@ -67,9 +64,9 @@ const toolArt = [
         {
           principles.items.map((p, i) => (
             <li class="pg-card pg-card-outlined card-art">
-              <Spot variant={principleArt[i % 3].variant} tone={principleArt[i % 3].tone} />
+              <PrincipleArt variant={principleArt[i % 3]} />
               <h3 class="pg-h3">{p.title}</h3>
-              <p class="pg-small">{p.text}</p>
+              <p class="pg-small card-text">{p.text}</p>
             </li>
           ))
         }

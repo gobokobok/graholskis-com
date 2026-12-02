@@ -37,7 +37,7 @@ export const principles = {
       text: "Anything that changes data or reaches a customer passes a person first.",
     },
     {
-      title: "You own everything",
+      title: "You own the solution and its code",
       text: "Code, configuration and documentation are handed over. No lock-in.",
     },
   ],

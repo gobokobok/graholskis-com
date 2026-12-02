@@ -202,6 +202,10 @@
 .card-art {
   gap: var(--space-2);
 }
+.card-art .card-text {
+  font-size: 17px;
+  line-height: 1.55;
+}
 .card-art .art-spot {
   margin-bottom: var(--space-1);
 }
