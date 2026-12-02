@@ -1,0 +1,288 @@
+---
+// Hero image: a delivered artefact, the use case pipeline board for one Sprint, on a small field of colour.
+// Built in HTML so it stays sharp and readable. Figures are the real ones from the Knowledge Assistant case
+// (src/data/landing.ts). Swap for a real screenshot later by replacing the .pa-card contents with an <img>.
+interface Props {
+  class?: string;
+}
+const { class: cls = "" } = Astro.props;
+
+const stages = [
+  { name: "Discovery", when: "Week 1", state: "done" },
+  { name: "Readiness", when: "Week 1", state: "done" },
+  { name: "Build", when: "Week 2", state: "done" },
+  { name: "Demo", when: "Workshop", state: "done" },
+  { name: "Pilot decision", when: "Your call", state: "now" },
+] as const;
+---
+
+<figure class:list={["pa", cls]} aria-label="Example of a Sprint artefact: the use case pipeline board for the bank's Knowledge Assistant">
+  <svg class="pa-field" viewBox="0 0 600 460" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <rect width="600" height="460" fill="var(--sky)" />
+    <circle cx="520" cy="70" r="34" fill="var(--marigold)" />
+    <path d="M0 300C110 262 230 270 330 300S500 262 600 280V460H0Z" fill="var(--lilac)" />
+    <path d="M0 352C90 326 190 330 270 356C320 372 352 392 380 420V460H0Z" fill="var(--cobalt)" />
+    <path d="M330 380C430 330 520 326 600 338V460H330Z" fill="var(--forest)" />
+    <path d="M0 410C150 380 300 384 420 404S560 396 600 400V460H0Z" fill="var(--marigold)" />
+    <path d="M0 440C120 424 240 428 340 446L360 460H0Z" fill="var(--coral)" />
+  </svg>
+
+  <div class="pa-card" aria-hidden="true">
+    <div class="pa-bar">
+      <span class="pa-dots"><i></i><i></i><i></i></span>
+      <span class="pa-title">Use case pipeline</span>
+      <span class="pa-tag">Example</span>
+    </div>
+
+    <div class="pa-body">
+      <p class="pa-case">Knowledge Assistant</p>
+      <p class="pa-sub">Bank analytics teams, Microsoft 365</p>
+
+      <ol class="pa-stages">
+        {
+          stages.map((s) => (
+            <li class:list={["pa-stage", `is-${s.state}`]}>
+              <span class="pa-dot">
+                {s.state === "done" ? (
+                  <svg viewBox="0 0 16 16"><path d="M4 8.5l2.6 2.6L12 5.5" /></svg>
+                ) : null}
+              </span>
+              <span class="pa-name">{s.name}</span>
+              <span class="pa-when">{s.when}</span>
+            </li>
+          ))
+        }
+      </ol>
+
+      <div class="pa-metrics">
+        <div class="pa-metric pa-m1">
+          <b>8/8</b>
+          <span>workflows tested</span>
+          <i class="pa-progress"><i></i></i>
+        </div>
+        <div class="pa-metric pa-m2">
+          <b>$1.60</b>
+          <span>per full run</span>
+        </div>
+        <div class="pa-metric pa-m3">
+          <b>0</b>
+          <span>new licences</span>
+        </div>
+      </div>
+
+      <div class="pa-approve">
+        <span class="pa-stamp"><svg viewBox="0 0 16 16"><path d="M4 8.5l2.6 2.6L12 5.5" /></svg></span>
+        <span>Approved by head of department before it goes live</span>
+      </div>
+    </div>
+  </div>
+</figure>
+
+<style>
+  .pa {
+    position: relative;
+    margin: 0;
+    overflow: hidden;
+    border-radius: var(--r-media);
+    box-shadow: var(--shadow-media);
+    padding: clamp(28px, 4vw, 48px) clamp(20px, 3.4vw, 44px) clamp(56px, 7vw, 84px);
+    isolation: isolate;
+  }
+  .pa-field {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+  }
+  .pa-card {
+    position: relative;
+    border: 1.5px solid var(--ink);
+    border-radius: 18px;
+    background: var(--white);
+    box-shadow: 6px 8px 0 rgba(16, 14, 20, 0.9);
+    font-family: var(--font-brand);
+    color: var(--ink);
+    transform: rotate(-1.2deg);
+  }
+  .pa-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .pa-dots {
+    display: inline-flex;
+    gap: 5px;
+  }
+  .pa-dots i {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--line);
+  }
+  .pa-title {
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .pa-tag {
+    margin-left: auto;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--cobalt-soft);
+    color: var(--cobalt-deep);
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .pa-body {
+    display: grid;
+    gap: 14px;
+    padding: 16px 18px 18px;
+  }
+  .pa-case {
+    margin: 0;
+    font-size: clamp(17px, 1.6vw, 21px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  .pa-sub {
+    margin: -10px 0 0;
+    color: var(--ink-3);
+    font-size: 12px;
+    font-weight: 550;
+  }
+
+  /* the five stages as one track */
+  .pa-stages {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    margin: 4px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .pa-stages::before {
+    content: "";
+    position: absolute;
+    top: 10px;
+    left: 10%;
+    right: 10%;
+    height: 2px;
+    background: var(--forest);
+  }
+  .pa-stage {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: 3px;
+    text-align: center;
+  }
+  .pa-dot {
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--forest);
+  }
+  .pa-dot svg,
+  .pa-stamp svg {
+    width: 14px;
+    height: 14px;
+    fill: none;
+    stroke: #fff;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .is-now .pa-dot {
+    background: var(--white);
+    box-shadow: inset 0 0 0 5px var(--cobalt);
+  }
+  .pa-name {
+    margin-top: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.15;
+  }
+  .pa-when {
+    color: var(--ink-3);
+    font-size: 10px;
+    font-weight: 600;
+  }
+  .is-now .pa-name {
+    color: var(--cobalt-deep);
+  }
+
+  .pa-metrics {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr;
+    gap: 8px;
+  }
+  .pa-metric {
+    display: grid;
+    gap: 2px;
+    padding: 10px 12px;
+    border-radius: 12px;
+  }
+  .pa-m1 { background: var(--forest-soft); }
+  .pa-m2 { background: var(--marigold-soft); }
+  .pa-m3 { background: var(--cobalt-soft); }
+  .pa-metric b {
+    font-size: clamp(18px, 1.8vw, 24px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+  .pa-metric span {
+    color: var(--ink-2);
+    font-size: 10.5px;
+    font-weight: 600;
+  }
+  .pa-progress {
+    display: block;
+    height: 5px;
+    margin-top: 4px;
+    border-radius: 999px;
+    background: rgba(62, 122, 71, 0.2);
+  }
+  .pa-progress i {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--forest);
+  }
+  .pa-approve {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--line);
+    color: var(--ink-2);
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+  .pa-stamp {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--forest);
+    outline: 1.5px dashed var(--ink);
+    outline-offset: 3px;
+  }
+
+  @media (max-width: 480px) {
+    .pa-name {
+      font-size: 9.5px;
+    }
+    .pa-when {
+      display: none;
+    }
+  }
+</style>

@@ -34,17 +34,7 @@
   margin-top: var(--space-5);
 }
 
-/* section label: the kit's small label, a little more presence */
-.sp-label {
-  margin-bottom: var(--space-3);
-  color: var(--accent-text);
-  font-size: 13px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-.pg-dark .sp-label {
-  color: var(--ink-muted);
-}
+/* section label: styled in theme.css (sentence case with a small coloured shape) */
 
 .sp-tight {
   padding-top: 0;
@@ -84,10 +74,10 @@
 }
 
 .sp-figure {
-  color: var(--accent-text);
+  color: var(--ink);
   font-family: var(--font-display);
-  font-size: clamp(40px, 5vw, 56px);
-  font-weight: 700;
+  font-size: clamp(40px, 4.4vw, 60px);
+  font-weight: 800;
   line-height: 1.05;
   letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
@@ -131,8 +121,8 @@
   top: 0.55em;
   width: 10px;
   height: 10px;
-  border-radius: var(--radius-pill);
-  background: var(--accent);
+  border-radius: 50% 50% 50% 2px;
+  background: var(--cobalt);
 }
 .sp-need {
   align-self: start;
@@ -145,12 +135,6 @@
   margin: var(--space-2) 0;
 }
 .sp-stat {
-  color: var(--accent-text);
-  font-family: var(--font-display);
-  font-size: clamp(36px, 4vw, 48px);
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
 }
 .sp-quote {
@@ -162,9 +146,6 @@
   font-weight: 600;
 }
 
-.sp-portrait img {
-  filter: grayscale(1);
-}
 
 .sp-final {
   display: grid;
@@ -199,4 +180,132 @@
 }
 .home-tool:hover {
   background: var(--accent-soft);
+}
+
+/* hero with the process landscape panel below the text */
+.hero-art {
+  margin-top: clamp(40px, 5vw, 72px);
+}
+.home-hero-row {
+  display: grid;
+  gap: var(--space-4);
+  align-items: end;
+}
+@media (min-width: 900px) {
+  .home-hero-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+}
+
+
+/* cards that open with a spot illustration */
+.card-art {
+  gap: var(--space-2);
+}
+.card-art .art-spot {
+  margin-bottom: var(--space-1);
+}
+
+/* portrait on a coloured paper shape */
+.portrait-shape {
+  position: relative;
+  padding: 14px 14px 0 0;
+}
+.portrait-shape::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 14px 14px;
+  border-radius: var(--r-media);
+  background: var(--marigold);
+}
+.portrait-shape .pg-portrait {
+  position: relative;
+  height: 100%;
+  background: var(--sand);
+}
+
+.tool-tag {
+  align-self: start;
+}
+.home-tool:hover {
+  background: var(--white);
+  border-color: var(--ink);
+}
+.pg-grid-2 .card-art .art-spot {
+  max-width: 300px;
+}
+
+/* Sprint: steps are a real sequence, so they carry numbers */
+.step-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+.step-num {
+  color: var(--ink);
+  font-size: var(--fs-number);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+.sp-grid-3 > .step-card:nth-child(1) .step-num { color: var(--cobalt); }
+.sp-grid-3 > .step-card:nth-child(2) .step-num { color: var(--coral); }
+.sp-grid-3 > .step-card:nth-child(3) .step-num { color: var(--forest); }
+
+/* price: the one tinted card in that section */
+.price-card {
+  border-color: transparent;
+  background: var(--marigold-soft);
+}
+.sp-contact a {
+  color: var(--marigold) !important;
+}
+/* left alignment everywhere (design system §8) */
+.sp-book-center {
+  justify-items: start;
+  text-align: left;
+}
+.faq-art {
+  max-width: 260px;
+  margin-top: var(--space-2);
+}
+@media (max-width: 899px) {
+  .faq-art {
+    display: none;
+  }
+}
+
+/* hero in two columns: text on the left, the artefact image on the right */
+.hero-split {
+  display: grid;
+  gap: clamp(48px, 6vw, 72px);
+  align-items: center;
+}
+.hero-split .sp-hero {
+  gap: var(--space-4);
+}
+.hero-split .pg-display {
+  font-size: clamp(40px, 4.4vw, 64px);
+  max-width: 16ch;
+}
+.hero-split .pg-lead {
+  max-width: 46ch;
+}
+.hero-split .sp-book {
+  margin-top: var(--space-3);
+  gap: var(--space-3);
+}
+.hero-split-art {
+  width: 100%;
+  max-width: 600px;
+}
+@media (min-width: 1000px) {
+  .hero-split {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  }
+  .hero-split-art {
+    justify-self: end;
+  }
 }

@@ -8,7 +8,7 @@ import { earlierWork } from "../config";
 ---
 
 <BaseLayout title="Earlier work" description="Enterprise architecture and IT projects from before my AI work." kit>
-  <section class="pg-section pg-dark">
+  <section class="pg-section hero-band">
     <div class="pg-container sp-hero">
       <a href="/#about" class="pg-link">← About</a>
       <h1 class="pg-h1">Earlier work</h1>
@@ -25,7 +25,7 @@ import { earlierWork } from "../config";
               <a href={e.href} class="pg-card home-tool">
                 <h2 class="pg-h3">{e.title}</h2>
                 {e.summary && <p class="pg-small">{e.summary}</p>}
-                <span class="sp-card-link">Read the case →</span>
+                <span class="sp-card-link pg-link">Read the case</span>
               </a>
             ) : (
               <div class="pg-card pg-card-outlined">

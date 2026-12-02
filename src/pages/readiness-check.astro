@@ -5,6 +5,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import "../styles/landing.css";
 import "../styles/readiness-check.css";
+import Spot from "../components/art/Spot.astro";
 import { bookHref, calendarUrl } from "../config";
 import { meta, landing, areas, scored, answerOptions, profile, openQuestion } from "../data/readiness-check";
 
@@ -15,7 +16,7 @@ const total = 1 + scored.length + profile.length + 1; // contact, 10 scored, 4 c
 <BaseLayout title={meta.title} description={meta.description} kit bare>
   {/* LANDING: hook, three areas, credibility, call to action */}
   <div data-view="landing">
-    <section class="pg-section pg-hero pg-dark glow">
+    <section class="pg-section pg-hero hero-band">
       <div class="pg-container rc-hero">
         <span class="pg-pill pg-pill-soft">{landing.eyebrow}</span>
         <h1 class="pg-display">{landing.title}</h1>
@@ -23,6 +24,7 @@ const total = 1 + scored.length + profile.length + 1; // contact, 10 scored, 4 c
         <div class="pg-hero-actions">
           <button type="button" class="pg-btn pg-btn-primary" data-start>{landing.start}</button>
         </div>
+        <Spot variant="check" tone="forest" class="hero-spot rc-hero-spot" />
       </div>
     </section>
 
@@ -168,7 +170,7 @@ const total = 1 + scored.length + profile.length + 1; // contact, 10 scored, 4 c
           areas.map((a) => (
             <li class="pg-card" data-insight={a.key}>
               <div class="rc-insight-top">
-                <span class="pg-label">{a.num} · {a.name}</span>
+                <span class="pg-label rc-area-label"><span class="rc-area-num">{a.num}</span>{a.name}</span>
                 <span class="rc-area-score" data-area-score={a.key}></span>
               </div>
               <p class="pg-body" data-insight-text={a.key}></p>

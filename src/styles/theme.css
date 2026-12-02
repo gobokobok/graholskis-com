@@ -1,0 +1,621 @@
+/* ------------------------------------------------------------------
+   "PROCESS LANDSCAPE" THEME (2 December 2026). Spec: docs/DESIGN-SYSTEM.md
+   Loaded last in BaseLayout. It sets the brand tokens, maps the Pill & Glow kit tokens onto them,
+   and restyles the shared components (type, buttons, cards, tags, nav, sections, footer), so every
+   page picks the design up through the classes it already uses.
+   ------------------------------------------------------------------ */
+
+/* ---- 1. Brand tokens ---------------------------------------------- */
+:root,
+html.kit {
+  /* colour: neutral foundation */
+  --paper: #faf8f4;
+  --white: #ffffff;
+  --sand: #f1ede4;
+  --sand-deep: #e8e2d6;
+  --line: #e4ded3;
+  --ink: #100e14;
+  --ink-2: #4a463f;
+  --ink-3: #7a756c;
+  /* colour: the one interactive accent */
+  --cobalt: #3d4cf0;
+  --cobalt-deep: #2c39c9;
+  --cobalt-soft: #e7e9fe;
+  /* colour: expressive accents, mostly for illustration */
+  --marigold: #f4b321;
+  --marigold-soft: #fdf0cc;
+  --coral: #ff6b5e;
+  --coral-soft: #ffe4e0;
+  --forest: #3e7a47;
+  --forest-soft: #e2eee2;
+  --lilac: #d7a8f5;
+  --sky: #bfd3f7;
+  --night: #131214;
+  --night-2: #232126;
+
+  /* type */
+  --font-brand: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --fs-display: clamp(44px, 6.1vw, 88px);
+  --fs-h1: clamp(34px, 4.1vw, 58px);
+  --fs-h2: clamp(26px, 2.65vw, 38px);
+  --fs-h3: clamp(20px, 1.6vw, 23px);
+  --fs-number: clamp(52px, 5.3vw, 76px);
+  --fs-lead: clamp(18px, 1.45vw, 21px);
+  --fs-body: 17px;
+  --fs-small: 14.5px;
+  --fs-label: 14px;
+
+  /* shape */
+  --r-sm: 12px;
+  --r-card: 22px;
+  --r-media: 32px;
+  --r-pill: 999px;
+  --shadow-media: 0 1px 2px rgba(16, 14, 20, 0.06), 0 24px 48px -24px rgba(16, 14, 20, 0.28);
+
+  /* layout */
+  --container: 1200px;
+  --gutter: clamp(20px, 4.6vw, 56px);
+  --section-y: clamp(72px, 9.5vw, 136px);
+  --measure: 68ch;
+  --nav-h: 72px;
+  --bp-phone: 640px;
+  --bp-tablet: 900px;
+  --bp-desktop: 1200px;
+
+  /* ---- 2. Kit tokens mapped onto the brand ---- */
+  --font-display: var(--font-brand);
+  --font-body: var(--font-brand);
+  --surface-page: var(--paper);
+  --surface-card: var(--sand);
+  --surface-raised: var(--white);
+  --border-card: var(--line);
+  --ink-muted: var(--ink-2);
+  --accent: var(--ink); /* primary button is ink, as in the reference */
+  --on-accent: var(--white);
+  --on-accent-muted: #cfcbd6;
+  --accent-text: var(--cobalt);
+  --accent-soft: var(--cobalt-soft);
+  --surface-inverse: var(--night);
+  --ink-on-inverse: #f6f4ef;
+  --ink-on-inverse-muted: #b7b2a8;
+  --accent-on-inverse: var(--marigold);
+  --inverse-raised: var(--night-2);
+  --callout-fill: var(--marigold-soft);
+  --callout-border: transparent;
+  --callout-ink: var(--ink);
+  --callout-ink-muted: var(--ink-2);
+  --success-bg: var(--forest-soft);
+  --success-ink: var(--forest);
+  --error-ink: #c2352b;
+  --red: #c2352b;
+  --glow-accent: transparent;
+  --glow-signal: transparent;
+  --radius-sm: var(--r-sm);
+  --radius-md: var(--r-card);
+  --radius-lg: var(--r-media);
+  --c1: var(--cobalt);
+  --c2: var(--marigold);
+  --c3: var(--forest);
+  --c4: var(--coral);
+  --c5: var(--lilac);
+  --c6: var(--ink-2);
+  --accent-h: var(--cobalt-deep);
+  --accent-ring: rgba(61, 76, 240, 0.28);
+}
+
+/* the night band (closing call to action and footer) */
+.pg-dark,
+.band-night {
+  --surface-page: var(--night);
+  --surface-card: var(--night-2);
+  --surface-raised: #2e2b31;
+  --border-card: #34313a;
+  --ink: #f6f4ef;
+  --ink-muted: #b7b2a8;
+  --ink-2: #b7b2a8;
+  --ink-3: #8f8a80;
+  --accent: #f6f4ef;
+  --on-accent: var(--night);
+  --accent-text: var(--marigold);
+  --accent-soft: #2e2b31;
+  background: var(--night);
+  color: var(--ink);
+}
+
+html.kit body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-brand);
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  font-feature-settings: "ss01";
+  -webkit-font-smoothing: antialiased;
+}
+:focus-visible {
+  outline: 2.5px solid var(--cobalt);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+::selection {
+  background: var(--marigold-soft);
+  color: var(--ink);
+}
+
+/* ---- 3. Typography ------------------------------------------------- */
+.pg-display,
+.pg-h1,
+.pg-h2,
+.pg-h3,
+.pg-stat {
+  font-family: var(--font-brand);
+  color: var(--ink);
+}
+.pg-display {
+  font-size: var(--fs-display);
+  font-weight: 750;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+.pg-h1 {
+  font-size: var(--fs-h1);
+  font-weight: 750;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+}
+.pg-h2 {
+  font-size: var(--fs-h2);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+.pg-h3 {
+  font-size: var(--fs-h3);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.012em;
+}
+.pg-stat {
+  font-size: var(--fs-number);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+.pg-lead {
+  max-width: var(--measure);
+  color: var(--ink-2);
+  font-size: var(--fs-lead);
+  font-weight: 450;
+  line-height: 1.5;
+}
+.pg-body {
+  max-width: var(--measure);
+  font-size: var(--fs-body);
+  line-height: 1.6;
+}
+.pg-small {
+  max-width: var(--measure);
+  color: var(--ink-2);
+  font-size: var(--fs-small);
+  font-weight: 450;
+  line-height: 1.5;
+}
+.pg-label {
+  color: var(--ink-3);
+  font-size: var(--fs-label);
+  font-weight: 650;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* Section label: sentence case, a small coloured shape before it (replaces uppercase eyebrows) */
+.sp-label,
+.pb-section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 var(--space-4);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.sp-label::before,
+.pb-section-label::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border-radius: 50% 50% 50% 2px;
+  background: var(--label-shape, var(--cobalt));
+  flex-shrink: 0;
+}
+.pg-dark .sp-label,
+.band-night .sp-label {
+  color: var(--ink);
+}
+/* a different shape colour per section, so long pages have rhythm */
+section:nth-of-type(4n + 1) .sp-label { --label-shape: var(--cobalt); }
+section:nth-of-type(4n + 2) .sp-label { --label-shape: var(--coral); }
+section:nth-of-type(4n + 3) .sp-label { --label-shape: var(--forest); }
+section:nth-of-type(4n + 4) .sp-label { --label-shape: var(--marigold); }
+
+/* ---- 4. Links and buttons ------------------------------------------ */
+.pg-link {
+  color: var(--cobalt);
+  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in srgb, var(--cobalt) 35%, transparent);
+  transition: text-decoration-color 150ms var(--ease);
+}
+.pg-link:hover {
+  text-decoration-color: currentColor;
+}
+.pg-dark .pg-link,
+.band-night .pg-link {
+  color: var(--marigold);
+}
+
+.pg-btn {
+  height: 52px;
+  padding: 0 26px;
+  border-radius: var(--r-pill);
+  font: 650 16px/1 var(--font-brand);
+  letter-spacing: -0.005em;
+  transition: background-color 150ms var(--ease), color 150ms var(--ease), transform 150ms var(--ease);
+}
+.pg-btn:active {
+  transform: translateY(1px);
+}
+.pg-btn-sm {
+  height: 42px;
+  padding: 0 18px;
+  font-size: 14.5px;
+}
+.pg-btn-primary {
+  background: var(--ink);
+  color: var(--white);
+}
+.pg-btn-primary:hover {
+  background: var(--cobalt);
+}
+.pg-btn-secondary {
+  background: transparent;
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+}
+.pg-btn-secondary:hover {
+  background: var(--ink);
+  color: var(--white);
+}
+.pg-btn-on-inverse,
+.pg-dark .pg-btn-primary,
+.band-night .pg-btn-primary {
+  background: #f6f4ef;
+  color: var(--night);
+}
+.pg-btn-on-inverse:hover,
+.pg-dark .pg-btn-primary:hover,
+.band-night .pg-btn-primary:hover {
+  background: var(--marigold);
+  color: var(--night);
+}
+
+/* ---- 5. Tags ------------------------------------------------------- */
+.pg-pill {
+  min-height: 32px;
+  padding: 6px 14px;
+  border-radius: var(--r-pill);
+  background: var(--sand);
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 650;
+}
+.pg-card .pg-pill {
+  background: var(--sand);
+}
+.pg-pill-soft,
+.pg-card .pg-pill-soft {
+  background: var(--cobalt-soft);
+  color: var(--cobalt-deep);
+}
+.pg-pill-dashed,
+.pg-card .pg-pill-dashed {
+  border: 1.5px dashed var(--line);
+  background: transparent;
+}
+/* inline row of links (replaces links joined with middle dots) */
+.link-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin: 0;
+}
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ---- 6. Cards ------------------------------------------------------ */
+.pg-card {
+  padding: clamp(22px, 2.4vw, 32px);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  background: var(--white);
+  color: var(--ink);
+}
+.pg-card-outlined {
+  border: 1px solid var(--line);
+  background: var(--white);
+}
+.band-sand .pg-card,
+.band-sand .pg-card-outlined {
+  border-color: transparent;
+}
+/* "paper" card: sand fill, used for asides on paper */
+.card-paper,
+.pg-card.card-paper {
+  border-color: transparent;
+  background: var(--sand);
+}
+/* the closing call to action: a night card with a marigold shape in the corner */
+.pg-card-accent,
+.pg-card-inverse {
+  position: relative;
+  overflow: hidden;
+  border: 0;
+  background: var(--night);
+  color: #f6f4ef;
+  --ink: #f6f4ef;
+  --ink-2: #b7b2a8;
+  --ink-muted: #b7b2a8;
+  --on-accent: #f6f4ef;
+  --on-accent-muted: #b7b2a8;
+  --ink-on-inverse: #f6f4ef;
+  --ink-on-inverse-muted: #b7b2a8;
+}
+.pg-card-accent .pg-h1,
+.pg-card-accent .pg-h2,
+.pg-card-accent .pg-h3,
+.pg-card-inverse .pg-h1,
+.pg-card-inverse .pg-h2 {
+  color: #f6f4ef;
+}
+.pg-card-accent .pg-link,
+.pg-card-inverse .pg-link {
+  color: var(--marigold);
+}
+/* the marigold shape marks the closing call to action only, never the smaller dark cards mid-page */
+.sp-final::after,
+.pb-survives::after,
+.cs-cta::after,
+.rc-cta::after,
+.rc-next::after {
+  content: "";
+  position: absolute;
+  right: clamp(-90px, -6vw, -40px);
+  bottom: clamp(-120px, -8vw, -60px);
+  width: clamp(200px, 26vw, 360px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 50%, var(--night) 0 34%, transparent 34.5%),
+    var(--marigold);
+  pointer-events: none;
+}
+.pg-card-accent > *,
+.pg-card-inverse > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* stat tiles: tinted, big number (Acquisition-style emphasis) */
+.sp-stats > .pg-card,
+.cs-figures > .pg-card {
+  gap: 6px;
+  border: 0;
+}
+.sp-stats > .pg-card:nth-child(3n + 1),
+.cs-figures > .pg-card:nth-child(3n + 1) { background: var(--cobalt-soft); }
+.sp-stats > .pg-card:nth-child(3n + 2),
+.cs-figures > .pg-card:nth-child(3n + 2) { background: var(--marigold-soft); }
+.sp-stats > .pg-card:nth-child(3n + 3),
+.cs-figures > .pg-card:nth-child(3n + 3) { background: var(--forest-soft); }
+.sp-stat,
+.cs-figures .pg-stat {
+  color: var(--ink) !important;
+  font-family: var(--font-brand);
+  font-size: var(--fs-number);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+.sp-stats .pg-small,
+.cs-figures .pg-small {
+  color: var(--ink-2);
+  font-size: 15px;
+  font-weight: 550;
+}
+
+/* big figures (cost, price) */
+.sp-figure,
+.pb-value-figure,
+.pb-cost-figure,
+.rc-score-num {
+  color: var(--ink) !important;
+  font-family: var(--font-brand);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+/* ---- 7. Sections and bands ---------------------------------------- */
+.pg-section {
+  padding-block: var(--section-y);
+}
+.pg-section + .pg-section {
+  padding-top: calc(var(--section-y) * 0.5);
+}
+.band-sand {
+  background: var(--sand);
+}
+section.band-sand,
+.band-sand > .pg-section {
+  padding-block: var(--section-y);
+}
+.pg-section + section.band-sand,
+section.band-sand + .pg-section,
+.band-sand + .pg-section {
+  padding-top: var(--section-y);
+}
+.hero-band {
+  background: var(--paper);
+  color: var(--ink);
+}
+.hero-band.pg-section {
+  padding-top: clamp(40px, 6vw, 88px);
+  padding-bottom: clamp(56px, 7vw, 104px);
+}
+
+/* ---- 8. Media and illustration containers ------------------------- */
+.art-panel {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--r-media);
+  background: var(--sky);
+  box-shadow: var(--shadow-media);
+  isolation: isolate;
+}
+.art-panel svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.art-spot {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.pg-portrait {
+  border-radius: var(--r-media);
+  background: var(--marigold);
+  box-shadow: var(--shadow-media);
+}
+.pg-portrait img {
+  filter: none;
+}
+
+/* ---- 9. Navigation ------------------------------------------------- */
+.pg-nav {
+  height: var(--nav-h);
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+}
+.pg-nav.is-scrolled {
+  border-bottom-color: var(--line);
+}
+.pg-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 50% 50% 50% 6px;
+  background: var(--cobalt);
+  color: var(--white);
+  font: 800 12.5px/1 var(--font-brand);
+}
+.pg-wordmark-name {
+  font: 750 16.5px/1 var(--font-brand);
+  letter-spacing: -0.02em;
+}
+.pg-nav-links a {
+  height: 42px;
+  padding: 0 14px;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+}
+.pg-nav-links a:hover {
+  color: var(--cobalt);
+}
+.pg-nav-book {
+  height: 44px;
+}
+
+/* ---- 10. Footer ---------------------------------------------------- */
+.pg-foot {
+  border-top: 0;
+  background: var(--night);
+  padding-block: var(--space-5);
+}
+.pg-foot-bottom {
+  margin-top: 0;
+  color: #b7b2a8;
+  font-size: 14px;
+}
+.pg-foot-legal a {
+  color: #f6f4ef;
+  text-decoration: none;
+}
+.pg-foot-legal a:hover {
+  color: var(--marigold);
+}
+
+/* ---- 11. Forms ----------------------------------------------------- */
+.pg-input {
+  border-radius: var(--r-sm);
+  border-color: var(--line);
+  background: var(--white);
+  font-family: var(--font-brand);
+}
+.pg-input:focus {
+  border-color: var(--cobalt);
+}
+
+/* ---- 12. FAQ ------------------------------------------------------- */
+.pg-faq {
+  border-color: var(--line);
+}
+.pg-faq details + details {
+  border-top-color: var(--line);
+}
+.pg-faq summary {
+  font-family: var(--font-brand);
+  font-weight: 700;
+}
+.pg-faq summary::after {
+  background: var(--sand);
+  color: var(--ink);
+}
+.pg-faq details[open] summary::after {
+  background: var(--ink);
+  color: var(--white);
+}
+
+/* ---- 13. Motion ---------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* ---- 14. Hero spot illustration (tool pages) ---------------------- */
+.hero-spot {
+  width: 100%;
+  max-width: 440px;
+  margin-top: var(--space-4);
+  border-radius: var(--r-media);
+  box-shadow: var(--shadow-media);
+}
+/* two-column call-to-action cards: the shape moves to the top corner, clear of the buttons */
+.cs-cta::after,
+.rc-cta::after,
+.rc-next::after {
+  top: -110px;
+  right: -70px;
+  bottom: auto;
+  width: 220px;
+}

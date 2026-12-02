@@ -44,10 +44,16 @@ const bookAttrs = calendarUrl ? { target: "_blank", rel: "noopener" } : {};
 
 <BaseLayout title={c.title} description={c.summary} kit>
   {/* 1. HEADER: a dark block with the product screenshots */}
-  <section class="pg-section pg-dark cs-hero">
+  <section class="pg-section hero-band cs-hero">
     <div class="pg-container">
       <a href={back.href} class="pg-link cs-back">← {back.label}</a>
-      {c.eyebrow && <span class="pg-pill pg-pill-soft cs-eyebrow">{c.eyebrow}</span>}
+      {
+        c.eyebrow && (
+          <ul class="tag-row cs-eyebrow">
+            {c.eyebrow.split(" · ").map((t, i) => <li class:list={["pg-pill", i === 0 && "pg-pill-soft"]}>{t}</li>)}
+          </ul>
+        )
+      }
       <h1 class="pg-h1 cs-title">{c.title}</h1>
       <p class="pg-lead">{c.summary}</p>
       {
@@ -199,7 +205,7 @@ const bookAttrs = calendarUrl ? { target: "_blank", rel: "noopener" } : {};
   </section>
 
   {/* 5. OUTCOME: a dark band */}
-  <div class="pg-dark pg-dark-band">
+  <div class="band-sand">
     <section class="pg-section">
       <div class="pg-container">
         <div class="pg-head">
@@ -292,8 +298,8 @@ const bookAttrs = calendarUrl ? { target: "_blank", rel: "noopener" } : {};
         <div class="cs-cta-actions">
           <a href={bookHref} class="pg-btn pg-btn-on-inverse" {...bookAttrs}>{bookLabel}</a>
           <p class="pg-small cs-cta-note">{bookNote}</p>
-          <p class="pg-small cs-cta-note">
-            <a class="pg-link" href="/ai-prototype-sprint">See the Sprint →</a> ·
+          <p class="pg-small cs-cta-note link-row">
+            <a class="pg-link" href="/ai-prototype-sprint">See the Sprint</a>
             <a class="pg-link" href={siteLinks.linkedin} rel="noopener" target="_blank">LinkedIn ↗</a>
           </p>
         </div>
@@ -302,7 +308,7 @@ const bookAttrs = calendarUrl ? { target: "_blank", rel: "noopener" } : {};
         !c.hideNext && (
           <a href={`/cases/${next.slug}`} class="pg-card cs-next">
             <span class="pg-label">Next case</span>
-            <span class="pg-h3">{next.title} →</span>
+            <span class="pg-h3">{next.title}</span>
           </a>
         )
       }

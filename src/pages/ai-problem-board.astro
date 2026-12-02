@@ -4,6 +4,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import "../styles/landing.css";
 import "../styles/problem-board.css";
+import Spot from "../components/art/Spot.astro";
 import { bookHref, bookLabel, bookNote, calendarUrl } from "../config";
 import { meta, hero, cost, what, how, example, asks, getBoard, survives, faq } from "../data/problem-board";
 
@@ -11,8 +12,8 @@ const bookAttrs = calendarUrl ? { target: "_blank", rel: "noopener" } : {};
 ---
 
 <BaseLayout title={meta.title} description={meta.description} kit>
-  {/* HERO: dark block with the glow; the problem, the promise, three ways in */}
-  <section class="pg-section pg-hero pg-dark">
+  {/* HERO: the problem, the promise, one way in */}
+  <section class="pg-section pg-hero hero-band">
     <div class="pg-container pg-hero-grid">
       <div class="pg-hero-title">
         <span class="pg-pill pg-pill-soft">{hero.eyebrow}</span>
@@ -24,8 +25,9 @@ const bookAttrs = calendarUrl ? { target: "_blank", rel: "noopener" } : {};
         <div class="pg-hero-actions">
           <a href="#free" class="pg-btn pg-btn-primary">{hero.free}</a>
         </div>
-        <p class="pg-small"><a class="pg-link" href={bookHref} {...bookAttrs}>{hero.bookLink} →</a></p>
+        <p class="pg-small"><a class="pg-link" href={bookHref} {...bookAttrs}>{hero.bookLink}</a></p>
       </div>
+      <Spot variant="board" tone="lilac" class="hero-spot pb-hero-spot" />
     </div>
   </section>
 
@@ -112,7 +114,7 @@ const bookAttrs = calendarUrl ? { target: "_blank", rel: "noopener" } : {};
   </section>
 
   {/* EXAMPLE: a dark band with the filled board and the value */}
-  <div class="pg-dark pg-dark-band">
+  <div class="band-sand">
     <section id="example" class="pg-section">
       <div class="pg-container">
         <div class="pg-head pg-head-stack">
@@ -192,7 +194,7 @@ const bookAttrs = calendarUrl ? { target: "_blank", rel: "noopener" } : {};
       <p class="pg-label pb-section-label">{getBoard.label}</p>
       <div class="pg-split">
         <div class="pb-stack">
-          <span class="pg-pill pg-pill-soft pb-free-pill">{getBoard.name} · {getBoard.note}</span>
+          <ul class="tag-row"><li class="pg-pill pg-pill-soft">{getBoard.name}</li><li class="pg-pill">{getBoard.note}</li></ul>
           <p class="pg-lead">{getBoard.gets}</p>
         </div>
         <div class="pg-card pg-card-outlined">
@@ -237,7 +239,7 @@ const bookAttrs = calendarUrl ? { target: "_blank", rel: "noopener" } : {};
         <p class="pg-body">{survives.text}</p>
         <div class="pg-card-foot">
           <a href={bookHref} class="pg-btn pg-btn-on-inverse" {...bookAttrs}>{bookLabel}</a>
-          <a class="pb-survives-link" href={survives.link.href}>{survives.link.label} →</a>
+          <a class="pb-survives-link" href={survives.link.href}>{survives.link.label}</a>
         </div>
         <p class="pg-small">{bookNote}</p>
       </div>

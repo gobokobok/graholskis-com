@@ -4,6 +4,8 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import "../styles/landing.css";
 import "../styles/site.css";
+import PipelineArtefact from "../components/art/PipelineArtefact.astro";
+import Spot from "../components/art/Spot.astro";
 import { bookHref, calendarUrl, contactEmail, links, heroPhoto } from "../config";
 import {
   meta, placeholders, underButton, bookLabel, hero, problem, cost, audience, steps, deliverables,
@@ -21,14 +23,18 @@ const heroFacts = [
 
 <BaseLayout title={meta.title} description={meta.description} kit bare contactDialog={false}>
   {/* 1. HERO: fits one phone screen */}
-  <section class="pg-section pg-hero pg-dark">
-    <div class="pg-container sp-hero">
-      <h1 class="pg-display">{hero.title}</h1>
-      <p class="pg-lead sp-cred">{hero.sub}</p>
-      <div class="sp-book">
-        <a href={bookHref} class="pg-btn pg-btn-primary" {...bookAttrs}>{bookLabel}</a>
-        <p class="pg-small"><span class="sp-facts">{heroFacts.join(" · ")}</span><br />{hero.proof}</p>
+  <section class="pg-section pg-hero hero-band">
+    <div class="pg-container hero-split">
+      <div class="sp-hero">
+        <h1 class="pg-display">{hero.title}</h1>
+        <p class="pg-lead sp-cred">{hero.sub}</p>
+        <div class="sp-book">
+          <a href={bookHref} class="pg-btn pg-btn-primary" {...bookAttrs}>{bookLabel}</a>
+          <ul class="tag-row">{heroFacts.map((f) => <li class="pg-pill">{f}</li>)}</ul>
+          <p class="pg-small">{hero.proof}</p>
+        </div>
       </div>
+      <PipelineArtefact class="hero-split-art" />
     </div>
   </section>
 
@@ -39,7 +45,7 @@ const heroFacts = [
         <p class="pg-label sp-label">{problem.label}</p>
         {problem.paragraphs.map((p) => <p class="pg-body">{p}</p>)}
       </div>
-      <div class="pg-card pg-card-outlined sp-cost">
+      <div class="pg-card card-paper sp-cost">
         <p class="pg-label sp-label">{cost.label}</p>
         <p class="sp-figure">{cost.figure}</p>
         <p class="pg-label">{cost.caption}</p>
@@ -67,8 +73,11 @@ const heroFacts = [
       <ol class="sp-grid-3">
         {
           steps.items.map((s) => (
-            <li class="pg-card">
-              <span class="pg-label">{s.num} · {s.when}</span>
+            <li class="pg-card step-card">
+              <div class="step-head">
+                <span class="step-num" aria-hidden="true">{s.num}</span>
+                <span class="pg-pill">{s.when}</span>
+              </div>
               <h3 class="pg-h3">{s.title}</h3>
               <p class="pg-small">{s.text}</p>
             </li>
@@ -87,7 +96,8 @@ const heroFacts = [
           {deliverables.items.map((d) => <li class="pg-body">{d}</li>)}
         </ul>
       </div>
-      <div class="pg-card sp-need">
+      <div class="pg-card card-paper card-art sp-need">
+        <Spot variant="docs" tone="cobalt" />
         <h3 class="pg-h3">{deliverables.needHeading}</h3>
         <p class="pg-body">{deliverables.need}</p>
       </div>
@@ -99,7 +109,7 @@ const heroFacts = [
     <div class="pg-container">
       <p class="pg-label sp-label">{price.label}</p>
       <div class="pg-grid-2">
-        <div class="pg-card pg-card-outlined">
+        <div class="pg-card price-card">
           <p class="sp-figure">{price.amount} <span class="sp-figure-note">{price.amountNote}</span></p>
           <p class="pg-body">{price.terms}</p>
           <p class="pg-small"><strong>Founding clients:</strong> {price.founding}</p>
@@ -117,7 +127,7 @@ const heroFacts = [
   </section>
 
   {/* 8. RECENT WORK */}
-  <section class="pg-section pg-dark">
+  <section class="pg-section band-sand">
     <div class="pg-container sp-stack">
       <p class="pg-label sp-label">{work.label}</p>
       <h2 class="pg-h1 sp-work-title">{work.title}</h2>
@@ -135,8 +145,8 @@ const heroFacts = [
         }
       </ul>
       <p class="pg-body sp-narrow">{work.note}</p>
-      <p class="pg-small">
-        <a class="pg-link" href={work.caseLink.href}>{work.caseLink.label} →</a> ·
+      <p class="pg-small link-row">
+        <a class="pg-link" href={work.caseLink.href}>{work.caseLink.label}</a>
         <a class="pg-link" href={work.link.href} {...ext}>{work.link.label} ↗</a>
       </p>
       {
@@ -156,15 +166,16 @@ const heroFacts = [
       <p class="pg-label sp-label">{notReady.label}</p>
       <div class="pg-grid-2">
         {
-          notReady.items.map((n) => {
+          notReady.items.map((n, i) => {
             const href = n.link.href || bookHref;
             const attrs = n.link.href ? {} : bookAttrs;
             return (
-              <div class="pg-card">
-                <span class="pg-label">{n.meta}</span>
+              <div class="pg-card card-art">
+                <Spot variant={i === 0 ? "check" : "docs"} tone={i === 0 ? "forest" : "lilac"} />
+                <span class="pg-pill tool-tag">{n.meta}</span>
                 <h3 class="pg-h3">{n.title}</h3>
                 <p class="pg-small">{n.text}</p>
-                <p class="sp-card-link"><a class="pg-link" href={href} {...attrs}>{n.link.label} →</a></p>
+                <p class="sp-card-link"><a class="pg-link" href={href} {...attrs}>{n.link.label}</a></p>
               </div>
             );
           })
@@ -195,8 +206,10 @@ const heroFacts = [
     <div class="pg-container">
       <p class="pg-label sp-label">{about.label}</p>
       <div class="pg-about">
-        <div class="pg-portrait sp-portrait">
-          {heroPhoto.src && <img src={heroPhoto.src} alt={heroPhoto.alt} width="720" height="960" loading="lazy" />}
+        <div class="portrait-shape">
+          <div class="pg-portrait sp-portrait">
+            {heroPhoto.src && <img src={heroPhoto.src} alt={heroPhoto.alt} width="720" height="960" loading="lazy" />}
+          </div>
         </div>
         <div class="pg-card pg-about-text">
           {about.paragraphs.map((p) => <p class="pg-body">{p}</p>)}
@@ -211,6 +224,7 @@ const heroFacts = [
     <div class="pg-container pg-faq-split">
       <div class="pg-faq-intro">
         <p class="pg-label sp-label">{faq.label}</p>
+        <Spot variant="ring" tone="coral" class="faq-art" />
       </div>
       <div class="pg-faq">
         {
@@ -235,8 +249,9 @@ const heroFacts = [
           <a href={bookHref} class="pg-btn pg-btn-on-inverse" {...bookAttrs}>{bookLabel}</a>
         </div>
         <p class="pg-small">{underButton}</p>
-        <p class="pg-small sp-contact">
-          <a href={`mailto:${contactEmail}`}>{contactEmail}</a> · <a href={links.linkedin} {...ext}>LinkedIn ↗</a>
+        <p class="pg-small sp-contact link-row">
+          <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
+          <a href={links.linkedin} {...ext}>LinkedIn ↗</a>
         </p>
       </div>
       <p class="pg-small sp-vat">{final.vat}</p>

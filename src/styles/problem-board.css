@@ -232,8 +232,6 @@
 /* rebuild 2026-12-01: one free path, then the Sprint */
 .pb-section-label {
   margin-bottom: var(--space-4);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
 }
 .pb-free-pill {
   justify-self: start;
@@ -253,10 +251,69 @@
 }
 .pb-survives-label {
   color: var(--on-accent-muted);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
 }
 .pb-survives-link {
-  color: var(--on-accent);
+  color: var(--marigold);
   font-weight: 600;
+}
+
+/* hero: text on the left, the board illustration on the right */
+@media (min-width: 900px) {
+  .pg-hero-grid:has(.pb-hero-spot) {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    column-gap: var(--space-6);
+  }
+  .pg-hero-grid .pb-hero-spot {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: center;
+    margin-top: 0;
+    max-width: none;
+  }
+}
+
+/* Process landscape theme: research figures are tinted stat tiles, not dark cards.
+   The night colour is kept for the closing call to action. */
+.pg-steps > .pb-cost.pg-card-inverse {
+  --ink: var(--ink);
+  border: 0;
+  background: var(--cobalt-soft);
+  color: #100e14;
+}
+.pg-steps > .pb-cost:nth-child(4n + 2) { background: var(--marigold-soft); }
+.pg-steps > .pb-cost:nth-child(4n + 3) { background: var(--forest-soft); }
+.pg-steps > .pb-cost:nth-child(4n + 4) { background: var(--coral-soft); }
+.pb-cost .pb-cost-figure {
+  color: #100e14 !important;
+  font-size: clamp(44px, 4.6vw, 64px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+.pb-cost .pg-small {
+  color: #4a463f;
+}
+.pb-cost-source {
+  border-top-color: rgba(16, 14, 20, 0.12);
+  color: #4a463f;
+}
+.pb-cost-source:hover {
+  color: var(--cobalt);
+}
+.pb-outlined.pg-card-outlined {
+  border-color: transparent;
+  background: var(--sand);
+}
+/* the example's value: a marigold stat tile on the sand band, not a dark card */
+.pb-value.pg-card-accent {
+  --ink: #100e14;
+  --ink-2: #4a463f;
+  --on-accent: #100e14;
+  --on-accent-muted: #4a463f;
+  background: var(--marigold-soft);
+  color: #100e14;
+}
+.pb-value .pb-value-figure {
+  font-size: clamp(32px, 3.2vw, 46px);
+  font-weight: 800;
+  letter-spacing: -0.035em;
 }

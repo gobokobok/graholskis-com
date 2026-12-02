@@ -1,16 +1,15 @@
 ---
 import "../styles/global.css";
 import "../styles/kit.css";
-import "@fontsource-variable/manrope";
-import "@fontsource-variable/inter";
+import "@fontsource-variable/plus-jakarta-sans";
 import "@fontsource/fragment-mono/400.css";
 import TopBar from "../components/TopBar.astro";
 import Footer from "../components/Footer.astro";
 import Tooltip from "../components/Tooltip.astro";
 import ContactDialog from "../components/ContactDialog.astro";
 import { site } from "../config";
-// Monochrome review mode: black and white only. Remove this line to bring the colours back.
-import "../styles/mono.css";
+// "Process landscape" theme (docs/DESIGN-SYSTEM.md). Loaded last among the layout styles.
+import "../styles/theme.css";
 
 interface Props {
   /** SEO title, appended with site name unless `bareTitle` is true */

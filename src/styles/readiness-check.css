@@ -211,3 +211,39 @@
   display: block;
   margin-bottom: var(--space-2);
 }
+
+.rc-area-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+}
+.rc-area-num {
+  display: inline-grid;
+  place-items: center;
+  min-width: 28px;
+  height: 28px;
+  border-radius: 50% 50% 50% 4px;
+  background: var(--cobalt-soft);
+  color: var(--cobalt-deep);
+  font-size: 12.5px;
+  font-weight: 800;
+}
+
+/* hero: text on the left, the checklist illustration on the right */
+@media (min-width: 900px) {
+  .rc-hero:has(.rc-hero-spot) {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    column-gap: var(--space-6);
+  }
+  .rc-hero > :not(.rc-hero-spot) {
+    grid-column: 1;
+  }
+  .rc-hero .rc-hero-spot {
+    grid-column: 2;
+    grid-row: 1 / span 4;
+    align-self: center;
+    margin-top: 0;
+    max-width: none;
+  }
+}

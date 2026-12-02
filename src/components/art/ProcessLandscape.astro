@@ -1,0 +1,116 @@
+---
+// The site's hero picture: rolling fields of colour (the business) with one drawn workflow line across them.
+// Documents go in, one AI step, a person approves, a result comes out. Spec: docs/DESIGN-SYSTEM.md §6.
+// Inline SVG, so it stays sharp and light. `id` keeps the grain filter unique when two panels are on a page.
+interface Props {
+  id?: string;
+  label?: string;
+  class?: string;
+}
+const { id = "pl", label = "Illustration: documents go into one AI step, a person approves, and a result comes out", class: cls = "" } = Astro.props;
+const grain = `${id}-grain`;
+---
+
+<figure class:list={["art-panel", "pl", cls]}>
+  <svg viewBox="0 0 1200 520" role="img" aria-label={label} preserveAspectRatio="xMidYMax meet">
+    <defs>
+      <filter id={grain} x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch" result="n" />
+        <feColorMatrix in="n" type="saturate" values="0" />
+        <feComponentTransfer><feFuncA type="table" tableValues="0 0.22" /></feComponentTransfer>
+        <feComposite in2="SourceGraphic" operator="in" />
+      </filter>
+    </defs>
+
+    {/* sky, sun, clouds */}
+    <rect width="1200" height="520" fill="var(--sky)" />
+    <circle cx="1060" cy="104" r="46" fill="var(--marigold)" />
+    <path d="M140 96c10-22 44-24 56-4 18-6 36 6 34 22H112c-4-12 10-22 28-18z" fill="#fff" opacity="0.85" />
+    <path d="M610 70c8-16 34-18 44-2 14-4 28 4 26 16h-92c-2-9 8-17 22-14z" fill="#fff" opacity="0.7" />
+
+    {/* fields, back to front: separate mounds, so it reads as land and not as stripes */}
+    <path d="M0 296C150 250 300 258 420 288C540 250 700 232 860 268C980 240 1100 248 1200 268V520H0Z" fill="var(--lilac)" />
+    <path d="M0 356C120 318 262 314 384 348C452 368 500 392 540 430V520H0Z" fill="var(--cobalt)" />
+    <path d="M520 404C680 330 880 318 1040 346C1112 358 1164 370 1200 378V520H520Z" fill="var(--forest)" />
+    <g fill="var(--forest)" stroke="var(--ink)" stroke-width="2.5">
+      <circle cx="96" cy="326" r="15" />
+      <circle cx="124" cy="318" r="11" />
+    </g>
+    <g fill="var(--cobalt)" stroke="var(--ink)" stroke-width="2.5">
+      <circle cx="930" cy="322" r="14" />
+    </g>
+    <path d="M0 432C200 384 420 376 620 404C820 432 1000 404 1200 414V520H0Z" fill="var(--marigold)" />
+    <g fill="none" stroke="var(--ink)" stroke-opacity="0.14" stroke-width="2.5" stroke-linecap="round">
+      <path d="M40 446C230 408 430 402 620 428S990 420 1170 428" />
+      <path d="M70 466C260 434 450 430 630 452S1000 444 1180 448" />
+    </g>
+    <path d="M0 484C140 458 300 454 440 476C520 488 568 502 610 520H0Z" fill="var(--coral)" />
+    <path d="M650 520C770 474 960 460 1200 474V520Z" fill="var(--lilac)" />
+
+    {/* the workflow line */}
+    <path
+      class="pl-line"
+      d="M206 312C290 250 380 300 470 252S640 330 770 292S930 196 1012 224"
+      fill="none"
+      stroke="var(--ink)"
+      stroke-width="3.5"
+      stroke-linecap="round"
+      stroke-dasharray="1 0"
+    />
+    <path d="M998 210l18 14-20 10" fill="none" stroke="var(--ink)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+
+    {/* documents */}
+    <g transform="translate(116 238)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round">
+      <rect x="18" y="-8" width="92" height="112" rx="8" fill="#fff" transform="rotate(8 64 48)" />
+      <rect x="8" y="0" width="92" height="112" rx="8" fill="#fff" transform="rotate(-4 54 56)" />
+      <g transform="rotate(-4 54 56)" stroke-linecap="round">
+        <path d="M24 26h52M24 44h60M24 62h44M24 80h56" stroke-width="3" />
+      </g>
+    </g>
+
+    {/* one AI step */}
+    <g transform="translate(470 252)">
+      <circle r="50" fill="var(--paper)" stroke="var(--ink)" stroke-width="3.5" />
+      <circle r="28" fill="none" stroke="var(--cobalt)" stroke-width="11" stroke-dasharray="132 44" stroke-linecap="round" transform="rotate(-30)" />
+      <circle r="6" fill="var(--ink)" />
+    </g>
+
+    {/* a person approves */}
+    <g transform="translate(770 292)">
+      <circle r="52" fill="none" stroke="var(--ink)" stroke-width="3" stroke-dasharray="6 9" stroke-linecap="round" />
+      <circle r="40" fill="var(--forest)" stroke="var(--ink)" stroke-width="3.5" />
+      <path d="M-17 1l11 12 23-25" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+
+    {/* the result */}
+    <g transform="translate(1030 158)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round">
+      <rect width="138" height="118" rx="14" fill="#fff" />
+      <path d="M18 24h62" stroke-linecap="round" />
+      <rect x="20" y="58" width="22" height="42" rx="4" fill="var(--cobalt)" stroke="none" />
+      <rect x="56" y="44" width="22" height="56" rx="4" fill="var(--marigold)" stroke="none" />
+      <rect x="92" y="70" width="22" height="30" rx="4" fill="var(--coral)" stroke="none" />
+    </g>
+
+    {/* paper grain */}
+    <rect width="1200" height="520" fill="#fff" filter={`url(#${grain})`} style="mix-blend-mode:multiply" />
+  </svg>
+</figure>
+
+<style>
+  .pl {
+    margin: 0;
+    aspect-ratio: 1200 / 520;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .pl-line {
+      stroke-dasharray: 1200;
+      stroke-dashoffset: 1200;
+      animation: pl-draw 1.6s 0.25s cubic-bezier(0.6, 0, 0.2, 1) forwards;
+    }
+  }
+  @keyframes pl-draw {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+</style>

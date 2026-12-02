@@ -4,28 +4,43 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import "../styles/landing.css";
 import "../styles/site.css";
+import PipelineArtefact from "../components/art/PipelineArtefact.astro";
+import Spot from "../components/art/Spot.astro";
 import { bookHref, bookLabel, bookNote, calendarUrl, heroPhoto, links } from "../config";
 import { meta, hero, work, principles, about, tools, final } from "../data/landing";
 
 const bookAttrs = calendarUrl ? { target: "_blank", rel: "noopener" } : {};
 const ext = { target: "_blank", rel: "noopener" };
+// one spot illustration per principle, in the order of src/data/landing.ts
+const principleArt = [
+  { variant: "ring", tone: "cobalt" },
+  { variant: "stamp", tone: "marigold" },
+  { variant: "handover", tone: "coral" },
+] as const;
+const toolArt = [
+  { variant: "check", tone: "forest" },
+  { variant: "board", tone: "lilac" },
+] as const;
 ---
 
 <BaseLayout title={meta.title} description={meta.description} kit>
   {/* HERO */}
-  <section class="pg-section pg-hero pg-dark">
-    <div class="pg-container sp-hero">
+  <section class="pg-section pg-hero hero-band">
+    <div class="pg-container hero-split">
+      <div class="sp-hero">
       <h1 class="pg-display home-title">{hero.title}</h1>
       <p class="pg-lead sp-cred">{hero.sub}</p>
       <div class="sp-book">
-        <a href={hero.button.href} class="pg-btn pg-btn-primary">{hero.button.label} →</a>
-        <p class="pg-small">{hero.proof}<br />{hero.link.lead} <a class="pg-link" href={hero.link.href}>{hero.link.label} →</a></p>
+        <a href={hero.button.href} class="pg-btn pg-btn-primary">{hero.button.label}</a>
+        <p class="pg-small">{hero.proof}<br />{hero.link.lead} <a class="pg-link" href={hero.link.href}>{hero.link.label}</a></p>
       </div>
+      </div>
+      <PipelineArtefact class="hero-split-art" />
     </div>
   </section>
 
   {/* RECENT WORK */}
-  <section id="work" class="pg-section">
+  <section id="work" class="pg-section band-sand">
     <div class="pg-container sp-stack">
       <p class="pg-label sp-label">{work.label}</p>
       <h2 class="pg-h1 sp-work-title">{work.title}</h2>
@@ -40,18 +55,19 @@ const ext = { target: "_blank", rel: "noopener" };
           ))
         }
       </ul>
-      <p><a class="pg-link" href={work.link.href}>{work.link.label} →</a></p>
+      <p><a class="pg-link" href={work.link.href}>{work.link.label}</a></p>
     </div>
   </section>
 
   {/* HOW I WORK */}
-  <section class="pg-section sp-tight">
+  <section class="pg-section">
     <div class="pg-container">
       <p class="pg-label sp-label">{principles.label}</p>
       <ul class="sp-grid-3">
         {
-          principles.items.map((p) => (
-            <li class="pg-card pg-card-outlined">
+          principles.items.map((p, i) => (
+            <li class="pg-card pg-card-outlined card-art">
+              <Spot variant={principleArt[i % 3].variant} tone={principleArt[i % 3].tone} />
               <h3 class="pg-h3">{p.title}</h3>
               <p class="pg-small">{p.text}</p>
             </li>
@@ -66,17 +82,20 @@ const ext = { target: "_blank", rel: "noopener" };
     <div class="pg-container">
       <p class="pg-label sp-label">{about.label}</p>
       <div class="pg-about">
-        <div class="pg-portrait">
-          {heroPhoto.src && <img src={heroPhoto.src} alt={heroPhoto.alt} width="720" height="960" loading="lazy" />}
+        <div class="portrait-shape">
+          <div class="pg-portrait">
+            {heroPhoto.src && <img src={heroPhoto.src} alt={heroPhoto.alt} width="720" height="960" loading="lazy" />}
+          </div>
         </div>
         <div class="pg-card pg-about-text">
           {about.paragraphs.map((p) => <p class="pg-body">{p}</p>)}
           <p class="pg-body">
             {about.products.before}<a class="pg-link" href={about.products.linkHref}>{about.products.linkLabel}</a>{about.products.after}
           </p>
-          <p class="pg-small">
-            <a class="pg-link" href={links.linkedin} {...ext}>LinkedIn ↗</a> · <a class="pg-link" href={links.github} {...ext}>GitHub ↗</a> ·
-            <a class="pg-link" href={about.earlier.href}>{about.earlier.label} →</a>
+          <p class="pg-small link-row">
+            <a class="pg-link" href={links.linkedin} {...ext}>LinkedIn ↗</a>
+            <a class="pg-link" href={links.github} {...ext}>GitHub ↗</a>
+            <a class="pg-link" href={about.earlier.href}>{about.earlier.label}</a>
           </p>
         </div>
       </div>
@@ -89,12 +108,13 @@ const ext = { target: "_blank", rel: "noopener" };
       <p class="pg-label sp-label">{tools.label}</p>
       <div class="pg-grid-2">
         {
-          tools.items.map((t) => (
-            <a href={t.href} class="pg-card home-tool">
-              <span class="pg-label">{t.meta}</span>
+          tools.items.map((t, i) => (
+            <a href={t.href} class="pg-card home-tool card-art">
+              <Spot variant={toolArt[i % 2].variant} tone={toolArt[i % 2].tone} />
+              <span class="pg-pill tool-tag">{t.meta}</span>
               <h3 class="pg-h3">{t.title}</h3>
               <p class="pg-small">{t.text}</p>
-              <span class="sp-card-link">{t.link} →</span>
+              <span class="sp-card-link pg-link">{t.link}</span>
             </a>
           ))
         }
