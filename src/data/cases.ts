@@ -147,6 +147,10 @@ export const cases: Case[] = [
         href: "https://github.com/gobokobok/knowledge-assistant-m365-reference",
         note: "The cleaned public reference version.",
       },
+      video: {
+        href: "https://www.youtube.com/watch?v=mPVLaTeZ5zA",
+        note: "A 22-minute walkthrough of the build.",
+      },
     },
     hideNext: true,
     placeholder: false,

@@ -260,10 +260,37 @@
 .sp-grid-3 > .step-card:nth-child(2) .step-num { color: var(--coral); }
 .sp-grid-3 > .step-card:nth-child(3) .step-num { color: var(--forest); }
 
-/* price: the one tinted card in that section */
+/* price: the dark card in that section, so the eye lands on the price first */
 .price-card {
   border-color: transparent;
-  background: var(--marigold-soft);
+  background: var(--surface-inverse);
+  color: var(--ink-on-inverse);
+}
+.price-card .sp-figure {
+  color: var(--ink-on-inverse);
+}
+.price-card .sp-figure-note,
+.price-card .price-terms,
+.price-card .sp-book .pg-small {
+  color: color-mix(in srgb, var(--ink-on-inverse) 70%, transparent);
+}
+.price-card .price-list li::before {
+  border-color: var(--ink-on-inverse);
+}
+.price-card .price-list {
+  margin: var(--space-2) 0;
+}
+/* founding offer: the marigold accent, as a pill */
+.price-pill {
+  justify-self: start;
+  align-self: start;
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--marigold);
+  color: var(--night);
+  font-size: 14px;
+  font-weight: 700;
 }
 .sp-contact a {
   color: var(--marigold) !important;

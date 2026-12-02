@@ -117,19 +117,22 @@ const heroFacts = [
     <div class="pg-container">
       <p class="pg-label sp-label">{price.label}</p>
       <div class="pg-grid-2">
-        <div class="pg-card price-card">
+        <div class="pg-card pg-card-inverse price-card">
+          <span class="price-pill">{price.foundingPill}{placeholders.foundingLeft && ` · ${placeholders.foundingLeft} left`}</span>
           <p class="sp-figure">{price.amount} <span class="sp-figure-note">{price.amountNote}</span></p>
-          <p class="pg-body">{price.terms}</p>
-          <p class="pg-small"><strong>Founding clients:</strong> {price.founding}</p>
+          <p class="pg-small price-terms">{price.terms}</p>
+          <ul class="sp-list price-list">
+            {price.included.map((d) => <li class="pg-body">{d}</li>)}
+          </ul>
+          <div class="sp-book">
+            <a href={bookHref} class="pg-btn pg-btn-on-inverse" {...bookAttrs}>{bookLabel}</a>
+            <p class="pg-small">{underButton}</p>
+          </div>
         </div>
         <div class="pg-card pg-card-outlined">
           <h3 class="pg-h3">{price.guaranteeTitle}</h3>
           {price.guarantee.map((g) => <p class="pg-body">{g}</p>)}
         </div>
-      </div>
-      <div class="sp-book sp-book-center">
-        <a href={bookHref} class="pg-btn pg-btn-primary" {...bookAttrs}>{bookLabel}</a>
-        <p class="pg-small">{underButton}</p>
       </div>
     </div>
   </section>
@@ -155,6 +158,7 @@ const heroFacts = [
       <p class="pg-body sp-narrow">{work.note}</p>
       <div class="sp-artefact"><FlowsMap /></div>
       <p class="pg-small link-row">
+        <a class="pg-link" href={work.videoLink.href} {...ext}>{work.videoLink.label} ↗</a>
         <a class="pg-link" href={work.caseLink.href}>{work.caseLink.label}</a>
         <a class="pg-link" href={work.link.href} {...ext}>{work.link.label} ↗</a>
       </p>

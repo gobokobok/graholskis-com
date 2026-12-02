@@ -108,6 +108,13 @@ export const price = {
   amountNote: "fixed",
   terms: "50% at kick-off, 50% after the workshop.",
   founding: "The first 3 Sprints are €4,900 in exchange for a case study and a reference call.",
+  /** Shown as a pill at the top of the price card; " · N left" is added from placeholders.foundingLeft. */
+  foundingPill: "Founding price €4,900 · first 3 teams, for a case study",
+  included: [
+    "Two weeks, from discovery to a working demo",
+    "Prototype, source code and deployment guide",
+    "4-hour hands-on workshop with your team",
+  ],
   guaranteeTitle: "No working prototype, no second payment",
   guarantee: [
     "If the prototype does not run the agreed process end to end in the workshop, you do not pay the second half. This applies when the intake items arrive by the agreed date.",
@@ -128,6 +135,7 @@ export const work = {
     { value: "$1.60", label: "measured cost of a full run" },
   ],
   note: "Every step that changes data is a fixed workflow and ends with a person approving. The AI model is used only where it adds value.",
+  videoLink: { label: "Watch the 22-minute walkthrough", href: "https://www.youtube.com/watch?v=mPVLaTeZ5zA" },
   caseLink: { label: "Read the full case", href: "/cases/knowledge-assistant" },
   link: {
     label: "See the public reference version on GitHub",
