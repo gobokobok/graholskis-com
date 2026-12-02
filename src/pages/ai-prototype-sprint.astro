@@ -87,7 +87,7 @@ const heroFacts = [
                 <span class="pg-pill">{s.when}</span>
               </div>
               <h3 class="pg-h3">{s.title}</h3>
-              <p class="pg-small">{s.text}</p>
+              <p class="pg-small card-text">{s.text}</p>
             </li>
           ))
         }
@@ -142,20 +142,22 @@ const heroFacts = [
     <div class="pg-container sp-stack">
       <p class="pg-label sp-label">{work.label}</p>
       <h2 class="pg-h1 sp-work-title">{work.title}</h2>
-      <div class="sp-narrow sp-stack">
-        {work.paragraphs.map((p) => <p class="pg-body">{p}</p>)}
+      <div class="sp-work-split">
+        <div class="sp-stack">
+          {work.paragraphs.map((p) => <p class="pg-body">{p}</p>)}
+          <p class="pg-body">{work.note}</p>
+        </div>
+        <ul class="sp-stats sp-work-stats">
+          {
+            work.stats.map((s) => (
+              <li class="pg-card">
+                <span class="sp-stat">{s.value}</span>
+                <span class="pg-small">{s.label}</span>
+              </li>
+            ))
+          }
+        </ul>
       </div>
-      <ul class="sp-grid-3 sp-stats">
-        {
-          work.stats.map((s) => (
-            <li class="pg-card">
-              <span class="sp-stat">{s.value}</span>
-              <span class="pg-small">{s.label}</span>
-            </li>
-          ))
-        }
-      </ul>
-      <p class="pg-body sp-narrow">{work.note}</p>
       <div class="sp-artefact"><FlowsMap /></div>
       <p class="pg-small link-row">
         <a class="pg-link" href={work.videoLink.href} {...ext}>{work.videoLink.label} ↗</a>

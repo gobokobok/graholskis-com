@@ -204,7 +204,9 @@
 .card-art {
   gap: var(--space-2);
 }
-.card-art .card-text {
+/* card body text, same size on the home page cards and the Sprint step cards */
+.card-art .card-text,
+.step-card .card-text {
   font-size: 17px;
   line-height: 1.55;
 }
@@ -416,4 +418,40 @@
 }
 .sp-funnel-step {
   font-size: 15px;
+}
+
+/* Recent work: text on the left, three compact stat cards on the right that end where the text ends
+   (stacked below the text on mobile) */
+.sp-work-split {
+  display: grid;
+  gap: var(--space-4);
+}
+@media (min-width: 900px) {
+  .sp-work-split {
+    grid-template-columns: minmax(0, 1.7fr) minmax(240px, 1fr);
+    gap: var(--space-6, 48px);
+    align-items: stretch;
+  }
+  .sp-work-stats {
+    grid-template-rows: repeat(3, 1fr);
+  }
+}
+.sp-work-stats {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sp-work-stats > li.pg-card {
+  display: grid;
+  grid-template-columns: 5.5ch 1fr;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 0;
+  padding: 12px 20px;
+}
+.sp-work-stats .sp-stat {
+  font-size: clamp(26px, 2.4vw, 36px);
+  line-height: 1;
 }
