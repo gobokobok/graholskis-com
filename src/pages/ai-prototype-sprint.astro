@@ -31,8 +31,7 @@ const heroFacts = [
         <p class="pg-lead sp-cred">{hero.sub}</p>
         <div class="sp-book">
           <a href={bookHref} class="pg-btn pg-btn-primary" {...bookAttrs}>{bookLabel}</a>
-          <ul class="tag-row">{heroFacts.map((f) => <li class="pg-pill">{f}</li>)}</ul>
-          <p class="pg-small">{hero.proof}</p>
+          <ul class="tag-row hero-facts">{heroFacts.map((f) => <li class="pg-pill">{f}</li>)}</ul>
         </div>
       </div>
       <PipelineArtefact class="hero-split-art" plain />

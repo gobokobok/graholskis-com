@@ -18,7 +18,7 @@ export const placeholders = {
 };
 
 export const underButton =
-  "Pick a time, answer 3 short questions, and I will tell you honestly whether a Sprint fits.";
+  "Pick a time and answer 3 short questions about your team and the process.";
 
 export const bookLabel = "Book a 30-minute call";
 
@@ -26,7 +26,6 @@ export const hero = {
   title: "A working AI prototype on your Microsoft 365, in two weeks",
   sub: "No new licences, no production data. Your risk and IT teams see it working before anything goes live.",
   facts: ["€7,900 fixed", "No working prototype, no second payment"],
-  proof: "Last build: a bank’s analytics assistant, 8 workflows, $1.60 per run.",
 };
 
 export const problem = {
