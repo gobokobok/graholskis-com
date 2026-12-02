@@ -354,3 +354,37 @@
 .sp-artefact {
   margin-block: var(--space-5);
 }
+
+/* The cost card sits next to "The problem" label: one dot per section, so the card's label has none */
+.sp-cost .sp-label::before {
+  display: none;
+}
+
+/* "Where AI goes" funnel: one row per step, the AI step marked */
+.sp-funnel {
+  list-style: none;
+  margin: var(--space-3) 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.sp-funnel li {
+  display: grid;
+  grid-template-columns: 4.5ch 1fr;
+  gap: var(--space-2);
+  align-items: baseline;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--ink) 5%, transparent);
+}
+.sp-funnel li.is-ai {
+  background: var(--ink);
+  color: var(--paper, #fff);
+}
+.sp-funnel-share {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-weight: 700;
+}
+.sp-funnel-step {
+  font-size: 15px;
+}

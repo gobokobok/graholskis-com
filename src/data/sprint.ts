@@ -35,17 +35,26 @@ export const problem = {
     "People still think AI means ChatGPT, and every automation is called an “agent”. And when someone finally tries to build something, it turns out nobody has access to the tools.",
     "The gap is rarely the technology. It is choosing the right problem, getting the platform ready, and building something small that works on your own stack, so the people who have to say yes can see it.",
   ],
-};
-
-export const cost = {
-  label: "What waiting costs",
-  figure: "€70,000 a year",
-  caption: "Example, one team",
-  text: "10 analysts who each lose 3 hours a week to repeated work, searching and manual hand-offs lose about 1,400 hours a year. At €50 an hour, that is around €70,000 a year, every year. We work out your own numbers in the first call.",
   source:
-    "Most AI projects do not fail on the technology. 80%+ fail by some estimates, and the top root cause is a misunderstood problem",
+    "80%+ of AI projects fail by some estimates, and the top root cause is a misunderstood problem",
   sourceLink: { label: "RAND, 2024", href: "https://www.rand.org/pubs/research_reports/RRA2680-1.html" },
   sourceEnd: "That is why the Sprint starts with the process, not the tool.",
+};
+
+/** Illustrative example of the method (discussed with a bank, not built): label it as such everywhere. */
+export const cost = {
+  label: "Where AI goes",
+  figure: "20× fewer model calls",
+  caption: "Example of the approach, not a client result",
+  text: "A bank categorises 1 million transactions a day. Merchant codes, a keyword list and fuzzy matching handle 95%. The LLM sees only the 5% left, and a person checks what it is unsure about. Every decision traces back to a rule or a logged answer.",
+  funnel: [
+    { share: "60%", step: "Merchant category codes" },
+    { share: "25%", step: "Keyword list from past transactions" },
+    { share: "10%", step: "Fuzzy matching" },
+    { share: "5%", step: "LLM, only on what is left", ai: true },
+    { share: "<1%", step: "A person checks what the LLM is unsure about" },
+  ],
+  note: "Rules first, AI only where rules stop. Before we build, we agree the numbers that matter: accuracy, cost per 1,000 items and how much a person still reviews.",
 };
 
 export const audience = {
@@ -62,7 +71,7 @@ export const steps = {
       num: "01",
       when: "Week 1",
       title: "Discovery and readiness",
-      text: "We agree the use case and what “working” means. I walk through the process with your team and check licences, environments, access and data policies.",
+      text: "We agree the use case and what “working” means in numbers, such as accuracy, cost per item and review effort. I walk through the process with your team and check licences, environments, access and data policies.",
     },
     {
       num: "02",
@@ -74,7 +83,7 @@ export const steps = {
       num: "03",
       when: "4-hour workshop",
       title: "Demo, hands-on, next steps",
-      text: "Live demo end to end. Then your team changes the prototype themselves: a new knowledge source, an adjusted step, their own questions. We finish with cost, governance and the path to a pilot.",
+      text: "Live demo end to end, measured against the numbers we agreed. Then your team changes the prototype themselves: a new data source, an adjusted rule, their own test cases. We finish with cost, governance and the path to a pilot.",
     },
   ],
 };

@@ -61,21 +61,26 @@ something small that works on your own stack, so the people who have to say yes 
 
 ---
 
-## 3. What waiting costs
+## 3. Where AI goes (card next to the problem)
 
-<small>Label</small> WHAT WAITING COSTS
+<small>Label</small> Where AI goes
 
-**€70,000 a year** (large number) · *example, one team* (mono caption)
+**20× fewer model calls** (large) · *Example of the approach, not a client result* (caption)
 
-10 analysts who each lose 3 hours a week to repeated work, searching and manual hand-offs lose about 1,400 hours a
-year. At €50 an hour, that is around €70,000 a year, every year. We work out your own numbers in the first call.
+A bank categorises 1 million transactions a day. Merchant codes, a keyword list and fuzzy matching handle 95%. The
+LLM sees only the 5% left, and a person checks what it is unsure about. Every decision traces back to a rule or a
+logged answer.
 
-*Small source line:* Most AI projects do not fail on the technology. 80%+ fail by some estimates, and the top root
-cause is a misunderstood problem (RAND, 2024). That is why the Sprint starts with the process, not the tool.
+Funnel (one row per step, the LLM row dark): 60% Merchant category codes · 25% Keyword list from past transactions ·
+10% Fuzzy matching · 5% LLM, only on what is left · <1% A person checks what the LLM is unsure about
 
-*(Replace the €70,000 example with a real figure from the first client as soon as there is one.)*
+*Small:* Rules first, AI only where rules stop. Before we build, we agree the numbers that matter: accuracy, cost per
+1,000 items and how much a person still reviews.
 
----
+*Replaced the "€70,000 a year, example, one team" card on 2026-12-02 after a /board review (Hormozi, Priestley,
+Koe): the offer stays Microsoft 365 only, the example names no platform and is labelled as an illustration (the
+categorisation case was discussed with the bank, not built). The RAND line moved under the problem text. Bring back a
+cost-of-inaction figure once a founding client gives a real number.*
 
 ## 4. Who it is for
 

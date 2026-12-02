@@ -44,15 +44,24 @@ const heroFacts = [
       <div class="sp-stack">
         <p class="pg-label sp-label">{problem.label}</p>
         {problem.paragraphs.map((p) => <p class="pg-body">{p}</p>)}
+        <p class="pg-small sp-muted">
+          {problem.source} (<a class="pg-link" href={problem.sourceLink.href} {...ext}>{problem.sourceLink.label} ↗</a>). {problem.sourceEnd}
+        </p>
       </div>
       <div class="pg-card card-paper sp-cost">
         <p class="pg-label sp-label">{cost.label}</p>
         <p class="sp-figure">{cost.figure}</p>
         <p class="pg-label">{cost.caption}</p>
         <p class="pg-body">{cost.text}</p>
-        <p class="pg-small sp-muted">
-          {cost.source} (<a class="pg-link" href={cost.sourceLink.href} {...ext}>{cost.sourceLink.label} ↗</a>). {cost.sourceEnd}
-        </p>
+        <ol class="sp-funnel" aria-label="How the transactions are split">
+          {cost.funnel.map((f) => (
+            <li class:list={[f.ai && "is-ai"]}>
+              <span class="sp-funnel-share">{f.share}</span>
+              <span class="sp-funnel-step">{f.step}</span>
+            </li>
+          ))}
+        </ol>
+        <p class="pg-small sp-muted">{cost.note}</p>
       </div>
     </div>
   </section>
