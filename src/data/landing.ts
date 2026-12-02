@@ -81,5 +81,5 @@ export const tools = {
 
 export const final = {
   title: "Have one process you would like to see working with AI?",
-  text: "Book a 30-minute call. I will tell you honestly whether a Sprint makes sense for it.",
+  text: "We look at the process, your platform and who needs to approve it. You leave knowing whether a Sprint makes sense.",
 };

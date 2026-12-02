@@ -140,5 +140,5 @@ export const nextSteps = {
     button: "Get the free board",
     href: "/ai-problem-board#free",
   },
-  underButton: "Pick a time, answer 3 short questions, and I will tell you honestly whether a Sprint fits.",
+  underButton: "Pick a time and answer 3 short questions about your team and the process.",
 };

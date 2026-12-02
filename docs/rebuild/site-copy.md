@@ -31,8 +31,7 @@ home page (it moves to GitHub and the About links).
 **Navigation (all pages except the Sprint page and the readiness check):**
 Sprint · Work · About · **Book a call**
 
-**Under every booking button:** "Pick a time, answer 3 short questions, and I will tell you honestly whether a
-Sprint fits."
+**Under every booking button:** "Pick a time and answer 3 short questions about your team and the process."
 
 **Calendly booking questions:** 1. Company and team. 2. Who would decide on a Sprint? 3. When would you want to
 start?
@@ -130,10 +129,10 @@ A two-week check your team runs before you approve an AI idea. → `/ai-problem-
 **Final block**
 
 **Have one process you would like to see working with AI?**
-Book a 30-minute call. I will tell you honestly whether a Sprint makes sense for it.
+We look at the process, your platform and who needs to approve it. You leave knowing whether a Sprint makes sense.
 
 **Button:** Book a 30-minute call
-*Under the button (small):* Pick a time, answer 3 short questions, and I will tell you honestly whether a Sprint fits.
+*Under the button (small):* Pick a time and answer 3 short questions about your team and the process.
 
 *Footer:* email · LinkedIn · Privacy · © 2026 Aleksandrs Graholskis
 
@@ -374,7 +373,7 @@ The same approach works for most knowledge-heavy teams on Microsoft 365: one pro
 where it adds value, human approval, and measured cost. That is what the Sprint delivers in two weeks.
 
 **Button:** Book a 30-minute call · Text link: See the Sprint · GitHub ↗
-*Under the button (small):* Pick a time, answer 3 short questions, and I will tell you honestly whether a Sprint fits.
+*Under the button (small):* Pick a time and answer 3 short questions about your team and the process.
 
 ---
 

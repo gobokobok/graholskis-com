@@ -49,7 +49,7 @@ export const bookHref = calendarUrl || "/#contact";
 export const bookLabel = "Book a 30-minute call";
 
 /** Under every booking button. */
-export const bookNote = "Pick a time, answer 3 short questions, and I will tell you honestly whether a Sprint fits.";
+export const bookNote = "Pick a time and answer 3 short questions about your team and the process.";
 
 // ---- Navigation -------------------------------------------------------------
 

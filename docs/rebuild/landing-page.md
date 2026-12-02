@@ -15,8 +15,9 @@ placeholders.*
 | `graholskis.com/ai-prototype-sprint` | Convert: book a call. This page | Brochure, posts, outreach messages, talks, ads |
 | `graholskis.com/readiness-check` (later) | Lead capture for people not ready yet | Posts, talks, the Sprint page |
 
-**Booking questions in Calendly:** 1. Company and team. 2. Who would decide on a Sprint? 3. When would you want to
-start?
+**Booking questions in Calendly** (asked before the call, in the booking form): 1. Company, team and your role.
+2. Which process would you like to see working with AI? 3. Who would decide on a Sprint, and when would you want
+to start?
 
 The Briefing has no page of its own. It is sold in the call and mentioned on the Sprint page.
 
@@ -143,7 +144,7 @@ applies when the intake items arrive by the agreed date. If discovery shows the 
 platform, you pay only for the discovery.
 
 **Button:** Book a 30-minute call
-*Under the button (small):* Pick a time, answer 3 short questions, and I will tell you honestly whether a Sprint fits.
+*Under the button (small):* Pick a time and answer 3 short questions about your team and the process.
 
 ---
 
@@ -261,7 +262,7 @@ A 30-minute call. We look at your team, your platform and where AI could help, a
 Briefing or neither is the right next step.
 
 **Button:** Book a 30-minute call
-*Under the button (small):* Pick a time, answer 3 short questions, and I will tell you honestly whether a Sprint fits.
+*Under the button (small):* Pick a time and answer 3 short questions about your team and the process.
 
 [email] · [LinkedIn]
 
