@@ -9,7 +9,6 @@ export const meta = {
 export const hero = {
   title: "Get one AI use case working on your Microsoft 365 in two weeks.",
   sub: "No new licences, no production data. Your risk and IT teams see it working before anyone commits.",
-  proof: "Last build: a bank’s analytics assistant, 8 workflows, $1.60 per run.",
   button: { label: "See the AI Prototype Sprint", href: "/ai-prototype-sprint" },
   link: { lead: "Not sure where to start?", label: "Take the 5-minute readiness check", href: "/readiness-check" },
 };
