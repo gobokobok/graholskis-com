@@ -25,9 +25,9 @@ const heroFacts = [
 <BaseLayout title={meta.title} description={meta.description} kit bare contactDialog={false}>
   {/* 1. HERO: fits one phone screen */}
   <section class="pg-section pg-hero hero-band">
-    <div class="pg-container hero-split">
+    <div class="pg-container hero-split hero-split-wide">
       <div class="sp-hero">
-        <h1 class="pg-display">{hero.title}</h1>
+        <h1 class="pg-display">{hero.title.split("Microsoft 365").flatMap((part, i) => (i ? [<span class="nowrap">Microsoft 365</span>, part] : [part]))}</h1>
         <p class="pg-lead sp-cred">{hero.sub}</p>
         <div class="sp-book">
           <a href={bookHref} class="pg-btn pg-btn-primary" {...bookAttrs}>{bookLabel}</a>
@@ -35,7 +35,7 @@ const heroFacts = [
           <p class="pg-small">{hero.proof}</p>
         </div>
       </div>
-      <PipelineArtefact class="hero-split-art" />
+      <PipelineArtefact class="hero-split-art" plain />
     </div>
   </section>
 
