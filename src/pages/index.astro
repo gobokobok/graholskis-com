@@ -26,16 +26,16 @@ const toolArt = [
 <BaseLayout title={meta.title} description={meta.description} kit>
   {/* HERO */}
   <section class="pg-section pg-hero hero-band">
-    <div class="pg-container hero-split">
+    <div class="pg-container hero-split hero-split-wide">
       <div class="sp-hero">
-      <h1 class="pg-display home-title">{hero.title}</h1>
+      <h1 class="pg-display home-title">{hero.title.split("Microsoft 365").flatMap((part, i) => (i ? [<span class="nowrap">Microsoft 365</span>, part] : [part]))}</h1>
       <p class="pg-lead sp-cred">{hero.sub}</p>
       <div class="sp-book">
         <a href={hero.button.href} class="pg-btn pg-btn-primary">{hero.button.label}</a>
         <p class="pg-small">{hero.link.lead} <a class="pg-link" href={hero.link.href}>{hero.link.label}</a></p>
       </div>
       </div>
-      <PipelineArtefact class="hero-split-art" />
+      <PipelineArtefact class="hero-split-art" plain />
     </div>
   </section>
 

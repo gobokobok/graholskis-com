@@ -4,8 +4,10 @@
 // (src/data/landing.ts). Swap for a real screenshot later by replacing the .pa-card contents with an <img>.
 interface Props {
   class?: string;
+  /** Card only, without the coloured field behind it. */
+  plain?: boolean;
 }
-const { class: cls = "" } = Astro.props;
+const { class: cls = "", plain = false } = Astro.props;
 
 const stages = [
   { name: "Discovery", when: "Week 1", state: "done" },
@@ -16,8 +18,8 @@ const stages = [
 ] as const;
 ---
 
-<figure class:list={["pa", cls]} aria-label="Example of a Sprint artefact: the use case pipeline board for the bank's Knowledge Assistant">
-  <svg class="pa-field" viewBox="0 0 600 460" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<figure class:list={["pa", plain && "pa-plain", cls]} aria-label="Example of a Sprint artefact: the use case pipeline board for the bank's Knowledge Assistant">
+  {!plain && (<svg class="pa-field" viewBox="0 0 600 460" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
     <rect width="600" height="460" fill="var(--sky)" />
     <circle cx="520" cy="70" r="34" fill="var(--marigold)" />
     <path d="M0 300C110 262 230 270 330 300S500 262 600 280V460H0Z" fill="var(--lilac)" />
@@ -25,7 +27,7 @@ const stages = [
     <path d="M330 380C430 330 520 326 600 338V460H330Z" fill="var(--forest)" />
     <path d="M0 410C150 380 300 384 420 404S560 396 600 400V460H0Z" fill="var(--marigold)" />
     <path d="M0 440C120 424 240 428 340 446L360 460H0Z" fill="var(--coral)" />
-  </svg>
+  </svg>)}
 
   <div class="pa-card" aria-hidden="true">
     <div class="pa-bar">
@@ -87,6 +89,12 @@ const stages = [
     box-shadow: var(--shadow-media);
     padding: clamp(28px, 4vw, 48px) clamp(20px, 3.4vw, 44px) clamp(56px, 7vw, 84px);
     isolation: isolate;
+  }
+  .pa-plain {
+    overflow: visible;
+    padding: 0 8px 8px 0;
+    border-radius: 0;
+    box-shadow: none;
   }
   .pa-field {
     position: absolute;

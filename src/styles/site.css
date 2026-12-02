@@ -309,6 +309,18 @@
     justify-self: end;
   }
 }
+/* home: wider text column so "your Microsoft 365" sits on one line */
+.hero-split-wide .pg-display {
+  max-width: 19ch;
+}
+.nowrap {
+  white-space: nowrap;
+}
+@media (min-width: 1000px) {
+  .hero-split-wide {
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  }
+}
 .sp-artefact {
   margin-block: var(--space-5);
 }
