@@ -1,0 +1,191 @@
+---
+// What the Knowledge Assistant costs to run, per action: a horizontal bar chart, measured vs estimated.
+import { cost as c } from "../../data/ka-artefacts";
+interface Props {
+  bare?: boolean;
+}
+const { bare = false } = Astro.props;
+const money = (v: number) => (v < 1 ? `$${v.toFixed(2)}` : `$${v.toFixed(2).replace(/\.00$/, "")}`);
+---
+
+<div class="cost">
+  {
+    !bare && (
+      <div class="cost-head">
+        <p class="pg-label sp-label">{c.label}</p>
+        <h3 class="pg-h2">{c.title}</h3>
+        <p class="pg-body">{c.intro}</p>
+      </div>
+    )
+  }
+
+  <figure class="cost-panel">
+    <div class="cost-legend" aria-hidden="true">
+      <span><i class="is-measured"></i>Measured</span>
+      <span><i class="is-estimate"></i>Estimate</span>
+    </div>
+    <table class="cost-table">
+      <caption class="sr-only">Cost per action in US dollars</caption>
+      <tbody>
+        {
+          c.rows.map((r) => (
+            <tr class:list={[r.highlight && "is-highlight"]}>
+              <th scope="row">{r.label}</th>
+              <td>
+                <span class="cost-track">
+                  <span
+                    class:list={["cost-bar", `is-${r.kind}`]}
+                    style={`width:${Math.max((r.value / c.max) * 100, 2.5)}%`}
+                  />
+                </span>
+              </td>
+              <td class="cost-value">
+                {money(r.value)}
+                <span class="sr-only">, {r.kind}</span>
+              </td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+    <figcaption class="pg-small">{c.footnote}</figcaption>
+  </figure>
+</div>
+
+<style>
+  .cost {
+    display: grid;
+    gap: var(--space-5);
+  }
+  .cost-head {
+    display: grid;
+    gap: var(--space-2);
+    max-width: 68ch;
+  }
+  .cost-head p,
+  .cost-head .sp-label {
+    margin: 0;
+  }
+  .cost-panel {
+    display: grid;
+    gap: var(--space-3);
+    margin: 0;
+    padding: clamp(20px, 3vw, 36px);
+    border-radius: var(--r-media);
+    background: var(--white);
+  }
+  .cost-legend {
+    display: flex;
+    gap: 18px;
+    color: var(--ink-2);
+    font-size: 13px;
+    font-weight: 650;
+  }
+  .cost-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .cost-legend i {
+    width: 14px;
+    height: 10px;
+    border-radius: 3px;
+  }
+  .cost-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .cost-table tr + tr th,
+  .cost-table tr + tr td {
+    border-top: 1px solid var(--line);
+  }
+  .cost-table th {
+    width: 38%;
+    padding: 14px 16px 14px 0;
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.35;
+    text-align: left;
+  }
+  .cost-table td {
+    padding: 14px 0;
+  }
+  .cost-track {
+    display: block;
+    height: 18px;
+    border-radius: 5px;
+    background: var(--sand);
+  }
+  .cost-bar {
+    display: block;
+    height: 100%;
+    border-radius: 5px;
+  }
+  .is-measured {
+    background: var(--ink);
+  }
+  .is-estimate {
+    background: repeating-linear-gradient(135deg, var(--ink-3) 0 4px, color-mix(in srgb, var(--ink-3) 55%, white) 4px 8px);
+  }
+  .cost-legend .is-estimate {
+    background: repeating-linear-gradient(135deg, var(--ink-3) 0 3px, color-mix(in srgb, var(--ink-3) 55%, white) 3px 6px);
+  }
+  .is-highlight .cost-bar.is-measured {
+    background: var(--cobalt);
+  }
+  .is-highlight th,
+  .is-highlight .cost-value {
+    color: var(--cobalt-deep);
+  }
+  .cost-value {
+    width: 76px;
+    padding-left: 14px !important;
+    color: var(--ink);
+    font-size: 17px;
+    font-weight: 800;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+  }
+  .cost-panel figcaption {
+    margin: 0;
+    max-width: 80ch;
+    color: var(--ink-3);
+  }
+  @media (max-width: 640px) {
+    .cost-table tr {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 6px 12px;
+      padding: 12px 0;
+    }
+    .cost-table tr + tr {
+      border-top: 1px solid var(--line);
+    }
+    .cost-table tr + tr th,
+    .cost-table tr + tr td {
+      border-top: 0;
+    }
+    .cost-table th {
+      width: auto;
+      grid-column: 1 / -1;
+      padding: 0;
+    }
+    .cost-table td {
+      padding: 0;
+    }
+    .cost-value {
+      width: auto;
+      min-width: 58px;
+    }
+  }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+</style>

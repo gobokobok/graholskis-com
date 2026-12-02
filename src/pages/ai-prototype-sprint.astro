@@ -6,6 +6,7 @@ import "../styles/landing.css";
 import "../styles/site.css";
 import PipelineArtefact from "../components/art/PipelineArtefact.astro";
 import Spot from "../components/art/Spot.astro";
+import FlowsMap from "../components/case/FlowsMap.astro";
 import { bookHref, calendarUrl, contactEmail, links, heroPhoto } from "../config";
 import {
   meta, placeholders, underButton, bookLabel, hero, problem, cost, audience, steps, deliverables,
@@ -145,6 +146,7 @@ const heroFacts = [
         }
       </ul>
       <p class="pg-body sp-narrow">{work.note}</p>
+      <div class="sp-artefact"><FlowsMap /></div>
       <p class="pg-small link-row">
         <a class="pg-link" href={work.caseLink.href}>{work.caseLink.label}</a>
         <a class="pg-link" href={work.link.href} {...ext}>{work.link.label} ↗</a>

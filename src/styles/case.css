@@ -225,3 +225,12 @@ a.cs-link:hover {
 .cs-visual .pipe.fit .node b {
   white-space: normal;
 }
+
+/* Knowledge Assistant artefacts (architecture, flows, cost) */
+.cs-artefact {
+  margin-top: clamp(56px, 7vw, 96px);
+}
+.cs-cost {
+  margin-top: var(--space-6);
+  margin-bottom: var(--space-5);
+}

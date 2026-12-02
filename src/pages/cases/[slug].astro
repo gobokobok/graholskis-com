@@ -3,6 +3,9 @@
 // every case follows the same parts: header, request, challenges, solution, outcome, lessons, links, call to action.
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import CaseVisual from "../../components/CaseVisual.astro";
+import Architecture from "../../components/case/Architecture.astro";
+import FlowsMap from "../../components/case/FlowsMap.astro";
+import CostChart from "../../components/case/CostChart.astro";
 import { cases, type Case } from "../../data/cases";
 import { links as siteLinks, bookHref, bookLabel, bookNote, calendarUrl } from "../../config";
 import "../../styles/case.css";
@@ -166,6 +169,15 @@ const bookAttrs = calendarUrl ? { target: "_blank", rel: "noopener" } : {};
         )
       }
 
+      {
+        c.slug === "knowledge-assistant" && (
+          <>
+            <div class="cs-block cs-artefact"><Architecture /></div>
+            <div class="cs-block cs-artefact"><FlowsMap /></div>
+          </>
+        )
+      }
+
       {c.solution.outro && <div class="cs-text cs-block">{c.solution.outro.map((p) => <p class="pg-body">{p}</p>)}</div>}
 
       {
@@ -223,6 +235,7 @@ const bookAttrs = calendarUrl ? { target: "_blank", rel: "noopener" } : {};
             </div>
           )
         }
+        {c.slug === "knowledge-assistant" && <div class="cs-artefact cs-cost"><CostChart /></div>}
         {c.outcomeAsList ? (
           <div class="pg-card cs-outcome pg-reveal">
             <ul class="cs-rows">

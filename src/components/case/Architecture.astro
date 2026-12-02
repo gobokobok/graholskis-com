@@ -1,0 +1,275 @@
+---
+// Architecture of the Knowledge Assistant: a system map with numbered parts, and the demo screenshot for each number.
+import { architecture as a } from "../../data/ka-artefacts";
+interface Props {
+  /** Hide the heading when the page already has one. */
+  bare?: boolean;
+}
+const { bare = false } = Astro.props;
+---
+
+<div class="arch">
+  {
+    !bare && (
+      <div class="arch-head">
+        <p class="pg-label sp-label">{a.label}</p>
+        <h3 class="pg-h2">{a.title}</h3>
+        <p class="pg-body">{a.intro}</p>
+      </div>
+    )
+  }
+
+  <div class="arch-map" role="img" aria-label="Teams connects to a Copilot Studio agent. The agent reads approved knowledge in SharePoint, calls fixed Power Automate workflows and reads GitHub. Workflows send drafts to an approval in Teams, which publishes them to SharePoint.">
+    <div class="arch-node arch-people">
+      <span class="arch-kicker">People</span>
+      <b>{a.people.title}</b>
+      <span>{a.people.body}</span>
+    </div>
+
+    <svg class="arch-link arch-link-1" viewBox="0 0 60 20" aria-hidden="true"><path d="M2 10h50M44 4l8 6-8 6" /></svg>
+
+    <div class="arch-node arch-agent">
+      <span class="arch-kicker arch-kicker-ai">AI</span>
+      <b>{a.agent.title}</b>
+      <span>{a.agent.body}</span>
+    </div>
+
+    <svg class="arch-link arch-link-2" viewBox="0 0 60 20" aria-hidden="true"><path d="M2 10h50M44 4l8 6-8 6" /></svg>
+
+    <div class="arch-targets">
+      {
+        a.targets.map((t) => (
+          <div class="arch-node arch-target">
+            <span class="arch-n">{t.n}</span>
+            <div>
+              <b>{t.title}</b>
+              <span>{t.body}</span>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="arch-loop">
+      <span class="arch-loop-step">Workflow drafts a card</span>
+      <svg viewBox="0 0 40 20" aria-hidden="true"><path d="M2 10h30M26 4l7 6-7 6" /></svg>
+      <span class="arch-loop-step arch-loop-person">
+        <span class="arch-n">{a.approval.n}</span>
+        {a.approval.title}
+      </span>
+      <svg viewBox="0 0 40 20" aria-hidden="true"><path d="M2 10h30M26 4l7 6-7 6" /></svg>
+      <span class="arch-loop-step">Published to the knowledge library</span>
+    </div>
+  </div>
+
+  <ul class="arch-shots">
+    {
+      a.shots.map((s) => (
+        <li>
+          <figure>
+            <div class="arch-frame">
+              <img src={s.src} width={s.w} height={s.h} alt={s.caption} loading="lazy" decoding="async" />
+            </div>
+            <figcaption>
+              <span class="arch-n">{s.n}</span>
+              {s.caption}
+            </figcaption>
+          </figure>
+        </li>
+      ))
+    }
+  </ul>
+  <p class="pg-small arch-note">{a.note}</p>
+</div>
+
+<style>
+  .arch {
+    display: grid;
+    gap: var(--space-5);
+  }
+  .arch-head {
+    display: grid;
+    gap: var(--space-2);
+    max-width: 68ch;
+  }
+  .arch-head .sp-label {
+    margin: 0;
+  }
+  .arch-head p {
+    margin: 0;
+  }
+
+  /* the map */
+  .arch-map {
+    display: grid;
+    gap: 14px;
+    padding: clamp(18px, 3vw, 32px);
+    border-radius: var(--r-media);
+    background: var(--sand);
+  }
+  @media (min-width: 900px) {
+    .arch-map {
+      grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr) 44px minmax(0, 1.25fr);
+      align-items: center;
+    }
+    .arch-loop {
+      grid-column: 1 / -1;
+    }
+  }
+  .arch-node {
+    display: grid;
+    gap: 4px;
+    padding: 16px 18px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--white);
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--ink-2);
+  }
+  .arch-node b {
+    color: var(--ink);
+    font-size: 16px;
+    font-weight: 750;
+    letter-spacing: -0.01em;
+  }
+  .arch-agent {
+    border: 2px solid var(--cobalt);
+  }
+  .arch-kicker {
+    justify-self: start;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--forest-soft);
+    color: var(--forest);
+    font-size: 11.5px;
+    font-weight: 750;
+  }
+  .arch-kicker-ai {
+    background: var(--cobalt-soft);
+    color: var(--cobalt-deep);
+  }
+  .arch-targets {
+    display: grid;
+    gap: 10px;
+  }
+  .arch-target {
+    grid-template-columns: auto 1fr;
+    align-items: start;
+    gap: 12px;
+    padding: 12px 14px;
+  }
+  .arch-target > div {
+    display: grid;
+    gap: 2px;
+  }
+  .arch-n {
+    display: inline-grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--white);
+    font-size: 12.5px;
+    font-weight: 800;
+  }
+  .arch-link,
+  .arch-loop svg {
+    width: 100%;
+    max-width: 44px;
+    height: 20px;
+    justify-self: center;
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  @media (max-width: 899px) {
+    .arch-link {
+      transform: rotate(90deg);
+      height: 28px;
+    }
+  }
+
+  /* the approval loop */
+  .arch-loop {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 10px;
+    margin-top: 6px;
+    padding-top: 16px;
+    border-top: 1.5px dashed var(--line);
+  }
+  .arch-loop svg {
+    width: 34px;
+  }
+  .arch-loop-step {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: var(--white);
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 650;
+  }
+  .arch-loop-person {
+    background: var(--forest-soft);
+    color: var(--forest);
+  }
+  .arch-loop-person .arch-n {
+    background: var(--forest);
+  }
+
+  /* screenshots */
+  .arch-shots {
+    display: grid;
+    gap: var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  @media (min-width: 760px) {
+    .arch-shots {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .arch-shots figure {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+  }
+  .arch-frame {
+    overflow: hidden;
+    border-radius: 14px;
+    padding: 14px;
+    background: #242424;
+    box-shadow: var(--shadow-media);
+    aspect-ratio: 16 / 10;
+  }
+  .arch-frame img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center top;
+  }
+  .arch-shots figcaption {
+    display: flex;
+    gap: 10px;
+    align-items: start;
+    color: var(--ink-2);
+    font-size: 14.5px;
+    font-weight: 550;
+    line-height: 1.45;
+  }
+  .arch-note {
+    margin: 0;
+    color: var(--ink-3);
+  }
+</style>

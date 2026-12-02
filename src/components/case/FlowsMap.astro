@@ -1,0 +1,189 @@
+---
+// The eight flows of the Knowledge Assistant: all automated, five run on process alone, three need AI.
+import { flows as f } from "../../data/ka-artefacts";
+interface Props {
+  bare?: boolean;
+}
+const { bare = false } = Astro.props;
+const all = f.groups.flatMap((g) => g.items);
+const nProcess = all.filter((i) => i.kind === "process").length;
+const nAi = all.length - nProcess;
+---
+
+<div class="flows">
+  {
+    !bare && (
+      <div class="flows-head">
+        <p class="pg-label sp-label">{f.label}</p>
+        <h3 class="pg-h2">{f.title}</h3>
+        <p class="pg-body">{f.intro}</p>
+      </div>
+    )
+  }
+
+  <div class="flows-panel">
+    <div class="flows-summary">
+      <div class="flows-stat">
+        <b>{all.length}</b>
+        <span>flows, all automated</span>
+      </div>
+      <div class="flows-stat flows-stat-process">
+        <b>{nProcess}</b>
+        <span>{f.legend.process}</span>
+      </div>
+      <div class="flows-stat flows-stat-ai">
+        <b>{nAi}</b>
+        <span>{f.legend.ai}</span>
+      </div>
+    </div>
+
+    <ol class="flows-bar" aria-hidden="true">
+      {all.map((i) => <li class:list={["flows-seg", `is-${i.kind}`]} />)}
+    </ol>
+
+    <div class="flows-groups">
+      {
+        f.groups.map((g) => (
+          <section class="flows-group">
+            <h4>{g.when}</h4>
+            <ul>
+              {g.items.map((i) => (
+                <li class:list={["flows-item", `is-${i.kind}`]}>
+                  <span class="flows-name">{i.name}</span>
+                  <span class="flows-tag">{i.kind === "ai" ? "AI" : "Process"}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
+      }
+    </div>
+  </div>
+</div>
+
+<style>
+  .flows {
+    display: grid;
+    gap: var(--space-5);
+  }
+  .flows-head {
+    display: grid;
+    gap: var(--space-2);
+    max-width: 68ch;
+  }
+  .flows-head p,
+  .flows-head .sp-label {
+    margin: 0;
+  }
+  .flows-panel {
+    display: grid;
+    gap: var(--space-4);
+    padding: clamp(20px, 3vw, 36px);
+    border: 1px solid var(--line);
+    border-radius: var(--r-media);
+    background: var(--white);
+  }
+  .flows-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .flows-stat {
+    display: grid;
+    gap: 4px;
+    align-content: start;
+  }
+  .flows-stat b {
+    color: var(--ink);
+    font-size: clamp(40px, 5vw, 64px);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+  .flows-stat span {
+    color: var(--ink-2);
+    font-size: 14.5px;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  .flows-stat-process b {
+    color: var(--forest);
+  }
+  .flows-stat-ai b {
+    color: var(--cobalt);
+  }
+
+  /* one segment per flow */
+  .flows-bar {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .flows-seg {
+    height: 14px;
+    border-radius: 4px;
+  }
+  .flows-seg.is-process {
+    background: var(--forest);
+  }
+  .flows-seg.is-ai {
+    background: var(--cobalt);
+  }
+
+  .flows-groups {
+    display: grid;
+    gap: var(--space-3);
+  }
+  @media (min-width: 820px) {
+    .flows-groups {
+      grid-template-columns: 2fr 3fr 3fr;
+    }
+  }
+  .flows-group h4 {
+    margin: 0 0 10px;
+    color: var(--ink-3);
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .flows-group ul {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .flows-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 650;
+    color: var(--ink);
+  }
+  .flows-item.is-process {
+    background: var(--forest-soft);
+  }
+  .flows-item.is-ai {
+    background: var(--cobalt-soft);
+  }
+  .flows-tag {
+    flex-shrink: 0;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--white);
+    font-size: 11.5px;
+    font-weight: 750;
+  }
+  .is-process .flows-tag {
+    color: var(--forest);
+  }
+  .is-ai .flows-tag {
+    color: var(--cobalt-deep);
+  }
+</style>

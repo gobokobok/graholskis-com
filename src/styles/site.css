@@ -309,3 +309,6 @@
     justify-self: end;
   }
 }
+.sp-artefact {
+  margin-block: var(--space-5);
+}
