@@ -413,18 +413,13 @@ section:nth-of-type(4n + 4) .sp-label { --label-shape: var(--marigold); }
   z-index: 1;
 }
 
-/* stat tiles: tinted, big number (Acquisition-style emphasis) */
+/* stat tiles: white on the sand band, the number carries the colour */
 .sp-stats > .pg-card,
 .cs-figures > .pg-card {
   gap: 6px;
-  border: 0;
+  border: 1px solid var(--line);
+  background: var(--white);
 }
-.sp-stats > .pg-card:nth-child(3n + 1),
-.cs-figures > .pg-card:nth-child(3n + 1) { background: var(--cobalt-soft); }
-.sp-stats > .pg-card:nth-child(3n + 2),
-.cs-figures > .pg-card:nth-child(3n + 2) { background: var(--marigold-soft); }
-.sp-stats > .pg-card:nth-child(3n + 3),
-.cs-figures > .pg-card:nth-child(3n + 3) { background: var(--forest-soft); }
 .sp-stat,
 .cs-figures .pg-stat {
   color: var(--ink) !important;
@@ -434,6 +429,12 @@ section:nth-of-type(4n + 4) .sp-label { --label-shape: var(--marigold); }
   line-height: 1;
   letter-spacing: -0.04em;
 }
+.sp-stats > .pg-card:nth-child(3n + 1) .sp-stat,
+.cs-figures > .pg-card:nth-child(3n + 1) .pg-stat { color: var(--cobalt) !important; }
+.sp-stats > .pg-card:nth-child(3n + 2) .sp-stat,
+.cs-figures > .pg-card:nth-child(3n + 2) .pg-stat { color: #a86d00 !important; }
+.sp-stats > .pg-card:nth-child(3n + 3) .sp-stat,
+.cs-figures > .pg-card:nth-child(3n + 3) .pg-stat { color: var(--forest) !important; }
 .sp-stats .pg-small,
 .cs-figures .pg-small {
   color: var(--ink-2);
