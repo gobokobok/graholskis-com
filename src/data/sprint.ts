@@ -157,7 +157,7 @@ export const notReady = {
       title: "AI Starting Point Briefing",
       meta: "€980, 2 hours",
       text: "A session for your team: what AI can and cannot do for your work, a ranked shortlist of 3 use cases, and a readiness gap list. Credited in full against a Sprint booked within 30 days.",
-      link: { label: "Ask about the Briefing", href: "" }, // empty = the booking page
+      link: { label: "Book a call about the Briefing", href: "" }, // empty = the booking page
     },
   ],
 };
