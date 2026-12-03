@@ -36,7 +36,7 @@ const ticks = [...new Set([1, Math.round(weeks / 4) + 1, Math.round(weeks / 2) +
           <span
             class="bar"
             style={`left:${pct(p.from)}%; width:calc(${((p.to - p.from + 1) / weeks) * 100}% - 2px); --nc: var(--c${p.c})`}
-            data-tip={`${p.label} · ${unit}${p.from}–${unit}${p.to}`}
+            data-tip={`${p.label}: ${unit}${p.from}–${unit}${p.to}`}
           />
         </div>
       </>

@@ -108,8 +108,9 @@ export const price = {
   amountNote: "fixed",
   terms: "50% at kick-off, 50% after the workshop.",
   founding: "The first 3 Sprints are €4,900 in exchange for a case study and a reference call.",
-  /** Shown as a pill at the top of the price card; " · N left" is added from placeholders.foundingLeft. */
-  foundingPill: "Founding price €4,900 · first 3 teams, for a case study",
+  /** Top of the price card: a marigold chip, then the note as text; ", N left" is added from placeholders.foundingLeft. */
+  foundingChip: "Founding price €4,900",
+  foundingNote: "First 3 teams, for a case study",
   included: [
     "Two weeks, from discovery to a working demo",
     "Prototype, source code and deployment guide",

@@ -118,7 +118,10 @@ const heroFacts = [
       <p class="pg-label sp-label">{price.label}</p>
       <div class="pg-grid-2">
         <div class="pg-card pg-card-inverse price-card">
-          <span class="price-pill">{price.foundingPill}{placeholders.foundingLeft && ` · ${placeholders.foundingLeft} left`}</span>
+          <p class="price-founding">
+            <span class="price-pill">{price.foundingChip}</span>
+            <span class="price-founding-note">{price.foundingNote}{placeholders.foundingLeft && `, ${placeholders.foundingLeft} left`}</span>
+          </p>
           <p class="sp-figure">{price.amount} <span class="sp-figure-note">{price.amountNote}</span></p>
           <p class="pg-small price-terms">{price.terms}</p>
           <ul class="sp-list price-list">
@@ -147,16 +150,16 @@ const heroFacts = [
           {work.paragraphs.map((p) => <p class="pg-body">{p}</p>)}
           <p class="pg-body">{work.note}</p>
         </div>
-        <ul class="sp-stats sp-work-stats">
+        <dl class="pg-card sp-work-stats">
           {
             work.stats.map((s) => (
-              <li class="pg-card">
-                <span class="sp-stat">{s.value}</span>
-                <span class="pg-small">{s.label}</span>
-              </li>
+              <div class="sp-work-stat">
+                <dt class="sp-stat">{s.value}</dt>
+                <dd class="pg-small">{s.label}</dd>
+              </div>
             ))
           }
-        </ul>
+        </dl>
       </div>
       <div class="sp-artefact"><FlowsMap /></div>
       <p class="pg-small link-row">

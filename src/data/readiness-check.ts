@@ -11,7 +11,7 @@ export const meta = {
 
 export const landing = {
   /** Fact pills under the button, as in the Sprint hero */
-  facts: ["Free", "Results straight away", "5 minutes · 15 questions"],
+  facts: ["Free", "Results straight away", "5 minutes, 15 questions"],
   title: "Is your team ready to build its first AI use case on Microsoft 365?",
   sub: "Answer 15 questions to find out what would stop your first use case, and what to do about it.",
   start: "Start the check",

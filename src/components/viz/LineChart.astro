@@ -50,7 +50,7 @@ const col = `var(--c${c})`;
           width={(W - L - R) / (values.length - 1)}
           height={H - T - B}
           fill="transparent"
-          data-tip={tips?.[i] ?? `${labels[i]} · ${v}${unit}`}
+          data-tip={tips?.[i] ?? `${labels[i]}: ${v}${unit}`}
         />
       ))
     }

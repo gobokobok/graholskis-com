@@ -282,7 +282,19 @@
 .price-card .price-list {
   margin: var(--space-2) 0;
 }
-/* founding offer: the marigold accent, as a pill */
+/* founding offer: a marigold chip with the condition as plain text beside it */
+.price-founding {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 0;
+}
+.price-founding-note {
+  color: color-mix(in srgb, var(--ink-on-inverse) 75%, transparent);
+  font-size: 15px;
+}
+/* founding offer: the marigold accent, as a chip */
 .price-pill {
   justify-self: start;
   align-self: start;
@@ -420,38 +432,59 @@
   font-size: 15px;
 }
 
-/* Recent work: text on the left, three compact stat cards on the right that end where the text ends
-   (stacked below the text on mobile) */
+/* Recent work: text on the left, one card with the three stats on the right, as tall as the text
+   (below the text on mobile). Rows share one grid, so the numbers sit in a column as wide as the widest value. */
 .sp-work-split {
   display: grid;
   gap: var(--space-4);
 }
 @media (min-width: 900px) {
   .sp-work-split {
-    grid-template-columns: minmax(0, 1.7fr) minmax(240px, 1fr);
+    grid-template-columns: minmax(0, 1.7fr) minmax(260px, 1fr);
     gap: var(--space-6, 48px);
     align-items: stretch;
-  }
-  .sp-work-stats {
-    grid-template-rows: repeat(3, 1fr);
   }
 }
 .sp-work-stats {
   display: grid;
-  gap: var(--space-2);
+  grid-template-columns: max-content 1fr;
+  align-content: space-evenly;
+  column-gap: 0;
   margin: 0;
-  padding: 0;
-  list-style: none;
+  padding: var(--space-3) var(--space-4);
 }
-.sp-work-stats > li.pg-card {
-  display: grid;
-  grid-template-columns: 5.5ch 1fr;
+.sp-work-stat {
+  display: contents;
+}
+.sp-work-stats dt,
+.sp-work-stats dd {
+  margin: 0;
+  padding-block: 14px;
+  border-top: 1px solid var(--border-card);
+  align-self: stretch;
+  display: flex;
   align-items: center;
-  gap: var(--space-2);
-  min-height: 0;
-  padding: 12px 20px;
 }
+.sp-work-stats dd {
+  padding-left: var(--space-3);
+}
+.sp-work-stat:first-child dt,
+.sp-work-stat:first-child dd {
+  border-top: 0;
+}
+/* same number colours as the stat cards elsewhere */
+.sp-work-stat:nth-child(1) .sp-stat { color: var(--cobalt) !important; }
+.sp-work-stat:nth-child(2) .sp-stat { color: #a86d00 !important; }
+.sp-work-stat:nth-child(3) .sp-stat { color: var(--forest) !important; }
 .sp-work-stats .sp-stat {
   font-size: clamp(26px, 2.4vw, 36px);
   line-height: 1;
+}
+
+/* On the Sprint page the flows map follows Recent work directly: no "The eight flows" label, same space above */
+.sp-artefact .flows-head .sp-label {
+  display: none;
+}
+.sp-artefact {
+  margin-top: calc(var(--space-5) + 40px);
 }
