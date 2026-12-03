@@ -81,7 +81,7 @@ export const steps = {
     {
       num: "03",
       when: "4-hour workshop",
-      title: "Demo, hands-on, next steps",
+      title: "Demo, next steps",
       text: "Live demo end to end, measured against the numbers we agreed. Then your team changes the prototype themselves: a new data source, an adjusted rule, their own test cases. We finish with cost, governance and the path to a pilot.",
     },
   ],

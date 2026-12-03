@@ -109,7 +109,7 @@ environments, access and data policies.
 I build the prototype on your Microsoft 365, in a sandbox with realistic synthetic data. Nothing touches your
 production systems. Mid-week check-in.
 
-**03 · 4-hour workshop · Demo, hands-on, next steps**
+**03 · 4-hour workshop · Demo, next steps**
 Live demo end to end. Then your team changes the prototype themselves: a new knowledge source, an adjusted step,
 their own questions. We finish with cost, governance and the path to a pilot.
 
