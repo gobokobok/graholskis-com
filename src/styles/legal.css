@@ -87,3 +87,11 @@
   color: var(--ink);
   font-weight: 600;
 }
+
+/* less air between the title block and the contents/text below it */
+section.pg-section.lg-hero {
+  padding-bottom: var(--space-4);
+}
+section.pg-section.lg-hero + .pg-section {
+  padding-top: var(--space-4);
+}

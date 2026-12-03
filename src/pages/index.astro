@@ -4,7 +4,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import "../styles/landing.css";
 import "../styles/site.css";
-import PipelineArtefact from "../components/art/PipelineArtefact.astro";
+import ShortlistArtefact from "../components/art/ShortlistArtefact.astro";
 import Spot from "../components/art/Spot.astro";
 import PrincipleArt from "../components/art/PrincipleArt.astro";
 import { bookHref, bookLabel, bookNote, calendarUrl, heroPhoto, links } from "../config";
@@ -32,7 +32,7 @@ const toolArt = [
         <p class="pg-small">{hero.link.lead} <a class="pg-link" href={hero.link.href}>{hero.link.label}</a></p>
       </div>
       </div>
-      <PipelineArtefact class="hero-split-art" plain />
+      <ShortlistArtefact class="hero-split-art" />
     </div>
   </section>
 

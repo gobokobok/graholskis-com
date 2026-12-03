@@ -300,16 +300,15 @@
 }
 
 /* ---- FAQ: split layout, open list with hairlines, larger questions, round +/- markers ---- */
+/* one column: the label on top, the questions right under it, in a wide column */
 .pg-faq-split {
   display: grid;
-  gap: var(--space-5);
+  gap: var(--space-4);
   align-items: start;
 }
-@media (min-width: 1025px) {
-  .pg-faq-split {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    column-gap: var(--space-6);
-  }
+.pg-faq-split .pg-faq {
+  width: 100%;
+  max-width: 920px;
 }
 .pg-faq-intro {
   display: grid;

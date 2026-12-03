@@ -273,3 +273,30 @@ a.cs-link:hover {
   height: 40px;
   object-fit: contain;
 }
+
+/* header with the use case pipeline card beside the text */
+.cs-hero-text {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-4);
+}
+.cs-hero-split {
+  display: grid;
+  gap: clamp(40px, 5vw, 64px);
+  align-items: center;
+}
+.cs-hero-art {
+  width: 100%;
+  max-width: 560px;
+}
+@media (min-width: 1000px) {
+  .cs-hero-split {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  }
+  .cs-hero-art {
+    justify-self: end;
+  }
+}
+.cs-hero-main {
+  width: 100%;
+}

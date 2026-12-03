@@ -4,7 +4,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import "../styles/landing.css";
 import "../styles/site.css";
-import PipelineArtefact from "../components/art/PipelineArtefact.astro";
+import SprintPlanArtefact from "../components/art/SprintPlanArtefact.astro";
 import Spot from "../components/art/Spot.astro";
 import FlowsMap from "../components/case/FlowsMap.astro";
 import { bookHref, calendarUrl, contactEmail, links, heroPhoto } from "../config";
@@ -34,7 +34,7 @@ const heroFacts = [
           <ul class="tag-row hero-facts">{heroFacts.map((f) => <li class="pg-pill">{f}</li>)}</ul>
         </div>
       </div>
-      <PipelineArtefact class="hero-split-art" plain />
+      <SprintPlanArtefact class="hero-split-art" />
     </div>
   </section>
 

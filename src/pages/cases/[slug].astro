@@ -6,6 +6,7 @@ import CaseVisual from "../../components/CaseVisual.astro";
 import Architecture from "../../components/case/Architecture.astro";
 import FlowsMap from "../../components/case/FlowsMap.astro";
 import CostChart from "../../components/case/CostChart.astro";
+import PipelineArtefact from "../../components/art/PipelineArtefact.astro";
 import { cases, type Case } from "../../data/cases";
 import { links as siteLinks, bookHref, bookLabel, bookNote, calendarUrl } from "../../config";
 import "../../styles/case.css";
@@ -47,6 +48,8 @@ const h = {
   ...c.headings,
 };
 const back = c.back ?? { href: "/", label: "Home" };
+// the use case pipeline card shows this case's own figures, so it sits in this case's header
+const heroArt = c.slug === "knowledge-assistant";
 const bookAttrs = calendarUrl ? { target: "_blank", rel: "noopener" } : {};
 ---
 
@@ -55,18 +58,23 @@ const bookAttrs = calendarUrl ? { target: "_blank", rel: "noopener" } : {};
   <section class="pg-section hero-band cs-hero">
     <div class="pg-container">
       <a href={back.href} class="pg-link cs-back">← {back.label}</a>
-      <h1 class="pg-h1 cs-title">{c.title}</h1>
-      <p class="pg-lead">{c.summary}</p>
-      {
-        links.length > 0 && (
-          <div class="cs-actions">
-            {links.map((l, i) => (
-              <a href={l.href} class:list={["pg-btn", i === 0 ? "pg-btn-primary" : "pg-btn-secondary"]} rel="noopener" target="_blank">{l.title} ↗</a>
-            ))}
-          </div>
-        )
-      }
-      {c.placeholder && <span class="pg-pill pg-pill-dashed">Draft content</span>}
+      <div class:list={["cs-hero-main", heroArt && "cs-hero-split"]}>
+        <div class="cs-hero-text">
+          <h1 class="pg-h1 cs-title">{c.title}</h1>
+          <p class="pg-lead">{c.summary}</p>
+          {
+            links.length > 0 && (
+              <div class="cs-actions">
+                {links.map((l, i) => (
+                  <a href={l.href} class:list={["pg-btn", i === 0 ? "pg-btn-primary" : "pg-btn-secondary"]} rel="noopener" target="_blank">{l.title} ↗</a>
+                ))}
+              </div>
+            )
+          }
+          {c.placeholder && <span class="pg-pill pg-pill-dashed">Draft content</span>}
+        </div>
+        {heroArt && <PipelineArtefact class="cs-hero-art" plain />}
+      </div>
       <dl class="cs-meta">
         {
           c.meta.map((m) => (

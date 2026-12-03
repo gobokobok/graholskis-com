@@ -1,0 +1,187 @@
+---
+// Home hero: a ranked use case shortlist, the first thing a client gets, with one use case picked for the Sprint
+// and the measures agreed before the build. Example content, no client named.
+import HeroCard from "./HeroCard.astro";
+interface Props {
+  class?: string;
+}
+const { class: cls = "" } = Astro.props;
+
+const cases = [
+  { name: "Answer questions from past project reports", value: "High value", data: "Data ready", score: 8.6, pick: true },
+  { name: "Draft the monthly risk commentary", value: "High value", data: "Data partly ready", score: 7.4, pick: false },
+  { name: "Send incoming requests to the right team", value: "Medium value", data: "Data ready", score: 6.9, pick: false },
+];
+const measures = ["Accuracy", "Cost per item", "Review effort"];
+---
+
+<HeroCard title="AI use case shortlist" label="Example of a ranked AI use case shortlist with one use case picked for the Sprint" class={cls}>
+  <div class="sl-head">
+    <p class="sl-case">Analytics team</p>
+    <p class="sl-sub">Ranked by value and how ready the data is</p>
+  </div>
+
+  <ol class="sl-list">
+    {
+      cases.map((c, i) => (
+        <li class:list={["sl-row", c.pick && "is-pick"]}>
+          <span class="sl-rank">{i + 1}</span>
+          <span class="sl-main">
+            <span class="sl-name">{c.name}</span>
+            <span class="sl-tags">
+              <span>{c.value}</span>
+              <span>{c.data}</span>
+              {c.pick && <span class="sl-pick">Sprint pick</span>}
+            </span>
+          </span>
+          <span class="sl-score">
+            <b>{c.score.toFixed(1)}</b>
+            <i class="sl-meter"><i style={`width:${c.score * 10}%`} /></i>
+          </span>
+        </li>
+      ))
+    }
+  </ol>
+
+  <div class="sl-measures">
+    <span class="sl-measures-label">Agreed before the build</span>
+    <span class="sl-chips">{measures.map((m) => <span>{m}</span>)}</span>
+  </div>
+</HeroCard>
+
+<style>
+  .sl-head {
+    display: grid;
+    gap: 2px;
+  }
+  .sl-case {
+    margin: 0;
+    font-size: clamp(17px, 1.6vw, 21px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  .sl-sub {
+    margin: 0;
+    color: var(--ink-3);
+    font-size: 12px;
+    font-weight: 550;
+  }
+  .sl-list {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .sl-row {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) 64px;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+  }
+  .sl-row.is-pick {
+    border-color: var(--cobalt);
+    background: var(--cobalt-soft);
+  }
+  .sl-rank {
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--sand);
+    font-size: 11px;
+    font-weight: 800;
+  }
+  .is-pick .sl-rank {
+    background: var(--cobalt);
+    color: #fff;
+  }
+  .sl-main {
+    display: grid;
+    gap: 5px;
+    min-width: 0;
+  }
+  .sl-name {
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+  .sl-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .sl-tags span {
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: var(--sand);
+    color: var(--ink-2);
+    font-size: 10px;
+    font-weight: 650;
+  }
+  .is-pick .sl-tags span {
+    background: var(--white);
+  }
+  .sl-tags .sl-pick {
+    background: var(--cobalt) !important;
+    color: #fff;
+  }
+  .sl-score {
+    display: grid;
+    gap: 4px;
+    justify-items: end;
+  }
+  .sl-score b {
+    font-size: clamp(16px, 1.6vw, 20px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+  .sl-meter {
+    display: block;
+    width: 100%;
+    height: 5px;
+    border-radius: 999px;
+    background: rgba(16, 14, 20, 0.1);
+  }
+  .sl-meter i {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--ink-3);
+  }
+  .is-pick .sl-meter i {
+    background: var(--cobalt);
+  }
+  .sl-measures {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 10px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--line);
+  }
+  .sl-measures-label {
+    color: var(--ink-2);
+    font-size: 11.5px;
+    font-weight: 650;
+  }
+  .sl-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .sl-chips span {
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--forest-soft);
+    color: var(--forest);
+    font-size: 11px;
+    font-weight: 700;
+  }
+</style>

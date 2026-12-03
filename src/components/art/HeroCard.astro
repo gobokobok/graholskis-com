@@ -1,0 +1,73 @@
+---
+// Frame for the hero cards: a window-style card that looks like a delivered artefact.
+// Same look as PipelineArtefact (src/components/art/PipelineArtefact.astro), so the heroes read as one family.
+interface Props {
+  title: string;
+  tag?: string;
+  label: string;
+  class?: string;
+}
+const { title, tag = "Example", label, class: cls = "" } = Astro.props;
+---
+
+<figure class:list={["hc", cls]} aria-label={label}>
+  <div class="hc-card" aria-hidden="true">
+    <div class="hc-bar">
+      <span class="hc-dots"><i></i><i></i><i></i></span>
+      <span class="hc-title">{title}</span>
+      <span class="hc-tag">{tag}</span>
+    </div>
+    <div class="hc-body"><slot /></div>
+  </div>
+</figure>
+
+<style>
+  .hc {
+    margin: 0;
+    padding: 0 8px 8px 0;
+  }
+  .hc-card {
+    border: 1.5px solid var(--ink);
+    border-radius: 18px;
+    background: var(--white);
+    box-shadow: 6px 8px 0 rgba(16, 14, 20, 0.9);
+    font-family: var(--font-brand);
+    color: var(--ink);
+    transform: rotate(-1.2deg);
+  }
+  .hc-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .hc-dots {
+    display: inline-flex;
+    gap: 5px;
+  }
+  .hc-dots i {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--line);
+  }
+  .hc-title {
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .hc-tag {
+    margin-left: auto;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--cobalt-soft);
+    color: var(--cobalt-deep);
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .hc-body {
+    display: grid;
+    gap: 14px;
+    padding: 16px 18px 18px;
+  }
+</style>
