@@ -252,3 +252,37 @@
 .rc-cta .pg-body {
   max-width: 26ch;
 }
+
+/* save the result as a PDF through the print window */
+.rc-save {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  margin-top: var(--space-5);
+}
+.rc-save .pg-small {
+  margin: 0;
+}
+@media print {
+  .pg-nav,
+  .pg-foot,
+  .rc-save,
+  .rc-sent,
+  .rc-foot,
+  .rc-next .pg-card-foot,
+  .rc-under {
+    display: none !important;
+  }
+  .rc-results {
+    padding-block: 0 !important;
+  }
+  .rc-insights .pg-card,
+  .rc-next {
+    break-inside: avoid;
+  }
+  body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

@@ -81,8 +81,8 @@ const total = 1 + scored.length + profile.length + 1; // contact, 10 scored, 4 c
 
         {/* Step 0: contact */}
         <fieldset class="rc-step" data-step="0">
-          <legend class="pg-h2">First, where should I send your results?</legend>
-          <p class="pg-small">You see your results on the next screens straight away. I also keep a copy so we can talk about them if you want to.</p>
+          <legend class="pg-h2">First, a few details about you</legend>
+          <p class="pg-small">Your results appear on screen as soon as you finish, and you can save them as a PDF. I get a copy of your answers, so we can talk about them if you want to.</p>
           <div class="rc-fields">
             <div class="pg-field">
               <label for="rc-name">Name</label>
@@ -193,6 +193,10 @@ const total = 1 + scored.length + profile.length + 1; // contact, 10 scored, 4 c
         <p class="pg-small rc-under" data-next-under></p>
       </div>
 
+      <div class="rc-save">
+        <button type="button" class="pg-btn pg-btn-secondary" data-print>Save as PDF</button>
+        <p class="pg-small">Keep a copy of your results. Choose "Save as PDF" in the print window.</p>
+      </div>
       <p class="pg-small rc-sent" data-sent role="status" aria-live="polite"></p>
       <p class="pg-small rc-foot">Questions? Write to me on <a class="pg-link" href="https://www.linkedin.com/in/aleksandrs-graholskis/" target="_blank" rel="noopener">LinkedIn ↗</a> or go to the <a class="pg-link" href="/">home page</a>.</p>
     </div>
@@ -333,6 +337,8 @@ const total = 1 + scored.length + profile.length + 1; // contact, 10 scored, 4 c
     send(data, score, band.name, areaLines, key);
   }
 
+  document.querySelector("[data-print]")?.addEventListener("click", () => window.print());
+
   async function send(data: FormData, score: number, band: string, areaLines: string[], key: string) {
     const sent = document.querySelector<HTMLElement>("[data-sent]")!;
     if (!web3formsKey) return;
@@ -342,7 +348,7 @@ const total = 1 + scored.length + profile.length + 1; // contact, 10 scored, 4 c
     body.append("from_name", "graholskis.com readiness check");
     for (const k of ["name", "email", "company", "phone"]) body.append(k, String(data.get(k) ?? ""));
     body.append("score", `${score}/10 (${band})`);
-    body.append("areas", areaLines.join(" · "));
+    body.append("areas", areaLines.join(", "));
     body.append("recommended", key);
     scored.forEach((q, i) => body.append(`Q${i + 1} ${q.text}`, String(data.get(q.id) ?? "")));
     for (const k of ["situation", "outcome", "obstacle", "help", "notes"]) body.append(k, String(data.get(k) ?? ""));
