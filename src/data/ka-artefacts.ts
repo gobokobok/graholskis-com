@@ -26,7 +26,7 @@ export const architecture = {
 
 export type FlowKind = "process" | "ai";
 export const flows = {
-  label: "The eight flows",
+  label: "The eight process flows",
   title: "Eight flows, all automated. Five need no AI.",
   intro:
     "Most of the value comes from process: a standard folder per task type, the same questions at every close, rules that move work from step to step. AI is used where language is the job: answering questions.",

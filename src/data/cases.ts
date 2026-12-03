@@ -134,7 +134,6 @@ export const cases: Case[] = [
       { metric: "$1.60", label: "measured cost of one full run" },
     ],
     outcome: [
-      "11 of the 19 capabilities in the target design built, 7 partly, with a clear path to a pilot.",
       "A deployment guide and scripts, so the bank can install it without me or any AI coding tool.",
       "A cleaned reference version published on GitHub.",
     ],
