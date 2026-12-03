@@ -226,12 +226,13 @@ a.cs-link:hover {
   white-space: normal;
 }
 
-/* Knowledge Assistant artefacts (architecture, flows, cost) */
-.cs-artefact {
+/* Sub-sections with their own label (architecture, flows, key decisions, tech stack, cost): one gap above each */
+.cs-artefact,
+.cs-sub,
+.cs-cost {
   margin-top: clamp(56px, 7vw, 96px);
 }
 .cs-cost {
-  margin-top: var(--space-6);
   margin-bottom: var(--space-5);
 }
 

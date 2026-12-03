@@ -205,7 +205,7 @@ const bookAttrs = calendarUrl ? { target: "_blank", rel: "noopener" } : {};
 
       {
         c.decisions && (
-          <div class="cs-block">
+          <div class="cs-block cs-sub">
             <h3 class="pg-label sp-label cs-subhead">{c.decisions.heading}</h3>
             <ul class="cs-cards">
               {c.decisions.items.map((d, i) => (
@@ -219,7 +219,7 @@ const bookAttrs = calendarUrl ? { target: "_blank", rel: "noopener" } : {};
         )
       }
 
-      <div class="cs-stack cs-block">
+      <div class="cs-stack cs-block cs-sub">
         <h3 class="pg-label sp-label">Tech stack</h3>
         <ul class="cs-tools">
           {stack.map((s) => (
