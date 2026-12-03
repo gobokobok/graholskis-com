@@ -247,3 +247,13 @@
     max-width: none;
   }
 }
+
+/* section label directly above the credibility text, without the label's own bottom margin on top of the gap */
+.rc-stack > .sp-label {
+  margin-bottom: 0;
+}
+/* keep the call-to-action text clear of the card's decorative ring (top right) */
+.rc-cta .pg-h3,
+.rc-cta .pg-body {
+  max-width: 26ch;
+}

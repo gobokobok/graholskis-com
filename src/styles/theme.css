@@ -544,22 +544,24 @@ section.band-sand + .pg-section,
 }
 
 /* ---- 10. Footer ---------------------------------------------------- */
+/* footer: same background as the page, a hairline on top, muted text (was a dark block until 2026-12-02) */
 .pg-foot {
-  border-top: 0;
-  background: var(--night);
+  border-top: 1px solid var(--border-card);
+  background: var(--paper);
   padding-block: var(--space-5);
 }
 .pg-foot-bottom {
   margin-top: 0;
-  color: #b7b2a8;
+  color: var(--ink-3);
   font-size: 14px;
 }
 .pg-foot-legal a {
-  color: #f6f4ef;
+  color: var(--ink-2);
   text-decoration: none;
 }
 .pg-foot-legal a:hover {
-  color: var(--marigold);
+  color: var(--ink);
+  text-decoration: underline;
 }
 
 /* ---- 11. Forms ----------------------------------------------------- */

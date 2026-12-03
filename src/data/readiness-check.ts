@@ -10,16 +10,18 @@ export const meta = {
 };
 
 export const landing = {
-  eyebrow: "Free · 5 minutes",
+  /** Fact pills under the button, as in the Sprint hero */
+  facts: ["Free", "Results straight away", "5 minutes · 15 questions"],
   title: "Is your team ready to build its first AI use case on Microsoft 365?",
   sub: "Answer 15 questions to find out what would stop your first use case, and what to do about it.",
   start: "Start the check",
-  areasHeading: "The check looks at three areas",
+  areasHeading: "What the check looks at",
   credibilityHeading: "Who made this",
   credibility:
     "Built by Aleksandrs Graholskis, former chair of the Architecture Review Board at Siemens Gamesa (25,000 people), who builds AI prototypes on Microsoft 365 for regulated organisations. The questions come from real projects, and from the blockers teams usually find too late.",
   stat: "80%+ of AI projects fail by some estimates. The top root cause is a misunderstood problem, not the technology.",
   statSource: { label: "RAND, 2024", href: "https://www.rand.org/pubs/research_reports/RRA2680-1.html" },
+  ctaTitle: "See where your team stands",
   cta: "It takes 5 minutes, it is free, and you get your score with three recommendations straight away.",
 };
 

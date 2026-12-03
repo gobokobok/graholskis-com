@@ -4,6 +4,7 @@
 // The answers are sent through Web3Forms when the visitor finishes, the same service as the other forms.
 import BaseLayout from "../layouts/BaseLayout.astro";
 import "../styles/landing.css";
+import "../styles/site.css";
 import "../styles/readiness-check.css";
 import Spot from "../components/art/Spot.astro";
 import { bookHref, calendarUrl } from "../config";
@@ -17,48 +18,50 @@ const total = 1 + scored.length + profile.length + 1; // contact, 10 scored, 4 c
   {/* LANDING: hook, three areas, credibility, call to action */}
   <div data-view="landing">
     <section class="pg-section pg-hero hero-band">
-      <div class="pg-container rc-hero">
-        <span class="pg-pill pg-pill-soft">{landing.eyebrow}</span>
-        <h1 class="pg-display">{landing.title}</h1>
-        <p class="pg-lead">{landing.sub}</p>
-        <div class="pg-hero-actions">
-          <button type="button" class="pg-btn pg-btn-primary" data-start>{landing.start}</button>
+      <div class="pg-container hero-split">
+        <div class="sp-hero">
+          <h1 class="pg-display">{landing.title.split("Microsoft 365").flatMap((part, i) => (i ? [<span class="nowrap">Microsoft 365</span>, part] : [part]))}</h1>
+          <p class="pg-lead sp-cred">{landing.sub}</p>
+          <div class="sp-book">
+            <button type="button" class="pg-btn pg-btn-primary" data-start>{landing.start}</button>
+            <ul class="tag-row hero-facts">{landing.facts.map((f) => <li class="pg-pill">{f}</li>)}</ul>
+          </div>
         </div>
-        <Spot variant="check" tone="forest" class="hero-spot rc-hero-spot" />
+        <Spot variant="check" tone="forest" class="hero-spot hero-split-art" />
       </div>
     </section>
 
     <section class="pg-section">
       <div class="pg-container">
-        <div class="pg-head">
-          <h2 class="pg-h1">{landing.areasHeading}</h2>
-        </div>
-        <ul class="pg-steps rc-areas">
+        <p class="pg-label sp-label">{landing.areasHeading}</p>
+        <ol class="sp-grid-3">
           {
             areas.map((a) => (
-              <li class="pg-card">
-                <span class="pg-label">{a.num}</span>
+              <li class="pg-card step-card">
+                <div class="step-head">
+                  <span class="step-num" aria-hidden="true">{a.num}</span>
+                </div>
                 <h3 class="pg-h3">{a.name}</h3>
-                <p class="pg-small">{a.text}</p>
+                <p class="pg-small card-text">{a.text}</p>
               </li>
             ))
           }
-        </ul>
+        </ol>
       </div>
     </section>
 
     <section class="pg-section rc-cred-section">
       <div class="pg-container pg-split">
         <div class="rc-stack">
-          <h2 class="pg-h2">{landing.credibilityHeading}</h2>
+          <p class="pg-label sp-label">{landing.credibilityHeading}</p>
           <p class="pg-body">{landing.credibility}</p>
           <p class="pg-small">
             {landing.stat} <a class="pg-link" href={landing.statSource.href} target="_blank" rel="noopener">{landing.statSource.label} ↗</a>
           </p>
         </div>
         <div class="pg-card pg-card-accent rc-cta">
-          <h3 class="pg-h3">{landing.start}</h3>
-          <p class="pg-small">{landing.cta}</p>
+          <h3 class="pg-h3">{landing.ctaTitle}</h3>
+          <p class="pg-body">{landing.cta}</p>
           <div class="pg-card-foot">
             <button type="button" class="pg-btn pg-btn-on-inverse" data-start>{landing.start}</button>
           </div>
