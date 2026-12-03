@@ -67,13 +67,13 @@ const { bare = false } = Astro.props;
       a.shots.map((s) => (
         <li>
           <figure>
+            <div class="arch-frame">
+              <img src={s.src} width={s.w} height={s.h} alt={s.caption} loading="lazy" decoding="async" />
+            </div>
             <figcaption>
               <span class="arch-n">{s.n}</span>
               {s.caption}
             </figcaption>
-            <div class="arch-frame">
-              <img src={s.src} width={s.w} height={s.h} alt={s.caption} loading="lazy" decoding="async" />
-            </div>
           </figure>
         </li>
       ))
@@ -241,9 +241,7 @@ const { bare = false } = Astro.props;
   }
   .arch-shots figure {
     display: grid;
-    grid-template-rows: 1fr auto;
-    gap: 12px;
-    height: 100%;
+    gap: 10px;
     margin: 0;
   }
   .arch-frame {
@@ -262,7 +260,6 @@ const { bare = false } = Astro.props;
     object-position: center top;
   }
   .arch-shots figcaption {
-    align-self: end;
     display: flex;
     gap: 10px;
     align-items: start;
