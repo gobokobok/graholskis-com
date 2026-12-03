@@ -207,11 +207,6 @@
   margin-top: var(--space-5);
   color: var(--ink-muted);
 }
-.rc-area {
-  display: block;
-  margin-bottom: var(--space-2);
-}
-
 .rc-area-label {
   display: inline-flex;
   align-items: center;

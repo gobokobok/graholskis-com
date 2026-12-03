@@ -108,7 +108,7 @@ const total = 1 + scored.length + profile.length + 1; // contact, 10 scored, 4 c
         {
           scored.map((q, i) => (
             <fieldset class="rc-step" data-step={i + 1} hidden>
-              <legend class="pg-h2"><span class="pg-label rc-area">{areas.find((a) => a.key === q.area)?.name}</span>{q.text}</legend>
+              <legend class="pg-h2">{q.text}</legend>
               <div class="rc-options">
                 {answerOptions.map((o) => (
                   <label class="rc-option">
@@ -125,7 +125,7 @@ const total = 1 + scored.length + profile.length + 1; // contact, 10 scored, 4 c
         {
           profile.map((q, i) => (
             <fieldset class="rc-step" data-step={scored.length + 1 + i} hidden>
-              <legend class="pg-h2"><span class="pg-label rc-area">About you</span>{q.text}</legend>
+              <legend class="pg-h2">{q.text}</legend>
               <div class="rc-options rc-options-stack">
                 {q.options.map((o) => (
                   <label class="rc-option">
@@ -140,7 +140,7 @@ const total = 1 + scored.length + profile.length + 1; // contact, 10 scored, 4 c
 
         {/* Step 15: open question */}
         <fieldset class="rc-step" data-step={total - 1} hidden>
-          <legend class="pg-h2"><span class="pg-label rc-area">About you</span>{openQuestion.text}</legend>
+          <legend class="pg-h2">{openQuestion.text}</legend>
           <textarea class="pg-input" name={openQuestion.id} placeholder={openQuestion.placeholder} rows="4"></textarea>
         </fieldset>
 
