@@ -192,7 +192,7 @@ const heroFacts = [
                 <Spot variant={i === 0 ? "check" : "docs"} tone={i === 0 ? "forest" : "lilac"} />
                 <span class="pg-pill tool-tag">{n.meta}</span>
                 <h3 class="pg-h3">{n.title}</h3>
-                <p class="pg-small">{n.text}</p>
+                <p class="pg-small card-text">{n.text}</p>
                 <p class="sp-card-link"><a class="pg-link" href={href} {...attrs}>{n.link.label}</a></p>
               </div>
             );
@@ -211,7 +211,7 @@ const heroFacts = [
           after.items.map((a) => (
             <div class="pg-card pg-card-outlined">
               <h3 class="pg-h3">{a.title}</h3>
-              <p class="pg-small">{a.text}</p>
+              <p class="pg-small card-text">{a.text}</p>
             </div>
           ))
         }

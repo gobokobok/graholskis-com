@@ -205,6 +205,7 @@
   gap: var(--space-2);
 }
 /* card body text, same size on the home page cards and the Sprint step cards */
+.card-text,
 .card-art .card-text,
 .step-card .card-text {
   font-size: 17px;
