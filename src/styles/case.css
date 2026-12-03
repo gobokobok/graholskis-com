@@ -234,3 +234,12 @@ a.cs-link:hover {
   margin-top: var(--space-6);
   margin-bottom: var(--space-5);
 }
+
+/* What I built: card text the same size as the cards on other pages, more air under the intro */
+.cs-cards .pg-small {
+  font-size: 17px;
+  line-height: 1.55;
+}
+.cs-text + .cs-cards {
+  margin-top: var(--space-6);
+}

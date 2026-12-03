@@ -23,14 +23,13 @@ const linkMeta = {
   product: { title: "Open the product", kind: "Live product" },
   code: { title: "Code on GitHub", kind: "Repository" },
   project: { title: "Project on GitHub", kind: "Project notes" },
-  video: { title: "Watch the walkthrough", kind: "YouTube" },
+  video: { title: "Walkthrough on YouTube", kind: "YouTube" },
 } as const;
 const links = c.links
   ? (Object.keys(linkMeta) as (keyof typeof linkMeta)[])
       .filter((k) => c.links![k]?.href) // links not published yet are left out
       .map((k) => ({ ...linkMeta[k], ...c.links![k]! }))
   : [];
-const primary = links.find((l) => l.href);
 // "Python, FastAPI, ..., Railway." shown as pills
 const stack = c.solution.stack.replace(/\.$/, "").split(/,\s*/);
 const h = {
@@ -50,19 +49,14 @@ const bookAttrs = calendarUrl ? { target: "_blank", rel: "noopener" } : {};
   <section class="pg-section hero-band cs-hero">
     <div class="pg-container">
       <a href={back.href} class="pg-link cs-back">← {back.label}</a>
-      {
-        c.eyebrow && (
-          <ul class="tag-row cs-eyebrow">
-            {c.eyebrow.split(" · ").map((t, i) => <li class:list={["pg-pill", i === 0 && "pg-pill-soft"]}>{t}</li>)}
-          </ul>
-        )
-      }
       <h1 class="pg-h1 cs-title">{c.title}</h1>
       <p class="pg-lead">{c.summary}</p>
       {
-        primary && (
+        links.length > 0 && (
           <div class="cs-actions">
-            <a href={primary.href} class="pg-btn pg-btn-primary" rel="noopener" target="_blank">{primary.title} ↗</a>
+            {links.map((l, i) => (
+              <a href={l.href} class:list={["pg-btn", i === 0 ? "pg-btn-primary" : "pg-btn-secondary"]} rel="noopener" target="_blank">{l.title} ↗</a>
+            ))}
           </div>
         )
       }
