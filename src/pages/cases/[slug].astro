@@ -34,10 +34,14 @@ const links = c.links
 // "Python, FastAPI, ..., Railway." shown as pills
 const stack = c.solution.stack.replace(/\.$/, "").split(/,\s*/);
 // logo files in public/logos, by the name used in a case's stack; a tool without one shows its name only
-// (official Microsoft icons from the Power Platform icon set, used as Microsoft allows: next to the product name)
+// Copilot Studio and Power Automate: official icons from Microsoft's Power Platform icon set.
+// Microsoft 365, SharePoint and Teams: images supplied by Aleksandrs. Each logo sits next to the product name.
 const toolLogos: Record<string, string> = {
+  "Microsoft 365": "/logos/microsoft-365.png",
   "Copilot Studio": "/logos/copilot-studio.svg",
   "Power Automate": "/logos/power-automate.svg",
+  SharePoint: "/logos/sharepoint.png",
+  Teams: "/logos/teams.png",
 };
 const h = {
   request: "Business request",
