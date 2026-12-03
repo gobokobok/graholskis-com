@@ -315,15 +315,6 @@
   justify-items: start;
   text-align: left;
 }
-.faq-art {
-  max-width: 260px;
-  margin-top: var(--space-2);
-}
-@media (max-width: 899px) {
-  .faq-art {
-    display: none;
-  }
-}
 
 /* hero in two columns: text on the left, the artefact image on the right */
 .hero-split {

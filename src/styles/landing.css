@@ -310,10 +310,6 @@
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     column-gap: var(--space-6);
   }
-  .pg-faq-intro {
-    position: sticky;
-    top: calc(var(--nav-h) + var(--space-5));
-  }
 }
 .pg-faq-intro {
   display: grid;
