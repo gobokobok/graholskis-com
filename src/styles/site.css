@@ -445,13 +445,15 @@
     align-items: stretch;
   }
 }
+/* three equal bands: the lines split the card in thirds, and each value sits in the vertical centre of its band */
 .sp-work-stats {
   display: grid;
   grid-template-columns: max-content 1fr;
-  align-content: space-evenly;
-  column-gap: 0;
+  grid-template-rows: repeat(3, 1fr);
+  align-content: stretch;
+  gap: 0;
   margin: 0;
-  padding: var(--space-3) var(--space-4);
+  padding: 0 var(--space-4);
 }
 .sp-work-stat {
   display: contents;
@@ -459,7 +461,7 @@
 .sp-work-stats dt,
 .sp-work-stats dd {
   margin: 0;
-  padding-block: 14px;
+  padding-block: 18px;
   border-top: 1px solid var(--border-card);
   align-self: stretch;
   display: flex;
