@@ -302,7 +302,7 @@ The blank board, a one-page overview and the technique selector.
 **Your top idea, working in two weeks**
 If the board ends with an AI use case worth testing, the next step is to see it working. In the 2-Week AI Prototype
 Sprint, I build it on your Microsoft 365, in a sandbox with synthetic data, and your team tests it in a 4-hour
-workshop. €7,900 fixed, and you do not pay the second half if it does not work end to end.
+workshop. €7,900 fixed, and you pay the second half only when it runs end to end.
 **Button:** Book a 30-minute call · Text link: See the Sprint
 
 **Free board delivery email (new)**

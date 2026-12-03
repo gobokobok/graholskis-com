@@ -34,7 +34,7 @@ No new licences, no production data. Your risk and IT teams see it working befor
 **Button:** Book a 30-minute call
 
 **Under the button (small, muted)**
-€7,900 fixed · No working prototype, no second payment · Next start: [date] · [2 of 3] founding places left
+€7,900 fixed, Second half only when it runs, Next start: [date], [2 of 3] founding places left
 *(show "founding places left" only while it is true)*
 Last build: a bank's analytics assistant, 8 workflows, $1.60 per run.
 
@@ -140,13 +140,16 @@ people from the team for the discovery and the workshop.
 Two cards side by side:
 
 **€7,900**, fixed
-50% at kick-off, 50% after the workshop.
+50% at kick-off, 50% when the prototype runs.
 *Founding clients:* the first [3] Sprints are €[4,900] in exchange for a case study and a reference call.
 
-**No working prototype, no second payment**
-If the prototype does not run the agreed process end to end in the workshop, you do not pay the second half. This
-applies when the intake items arrive by the agreed date. If discovery shows the use case cannot work on your
-platform, you pay only for the discovery.
+**It runs in your workshop, or I keep building**
+If the prototype does not run the agreed process end to end in the workshop, I keep working on it at no extra cost,
+for up to two more weeks. You pay the second half only when it runs.
+If week one shows the use case cannot work on your platform, we stop there. You pay only the first half and keep
+what week one produced: the process map, the numbers we agreed and a list of what would have to change.
+This applies when the intake items arrive by the agreed date.
+*(Changed 2026-12-03 after a /board consult: the old "no second payment" framing read as a risk to the first half.)*
 
 **Button:** Book a 30-minute call
 *Under the button (small):* Pick a time and answer 3 short questions about your team and the process.

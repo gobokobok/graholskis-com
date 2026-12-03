@@ -4,7 +4,7 @@
 export const meta = {
   title: "2-Week AI Prototype Sprint for Microsoft 365",
   description:
-    "A working AI prototype on your Microsoft 365, in two weeks. Synthetic data, fixed price, and no second payment if it does not work.",
+    "A working AI prototype on your Microsoft 365, in two weeks. Synthetic data, fixed price, and the second half is paid only when it runs.",
 };
 
 /** TODO: fill when known. Empty hides the item. */
@@ -25,7 +25,7 @@ export const bookLabel = "Book a 30-minute call";
 export const hero = {
   title: "A working AI prototype on your Microsoft 365, in two weeks",
   sub: "No new licences, no production data. Your risk and IT teams see it working before anything goes live.",
-  facts: ["€7,900 fixed", "No working prototype, no second payment"],
+  facts: ["€7,900 fixed", "Second half only when it runs"],
 };
 
 export const problem = {
@@ -105,7 +105,7 @@ export const price = {
   label: "Price",
   amount: "€7,900",
   amountNote: "fixed",
-  terms: "50% at kick-off, 50% after the workshop.",
+  terms: "50% at kick-off, 50% when the prototype runs.",
   founding: "The first 3 Sprints are €4,900 in exchange for a case study and a reference call.",
   /** Top of the price card: a marigold chip, then the note as text; ", N left" is added from placeholders.foundingLeft. */
   foundingChip: "Founding price €4,900",
@@ -115,10 +115,11 @@ export const price = {
     "Prototype, source code and deployment guide",
     "4-hour hands-on workshop with your team",
   ],
-  guaranteeTitle: "No working prototype, no second payment",
+  guaranteeTitle: "It runs in your workshop, or I keep building",
   guarantee: [
-    "If the prototype does not run the agreed process end to end in the workshop, you do not pay the second half. This applies when the intake items arrive by the agreed date.",
-    "If discovery shows the use case cannot work on your platform, you pay only for the discovery.",
+    "If the prototype does not run the agreed process end to end in the workshop, I keep working on it at no extra cost, for up to two more weeks. You pay the second half only when it runs.",
+    "If week one shows the use case cannot work on your platform, we stop there. You pay only the first half and keep what week one produced: the process map, the numbers we agreed and a list of what would have to change.",
+    "This applies when the intake items arrive by the agreed date.",
   ],
 };
 

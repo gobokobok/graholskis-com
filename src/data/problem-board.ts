@@ -158,7 +158,7 @@ export const getBoard = {
 export const survives = {
   label: "When an idea survives",
   title: "Your top idea, working in two weeks",
-  text: "If the board ends with an AI use case worth testing, the next step is to see it working. In the 2-Week AI Prototype Sprint, I build it on your Microsoft 365, in a sandbox with synthetic data, and your team tests it in a 4-hour workshop. €7,900 fixed, and you do not pay the second half if it does not work end to end.",
+  text: "If the board ends with an AI use case worth testing, the next step is to see it working. In the 2-Week AI Prototype Sprint, I build it on your Microsoft 365, in a sandbox with synthetic data, and your team tests it in a 4-hour workshop. €7,900 fixed, and you pay the second half only when it runs end to end.",
   link: { label: "See the Sprint", href: "/ai-prototype-sprint" },
 };
 
