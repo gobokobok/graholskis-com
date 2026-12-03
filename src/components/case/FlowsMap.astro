@@ -37,9 +37,7 @@ const nAi = all.length - nProcess;
       </div>
     </div>
 
-    <ol class="flows-bar" aria-hidden="true">
-      {all.map((i) => <li class:list={["flows-seg", `is-${i.kind}`]} />)}
-    </ol>
+    <hr class="flows-rule" />
 
     <div class="flows-groups">
       {
@@ -114,23 +112,11 @@ const nAi = all.length - nProcess;
   }
 
   /* one segment per flow */
-  .flows-bar {
-    display: grid;
-    grid-template-columns: repeat(8, 1fr);
-    gap: 6px;
+  /* a plain grey line between the counts and the list (was a bar of 8 coloured segments, which repeated the counts) */
+  .flows-rule {
     margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  .flows-seg {
-    height: 14px;
-    border-radius: 4px;
-  }
-  .flows-seg.is-process {
-    background: var(--forest);
-  }
-  .flows-seg.is-ai {
-    background: var(--cobalt);
+    border: 0;
+    border-top: 1px solid var(--border-card);
   }
 
   .flows-groups {

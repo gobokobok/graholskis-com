@@ -470,6 +470,11 @@
 .sp-work-stats dd {
   padding-left: var(--space-3);
 }
+/* numbers centred in their column, so the short ones (8, 0) do not hug the card edge */
+.sp-work-stats dt {
+  justify-content: center;
+  padding-inline: var(--space-2);
+}
 .sp-work-stat:first-child dt,
 .sp-work-stat:first-child dd {
   border-top: 0;
