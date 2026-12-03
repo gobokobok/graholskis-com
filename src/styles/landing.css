@@ -327,20 +327,24 @@
   font-weight: 600;
   letter-spacing: -0.005em;
 }
+/* the plus and minus are drawn as two bars, so they sit in the exact centre of the circle whatever the font */
 .pg-faq summary::after {
   display: grid;
   place-items: center;
   width: 32px;
   height: 32px;
   border-radius: var(--radius-pill);
-  background: var(--accent-soft);
+  content: "";
+  background: linear-gradient(currentColor, currentColor) center / 14px 2px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 2px 14px no-repeat, var(--accent-soft);
   color: var(--accent-text);
   font-family: var(--font-body);
   font-size: 18px;
   transition: background-color 150ms var(--ease), color 150ms var(--ease);
 }
 .pg-faq details[open] summary::after {
-  background: var(--accent);
+  content: "";
+  background: linear-gradient(currentColor, currentColor) center / 14px 2px no-repeat, var(--accent);
   color: var(--on-accent);
 }
 .pg-faq details p {

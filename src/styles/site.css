@@ -487,3 +487,8 @@
 .sp-artefact {
   margin-top: calc(var(--space-5) + 40px);
 }
+
+/* Sprint "Where AI goes": the headline figure a step smaller than the price figure */
+.sp-cost .sp-figure {
+  font-size: clamp(32px, 3.4vw, 46px);
+}

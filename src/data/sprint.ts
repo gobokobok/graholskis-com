@@ -31,7 +31,7 @@ export const hero = {
 export const problem = {
   label: "The problem",
   paragraphs: [
-    "You have a list of use cases from last year's AI workshop. The Copilot licences are paid for, but nobody can show what they do for your team. Risk has asked for something concrete, and there is nothing to show yet.",
+    "You have a list of use cases from last year's AI workshop. The Copilot licences are paid for, but nobody can show what they do for your team.",
     "People still think AI means ChatGPT, and every automation is called an “agent”. And when someone finally tries to build something, it turns out nobody has access to the tools.",
     "The gap is rarely the technology. It is choosing the right problem, getting the platform ready, and building something small that works on your own stack, so the people who have to say yes can see it.",
   ],
@@ -53,7 +53,6 @@ export const cost = {
     { share: "5%", step: "LLM, only on what is left", ai: true },
     { share: "<1%", step: "A person checks what the LLM is unsure about" },
   ],
-  note: "Rules first, AI only where rules stop. Before we build, we agree the numbers that matter: accuracy, cost per 1,000 items and how much a person still reviews.",
 };
 
 export const audience = {
